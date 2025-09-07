@@ -1,0 +1,11 @@
+{
+    "symbol": "LTCUSDT",
+    "best_parameters": {
+        "ema": 30,
+        "rsi": 25,
+        "rsi_threshold": 50
+    },
+    "best_return": 77.00590893365347,
+    "use_lstm": false,
+    "plot_filepath": "/root/dash/plots/backtest_LTCUSDT.html"
+}
