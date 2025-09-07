@@ -961,7 +961,7 @@ def run_vectorbt_backtest(
 
     werk_logger.setLevel(original_level)
 
-    csv_path = os.path.join("/home/madbob10/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files", f"{config_name}.csv")
+    csv_path = os.path.join("/home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files", f"{config_name}.csv")
     export_trades_to_csv(best_entries, best_exits, df, symbol, csv_path)
     logging.info(f"🧾 Trade CSV exported: {csv_path}")
 
@@ -1005,8 +1005,6 @@ def export_trades_to_csv(entries: pd.Series, exits: pd.Series, df: pd.DataFrame,
             break
 
     pd.DataFrame(trades).to_csv(filepath, index=False)
-    
-
 
 def main(df: pd.DataFrame, symbol: str, config_path: str, use_lstm: bool = False, plot: bool = False):
     """Main function to run backtest with JSON configuration."""

@@ -1,0 +1,85 @@
+{
+  "entry_indicators": [
+    {
+      "name": "MACD",
+      "function": "calculate_macd_talib",
+      "params": {
+        "fastperiod": [
+          8,
+          16,
+          2
+        ],
+        "slowperiod": [
+          26,
+          38,
+          4
+        ],
+        "signalperiod": [
+          6,
+          12,
+          2
+        ]
+      },
+      "source": "close",
+      "condition_template": "{macd} > {signal}",
+      "type": "entry",
+      "plot": false,
+      "output_names": [
+        "macd",
+        "signal",
+        "hist"
+      ]
+    }
+  ],
+  "exit_indicators": [
+    {
+      "name": "RSI",
+      "function": "calculate_rsi_talib",
+      "params": {
+        "length": [
+          5,
+          14,
+          3
+        ]
+      },
+      "source": "close",
+      "condition_template": "{RSI} > rsi_threshold",
+      "type": "exit",
+      "plot": false
+    }
+  ],
+  "rsi_threshold": [
+    45,
+    55,
+    5
+  ],
+  "lstm": {
+    "lookback": [
+      20,
+      40,
+      10
+    ],
+    "epochs": [
+      100,
+      200,
+      50
+    ],
+    "batch_size": [
+      32,
+      64,
+      16
+    ]
+  },
+  "plotting": {
+    "template": "plotly",
+    "height": 800,
+    "width": 1200
+  },
+  "paths": {
+    "data_dir": "data/binance-minute",
+    "results_dir": "results",
+    "plots_dir": "plots"
+  },
+  "log_level": "INFO",
+  "multiprocessing_timeout": 300
+}

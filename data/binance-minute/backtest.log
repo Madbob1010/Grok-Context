@@ -16859,3 +16859,1255 @@ Backtest started
 🧪 Param sweep summary: 200 combos across 4 processes (batch size: 25)
 
 ✅ Batch 1/8 [12.5%] ⏱ ETA: 0.40s
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 200 combos across 4 processes (batch size: 25)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.08s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/8 [25.0%] ⏱ ETA: 90.64s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 70.77s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 53.66s
+✅ Batch 5/8 [62.5%] ⏱ ETA: 38.73s
+✅ Batch 6/8 [75.0%] ⏱ ETA: 25.17s
+✅ Batch 7/8 [87.5%] ⏱ ETA: 12.44s
+✅ Batch 8/8 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=7)
+RSI(length=18)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 11 / 5                      │
+    │ Best Return            │ +2.12%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.12%
+✅ Backtest complete
+127.0.0.1 - - [20/Jul/2025 20:39:03] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: single value
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 3 combos across 3 processes (batch size: 1)
+
+✅ Batch 1/3 [33.33%] ⏱ ETA: 0.15s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/3 [66.67%] ⏱ ETA: 10.24s
+✅ Batch 3/3 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=7)
+RSI(length=18)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 11 / 69                     │
+    │ Best Return            │ +0.71%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.71%
+✅ Backtest complete
+127.0.0.1 - - [20/Jul/2025 20:41:07] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "[36mGET /assets/custom_scrollbar.css?m=1753054800.4099152 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:41:30] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:41:31] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:41:31] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:31] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:31] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:31] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:41:58] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:08] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:22] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "[36mGET /assets/custom_scrollbar.css?m=1753054800.4099152 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:24] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:26] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+127.0.0.1 - - [20/Jul/2025 20:42:28] "POST /_dash-update-component HTTP/1.1" 200 -
+Options parsed
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: singleee valueee
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 3 combos across 3 processes (batch size: 1)
+
+✅ Batch 1/3 [33.33%] ⏱ ETA: 0.03s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/3 [66.67%] ⏱ ETA: 0.40s
+✅ Batch 3/3 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=7)
+RSI(length=18)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 11 / 69                     │
+    │ Best Return            │ +0.71%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.71%
+✅ Backtest complete
+127.0.0.1 - - [20/Jul/2025 20:42:32] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "[36mGET /assets/custom_scrollbar.css?m=1753054800.4099152 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:53] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:54] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:56] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:56] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:56] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:42:56] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+127.0.0.1 - - [20/Jul/2025 20:43:08] "POST /_dash-update-component HTTP/1.1" 200 -
+Options parsed
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: singleee valueee
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 3 combos across 3 processes (batch size: 1)
+
+✅ Batch 1/3 [33.33%] ⏱ ETA: 0.01s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/3 [66.67%] ⏱ ETA: 0.41s
+✅ Batch 3/3 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=7)
+RSI(length=18)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 11 / 69                     │
+    │ Best Return            │ +0.71%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.71%
+✅ Backtest complete
+127.0.0.1 - - [20/Jul/2025 20:43:12] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:15] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:15] "[36mGET /assets/custom_scrollbar.css?m=1753054800.4099152 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:15] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:15] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:16] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:33] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:45] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:56] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "[36mGET /assets/custom_scrollbar.css?m=1753054800.4099152 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:43:59] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:00] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:00] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:02] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:02] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:02] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:02] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "[36mGET /assets/custom_scrollbar.css?m=1753054800.4099152 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:44] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:46] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:44:49] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:07] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:08] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:45:08] "[36mGET /assets/custom_scrollbar.css?m=1753054800.4099152 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:09] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:11] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:11] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:11] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jul/2025 20:45:11] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+Options parsed
+127.0.0.1 - - [20/Jul/2025 20:45:18] "POST /_dash-update-component HTTP/1.1" 200 -
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: 1million parameters
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 450 combos across 4 processes (batch size: 56)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.04s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 83.82s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 95.58s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 90.06s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 76.27s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 59.11s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 40.57s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 20.80s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=7)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 12 / 70                     │
+    │ Best Return            │ +2.28%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.28%
+✅ Backtest complete
+127.0.0.1 - - [20/Jul/2025 20:48:36] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 200 combos across 4 processes (batch size: 25)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.26s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/8 [25.0%] ⏱ ETA: 95.43s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 72.68s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 54.87s
+✅ Batch 5/8 [62.5%] ⏱ ETA: 39.55s
+✅ Batch 6/8 [75.0%] ⏱ ETA: 25.70s
+✅ Batch 7/8 [87.5%] ⏱ ETA: 12.60s
+✅ Batch 8/8 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=7)
+RSI(length=18)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 11 / 5                      │
+    │ Best Return            │ +2.12%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.12%
+✅ Backtest complete
+127.0.0.1 - - [21/Jul/2025 23:24:31] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "[36mGET /assets/custom_scrollbar.css?m=1753150771.8999212 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:27:28] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:27:43] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:00] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:17] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:24] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:28:24] "[36mGET /assets/custom_scrollbar.css?m=1753150771.8999212 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:28:24] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:24] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:24] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:25] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:28:25] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:28:25] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:28:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:30] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:30] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:30] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:28:30] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+Options parsed
+127.0.0.1 - - [21/Jul/2025 23:28:52] "POST /_dash-update-component HTTP/1.1" 200 -
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: Jacob
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 72 combos across 4 processes (batch size: 9)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.04s
+✅ Batch 2/8 [25.0%] ⏱ ETA: 12.78s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 14.46s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 12.71s
+✅ Batch 5/8 [62.5%] ⏱ ETA: 9.96s
+✅ Batch 6/8 [75.0%] ⏱ ETA: 6.87s
+✅ Batch 7/8 [87.5%] ⏱ ETA: 3.57s
+✅ Batch 8/8 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+AD()
+APO(fastperiod=16, slowperiod=34)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ AD + APO                    │
+    │ Entries / Exits        │ 64 / 35                     │
+    │ Best Return            │ +1.55%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +1.55%
+✅ Backtest complete
+127.0.0.1 - - [21/Jul/2025 23:29:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "[36mGET /assets/custom_scrollbar.css?m=1753150771.8999212 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:30:34] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:35] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:30:35] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:31:36] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:31:39] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:31:40] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:31:41] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:31:42] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:15] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:22] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "[36mGET /assets/custom_scrollbar.css?m=1753150771.8999212 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:23] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:30] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:32:30] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+127.0.0.1 - - [21/Jul/2025 23:32:34] "POST /_dash-update-component HTTP/1.1" 200 -
+Options parsed
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: Jacob2
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 9 combos across 4 processes (batch size: 1)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.04s
+✅ Batch 2/9 [22.22%] ⏱ ETA: 3.01s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 3.32s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 3.15s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 2.66s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 2.06s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 1.40s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 0.71s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+DEMA(timeperiod=10)
+CDL3BLACKCROWS()
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ DEMA + CDL3BLACKCROWS       │
+    │ Entries / Exits        │ 0 / 0                       │
+    │ Best Return            │ +0.00%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.00%
+✅ Backtest complete
+127.0.0.1 - - [21/Jul/2025 23:32:42] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:44] "[36mGET /assets/custom_scrollbar.css?m=1753150771.8999212 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:34:44] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:34:44] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:44] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:44] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:44] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:34:45] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:34:45] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:34:45] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:45] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:45] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:45] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:52] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:34:55] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:07] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:11] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:24] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "[36mGET /assets/custom_scrollbar.css?m=1753150771.8999212 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:35:25] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:35:26] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [21/Jul/2025 23:35:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:29] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [21/Jul/2025 23:35:29] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+127.0.0.1 - - [21/Jul/2025 23:35:44] "POST /_dash-update-component HTTP/1.1" 200 -
+Options parsed
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: millionaire
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 8640 combos across 4 processes (batch size: 1080)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.04s
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: millionaire 2
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 2880 combos across 4 processes (batch size: 360)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.29s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/8 [25.0%] ⏱ ETA: 575.31s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 601.06s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 535.56s
+✅ Batch 5/8 [62.5%] ⏱ ETA: 424.81s
+✅ Batch 6/8 [75.0%] ⏱ ETA: 294.27s
+✅ Batch 7/8 [87.5%] ⏱ ETA: 150.53s
+✅ Batch 8/8 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+MACD(fastperiod=8, signalperiod=6, slowperiod=26)
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ MACD + WILLR + RSI          │
+    │ Entries / Exits        │ 2 / 71                      │
+    │ Best Return            │ +0.96%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.96%
+✅ Backtest complete
+127.0.0.1 - - [22/Jul/2025 00:01:04] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 200 combos across 4 processes (batch size: 25)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.12s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/8 [25.0%] ⏱ ETA: 66.93s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 50.88s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 37.89s
+✅ Batch 5/8 [62.5%] ⏱ ETA: 27.61s
+✅ Batch 6/8 [75.0%] ⏱ ETA: 17.50s
+✅ Batch 7/8 [87.5%] ⏱ ETA: 8.57s
+✅ Batch 8/8 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=7)
+RSI(length=18)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 11 / 5                      │
+    │ Best Return            │ +2.12%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.12%
+🧾 Trade CSV exported: results/trades_BTCUSDT.csv
+✅ Backtest complete
+127.0.0.1 - - [22/Jul/2025 20:41:34] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "GET /assets/custom_scrollbar.css HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "[36mGET /assets/custom_scrollbar.css?m=1753227604.5167136 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "GET /_favicon.ico?v=3.0.4 HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Jul/2025 21:22:19] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: AD WILLR
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 9 combos across 4 processes (batch size: 1)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.25s
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 41.02s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 24.23s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 15.86s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 10.65s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 6.99s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 4.13s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 1.88s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+AD()
+WILLR(timeperiod=21)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ AD + WILLR                  │
+    │ Entries / Exits        │ 4612 / 2219                 │
+    │ Best Return            │ +3.69%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.69%
+🧾 Trade CSV exported: /home/isaac/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/AD WILLR.csv
+✅ Backtest complete
+127.0.0.1 - - [22/Jul/2025 21:42:48] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: ouioui
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 2880 combos across 4 processes (batch size: 360)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.79s
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: MACD RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 960 combos across 4 processes (batch size: 120)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.33s
+🧼 Smoothing applied to: RSI
+✅ Batch 2/8 [25.0%] ⏱ ETA: 211.70s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 201.69s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 172.27s
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.34s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 69.05s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 43.23s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 29.28s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 20.27s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 13.64s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 8.33s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.89s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 12 / 75                     │
+    │ Best Return            │ +2.17%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.17%
+🧾 Trade CSV exported: /home/isaac/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [09/Aug/2025 20:07:32] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "[36mGET /assets/custom_scrollbar.css?m=1754780783.897791 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:07] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:08] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:08] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:16] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:18] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:24] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "[36mGET /assets/custom_scrollbar.css?m=1754780783.897791 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [09/Aug/2025 20:08:25] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:32] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:32] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:32] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [09/Aug/2025 20:08:32] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+127.0.0.1 - - [09/Aug/2025 20:08:35] "POST /_dash-update-component HTTP/1.1" 200 -
+Options parsed
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: MACD RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 960 combos across 4 processes (batch size: 120)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.11s
+🧼 Smoothing applied to: RSI
+✅ Batch 2/8 [25.0%] ⏱ ETA: 157.85s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 168.29s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 151.05s
+✅ Batch 5/8 [62.5%] ⏱ ETA: 121.39s
+✅ Batch 6/8 [75.0%] ⏱ ETA: 85.14s
+✅ Batch 7/8 [87.5%] ⏱ ETA: 43.90s
+✅ Batch 8/8 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+MACD(fastperiod=10, signalperiod=12, slowperiod=34)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ MACD + RSI                  │
+    │ Entries / Exits        │ 78 / 71                     │
+    │ Best Return            │ +2.45%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.45%
+🧾 Trade CSV exported: /home/isaac/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/MACD RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [09/Aug/2025 20:15:30] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.25s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 73.34s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 45.70s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 30.90s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 21.27s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 14.21s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 8.68s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.04s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 12 / 75                     │
+    │ Best Return            │ +2.17%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.17%
+Exception occurred: Cannot save file into a non-existent directory: '/home/isaac/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files'
+127.0.0.1 - - [14/Aug/2025 18:24:26] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+127.0.0.1 - - [14/Aug/2025 19:27:29] "POST /_dash-update-component HTTP/1.1" 200 -
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: DEMA ROCP
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 27 combos across 4 processes (batch size: 3)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.45s
+🧼 Smoothing applied to: ROCP
+✅ Batch 2/9 [22.22%] ⏱ ETA: 72.35s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 44.60s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 29.85s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 20.45s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 13.57s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 8.19s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.80s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+DEMA(timeperiod=10)
+ROCP(timeperiod=15)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ DEMA + ROCP                 │
+    │ Entries / Exits        │ 59 / 35                     │
+    │ Best Return            │ +0.63%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.63%
+Exception occurred: Cannot save file into a non-existent directory: '/home/isaac/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files'
+127.0.0.1 - - [14/Aug/2025 19:28:04] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: DEMA ROCP
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 27 combos across 4 processes (batch size: 3)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.25s
+🧼 Smoothing applied to: ROCP
+✅ Batch 2/9 [22.22%] ⏱ ETA: 69.72s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 42.93s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 28.51s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 19.52s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 12.98s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 7.85s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.64s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+DEMA(timeperiod=10)
+ROCP(timeperiod=15)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ DEMA + ROCP                 │
+    │ Entries / Exits        │ 59 / 35                     │
+    │ Best Return            │ +0.63%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.63%
+🧾 Trade CSV exported: /home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/DEMA ROCP.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Aug/2025 19:31:12] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: MACD RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 960 combos across 4 processes (batch size: 120)
+
+✅ Batch 1/8 [12.5%] ⏱ ETA: 0.19s
+🧼 Smoothing applied to: RSI
+✅ Batch 2/8 [25.0%] ⏱ ETA: 221.23s
+✅ Batch 3/8 [37.5%] ⏱ ETA: 208.58s
+✅ Batch 4/8 [50.0%] ⏱ ETA: 174.69s
+✅ Batch 5/8 [62.5%] ⏱ ETA: 134.81s
+✅ Batch 6/8 [75.0%] ⏱ ETA: 91.90s
+✅ Batch 7/8 [87.5%] ⏱ ETA: 46.69s
+✅ Batch 8/8 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+MACD(fastperiod=10, signalperiod=12, slowperiod=34)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ MACD + RSI                  │
+    │ Entries / Exits        │ 78 / 71                     │
+    │ Best Return            │ +2.45%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.45%
+🧾 Trade CSV exported: /home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/MACD RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [24/Aug/2025 15:38:04] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: LINEARREG_SLOPE RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 60 combos across 4 processes (batch size: 7)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.66s
+🧼 Smoothing applied to: RSI
+✅ Batch 2/9 [22.22%] ⏱ ETA: 84.62s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 54.30s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 38.31s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 27.15s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 18.52s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 11.54s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 5.44s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+LINEARREG_SLOPE(timeperiod=15)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ LINEARREG_SLOPE + RSI       │
+    │ Entries / Exits        │ 78 / 75                     │
+    │ Best Return            │ +2.65%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.65%
+🧾 Trade CSV exported: /home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/LINEARREG_SLOPE RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [24/Aug/2025 19:50:39] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "[36mGET /assets/custom_scrollbar.css?m=1756075495.0383668 HTTP/1.1[0m" 304 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "[36mGET /assets/custom_scrollbar.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "[36mGET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [24/Aug/2025 19:51:26] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: AD WILLR
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 9 combos across 4 processes (batch size: 1)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.50s
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 77.31s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 45.87s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 29.65s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 19.62s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 12.66s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 7.46s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.37s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+AD()
+WILLR(timeperiod=21)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ AD + WILLR                  │
+    │ Entries / Exits        │ 64 / 54                     │
+    │ Best Return            │ +0.32%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.32%
+🧾 Trade CSV exported: /home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/AD WILLR.csv
+✅ Backtest complete
+127.0.0.1 - - [31/Aug/2025 15:05:16] "POST /_dash-update-component HTTP/1.1" 200 -

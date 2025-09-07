@@ -1,14 +1,12 @@
 {
     "symbol": "BTCUSDT",
     "best_parameters": {
+        "AD": {},
         "WILLR": {
-            "timeperiod": 7
-        },
-        "RSI": {
-            "length": 10
+            "timeperiod": 21
         }
     },
-    "best_return": 272.06635993215247,
+    "best_return": 32.43567950050601,
     "use_lstm": false,
     "plot_filepath": "plots/backtest_BTCUSDT.html"
 }
