@@ -18111,3 +18111,50 @@ WILLR(timeperiod=21)
 🧾 Trade CSV exported: /home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files/AD WILLR.csv
 ✅ Backtest complete
 127.0.0.1 - - [31/Aug/2025 15:05:16] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+✔ PyTorch with ROCm initialized on NVIDIA GeForce RTX 4070 SUPER
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: AD WILLR
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 9 combos across 4 processes (batch size: 1)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.17s
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 77.72s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 45.99s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 29.75s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 19.66s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 12.66s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 7.48s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.38s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+AD()
+WILLR(timeperiod=21)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ AD + WILLR                  │
+    │ Entries / Exits        │ 64 / 54                     │
+    │ Best Return            │ +0.32%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.32%
+Exception occurred: Cannot save file into a non-existent directory: '/home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files'
+127.0.0.1 - - [07/Sep/2025 19:05:40] "POST /_dash-update-component HTTP/1.1" 200 -
