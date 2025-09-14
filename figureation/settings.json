@@ -1,8 +1,0 @@
-{
-    "python.analysis.diagnosticSeverityOverrides": {
-        "reportMissingImports": "none"
-    },
-    "python.analysis.exclude": [
-        "**/miniconda3/envs/py310/lib/python3.10/**"
-    ]
-}

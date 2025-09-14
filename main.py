@@ -59,19 +59,21 @@ def kill_process_on_port(port):
         print(f"Unexpected error while killing process on port {port}: {e}")
 
 def save_theme(theme_name):
-    """Save the selected theme to a file."""
+    """Save the selected theme to a file in assets directory."""
+    theme_file = os.path.join('assets', 'last_theme.txt')
     try:
-        with open('last_theme.txt', 'w') as f:
+        with open(theme_file, 'w') as f:
             f.write(theme_name)
         print(f"Saved theme: {theme_name}")
     except Exception as e:
         print(f"Error saving theme: {e}")
 
 def load_theme():
-    """Load the last selected theme from a file."""
+    """Load the last selected theme from a file in assets directory."""
+    theme_file = os.path.join('assets', 'last_theme.txt')
     try:
-        if os.path.exists('last_theme.txt'):
-            with open('last_theme.txt', 'r') as f:
+        if os.path.exists(theme_file):
+            with open(theme_file, 'r') as f:
                 theme_name = f.read().strip()
                 theme_map = {
                     "Original Dark": ORIGINAL_DARK,
