@@ -2,7 +2,7 @@
 import os
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+DATA_DIR = os.path.join(BASE_DIR, "data/csv_files")
 RESULTS_DIR = os.path.join("results")
 PLOTS_DIR = os.path.join("plots")
 CONFIG_DIR = os.path.join("settings")

@@ -270,7 +270,7 @@ def register_callback(app):
                     "width": 1200
                 },
                 "paths": {
-                    "data_dir": "data/binance-minute",
+                    "data_dir": "data/logs",
                     "results_dir": "results",
                     "plots_dir": "plots"
                 },

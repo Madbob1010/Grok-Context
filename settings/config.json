@@ -750,7 +750,7 @@
     "figsize": [1200, 800]
   },
   "paths": {
-    "csv_dir": "data/binance-minute",
+    "csv_dir": "data/logs",
     "plot_dir": "plots",
     "results_dir": "results"
   },
