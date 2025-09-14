@@ -18158,3 +18158,197 @@ WILLR(timeperiod=21)
 💸🤑💰 Final Return: +0.32%
 Exception occurred: Cannot save file into a non-existent directory: '/home/isaac/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files'
 127.0.0.1 - - [07/Sep/2025 19:05:40] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+127.0.0.1 - - [14/Sep/2025 16:13:21] "POST /_dash-update-component HTTP/1.1" 200 -
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.25s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 60.26s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 36.95s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 24.75s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 16.94s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 11.29s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 6.89s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.20s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=21)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 2155 / 5599                 │
+    │ Best Return            │ +0.96%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.96%
+Exception occurred: Cannot save file into a non-existent directory: '/home/madbob10/hf/Quantum/dash/MT5/MT5/drive_c/Program Files/MetaTrader 5/MQL5/Files'
+127.0.0.1 - - [14/Sep/2025 16:13:52] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.33s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 59.84s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 37.08s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 25.03s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 17.13s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 11.42s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 6.90s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.19s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=21)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 2155 / 5599                 │
+    │ Best Return            │ +0.96%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.96%
+Exception occurred: Cannot save file into a non-existent directory: '/home/madbob10/data/csv_trade_logs/backtest'
+127.0.0.1 - - [14/Sep/2025 16:17:18] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.33s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 60.41s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 37.36s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 25.15s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 17.28s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 11.51s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 6.96s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.21s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=21)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 2155 / 5599                 │
+    │ Best Return            │ +0.96%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.96%
+Exception occurred: Cannot save file into a non-existent directory: '/home/madbob10/data/csv_trade_logs/backtest'
+127.0.0.1 - - [14/Sep/2025 16:21:37] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.17s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 84.81s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 53.36s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 36.38s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 25.32s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 17.04s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.41s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.85s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 12 / 75                     │
+    │ Best Return            │ +2.17%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.17%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 16:22:53] "POST /_dash-update-component HTTP/1.1" 200 -

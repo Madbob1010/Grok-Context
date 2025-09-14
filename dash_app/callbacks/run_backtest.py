@@ -5,9 +5,11 @@ import json
 import plotly.graph_objects as go
 from pathlib import Path
 from dash_app.config.settings import DATA_DIR, PLOTS_DIR, PLOT_TEMPLATE, PLOT_HEIGHT, PLOT_WIDTH, RESULTS_DIR
-from trading_bot.backtest.backtester import run_vectorbt_backtest, load_config
+from trading_bot.backtest.backtester.load_config import load_config
+from trading_bot.backtest.backtester.run_vectorbt_backtest import run_vectorbt_backtest
+from trading_bot.backtest.backtester.styled_formatter import StyledFormatter
+from trading_bot.backtest.backtester.setup_logging import setup_logging 
 from dash_app.config.paths import CONFIG_DIR
-from trading_bot.backtest.backtester import StyledFormatter
 import logging
 import traceback
 import time

@@ -1,0 +1,445 @@
+import vectorbt as vbt
+import pandas as pd
+import numpy as np
+import logging
+import pickle
+import torch
+import time
+import gc
+import psutil
+import os
+from itertools import product
+from multiprocessing import cpu_count
+from tqdm import tqdm
+from pathlib import Path
+from typing import Dict, Optional, Tuple
+import plotly.graph_objects as go
+
+from trading_bot.backtest.backtester.setup_logging import setup_logging
+from trading_bot.backtest.backtester.generate_param_combinations import generate_param_combinations
+from trading_bot.utils.helpers import setup_pytorch, INDICATOR_COLUMNS
+from trading_bot.models.lstm import train_lstm_model
+from trading_bot.backtest.backtester.build_feature_tensor_from_config import build_feature_tensor_from_config
+from trading_bot.backtest.backtester.pool_context import pool_context
+from trading_bot.backtest.backtester.run_backtest_helper import run_backtest_helper
+from trading_bot.backtest.backtester.create_dynamic_plot import create_dynamic_plot
+from trading_bot.backtest.backtester.chunk_list import chunk_list
+from trading_bot.backtest.backtester.export_trades_to_csv import export_trades_to_csv
+
+def run_vectorbt_backtest(
+    df: pd.DataFrame,
+    symbol: str,
+    config: Dict,
+    use_lstm: bool = False,
+    plot: bool = False,
+    config_path=None
+) -> Tuple[Dict[tuple, vbt.Portfolio], list, float, pd.Series, pd.Series, Optional[pd.Series], Optional[str], Optional[go.Figure]]:
+    """Run vectorbt backtest with dynamic indicators and optimized multiprocessing."""
+    setup_logging(config['paths']['data_dir'], config.get('log_level', 'INFO'))
+    logging.info(f"Starting dynamic backtest for {symbol}")
+    werk_logger = logging.getLogger('werkzeug')
+    original_level = werk_logger.level
+    werk_logger.setLevel(logging.ERROR)
+    device = setup_pytorch()  # Note: For ROCm, ensure PyTorch is built with ROCm support and set device='cuda' if available
+    logging.info("")  # This inserts a blank line into the log
+    #Backtest Started Log
+    config_name = Path(config_path).stem if config_path else "Unknown"
+    logging.info("Backtest started")
+    logging.info(f"Config selected: {config_name}")
+    logging.info(f"Data loaded: {symbol} with {len(df)} rows")
+    logging.info(f"Options summary → Plot={'Enabled' if plot else 'Disabled'} | LSTM={'Enabled' if use_lstm else 'Disabled'}")
+    logging.info("🔸" * 30)  # Emoji divider
+    param_combinations = generate_param_combinations(config)
+    smoothing_log_buffer = set()
+
+    num_processes = min(max(1, cpu_count() // 4), len(param_combinations))
+    mem = psutil.virtual_memory()
+    base_batch_size = max(1, len(param_combinations) // (num_processes * 2))
+    batch_size = min(base_batch_size, int((mem.available / 1e6) // max(1, len(df) // 1000)))
+
+    logging.info(f"Param sweep summary: {len(param_combinations)} combos across {num_processes} processes (batch size: {batch_size})")
+
+    logging.info("")  # This inserts a blank line into the log
+
+    entry_indicators = config['entry_indicators']
+    exit_indicators = config['exit_indicators']
+    lstm_config = config.get('lstm', {})
+    plot_config = config['plotting']
+    paths = config['paths']
+    timeout = config.get('multiprocessing_timeout', 300)
+
+    all_indicators = entry_indicators + [ind for ind in exit_indicators if ind not in entry_indicators]
+    indicators_dict = {ind['name']: ind for ind in all_indicators}
+    required_columns = set().union(*[INDICATOR_COLUMNS[ind['function']] for ind in all_indicators])
+    if not all(col in df.columns for col in required_columns):
+        raise ValueError(f"DataFrame missing required columns: {required_columns}")
+
+    lookbacks = []
+
+    for ind in all_indicators:
+        for val in ind.get("params", {}).values():
+            try:
+                if isinstance(val, list):
+                    if len(val) == 3:
+                        _, end, _ = val
+                        lookbacks.append(float(end))
+                    elif len(val) == 1:
+                        lookbacks.append(float(val[0]))
+                    else:
+                        lookbacks.extend([float(v) for v in val if isinstance(v, (int, float))])
+                elif isinstance(val, (int, float)):
+                    lookbacks.append(float(val))
+            except Exception as e:
+                logging.warning(f"Could not parse lookback from param: {val} → {e}")
+
+    max_lookback = max(lookbacks, default=0)
+
+    lstm_signals = None
+    lstm_predictions = None
+
+    if use_lstm:
+        max_lookback = max(max_lookback, max(lstm_config.get('lookback', [10, 11, 1])))
+    if len(df) < max_lookback:
+        raise ValueError(f"Insufficient data for calculations: {len(df)} rows")
+
+    if use_lstm:
+        logging.info(f"Training LSTM model for {symbol}")
+
+        # === 🧠 Multi-Feature Construction ===
+        df['RSI_14'] = df['close'].rolling(window=14).apply(lambda x: (x.diff().gt(0).sum() / len(x)) * 100)
+        df['MACD_diff_12_26_9'] = df['close'].ewm(span=12).mean() - df['close'].ewm(span=26).mean()
+        df['volatility'] = df['close'].rolling(window=14).std()
+        df['hour_norm'] = df.index.to_series().dt.hour / 23.0
+
+        # === 🧼 Fill missing values to prevent NaNs ===
+        df['RSI_14'] = df['RSI_14'].ffill().bfill()
+        df['MACD_diff_12_26_9'] = df['MACD_diff_12_26_9'].ffill().bfill()
+        df['volatility'] = df['volatility'].ffill().bfill()
+        df['hour_norm'] = df['hour_norm'].ffill().bfill()
+
+        feature_data = build_feature_tensor_from_config(config, df)
+
+        if np.isnan(feature_data).any():
+            logging.error("❌ NaNs detected in feature_data — skipping LSTM training.")
+            lstm_predictions = pd.Series(False, index=df.index)
+            lstm_signals = pd.Series(False, index=df.index)
+        else:
+            lookback_combinations = list(product(*[range(start, end + 1, step) for start, end, step in lstm_config.values()]))
+            best_lstm_return = -np.inf
+            lstm_predictions = pd.Series(False, index=df.index)
+            lstm_signals = pd.Series(False, index=df.index)
+
+            for idx, (lookback, epochs, batch_size) in enumerate(tqdm(lookback_combinations[:5], desc="🚀 LSTM Training Sweep")):
+                logging.info(f"🔄 Training LSTM combo {idx+1}/{len(lookback_combinations)} → lookback={lookback}, epochs={epochs}, batch_size={batch_size}")
+
+                try:
+                    result = train_lstm_model(
+                        feature_data,
+                        lookback=lookback,
+                        epochs=epochs,
+                        batch_size=batch_size,
+                        early_stopping_patience=5
+                    )
+
+                    preds = result["predictions"]
+                    lb    = result["lookback"]
+
+                    if lb + len(preds) <= len(df):
+                        temp_predictions = pd.Series(np.nan, index=df.index)
+                        temp_predictions.iloc[lb:lb + len(preds)] = preds.flatten()
+
+                        temp_signals = (temp_predictions > df['close']).astype(bool).fillna(False)
+
+                        combo = generate_param_combinations(config)[0][0]
+                        helper_result = run_backtest_helper((combo, df, temp_signals, None, indicators_dict, smoothing_log_buffer))
+
+                        if not isinstance(helper_result, tuple) or len(helper_result) != 6:
+                            raise ValueError("run_backtest_helper returned invalid format")
+
+                        _, entries, exits, _, _, _ = helper_result
+                        portfolio = vbt.Portfolio.from_signals(df['close'], entries, exits, init_cash=10000, freq='1d')
+                        total_return = portfolio.total_return()
+
+                        if total_return > best_lstm_return:
+                            best_lstm_return = total_return
+                            lstm_predictions = temp_predictions
+                            lstm_signals = temp_signals
+
+                        logging.info(f"✅ Combo {idx+1} → Return {total_return:.4f}")
+
+                    else:
+                        logging.warning("Skipping: lookback + predictions > df length")
+
+                except Exception as e:
+                    logging.error(f"💥 LSTM combo {idx+1} failed: {e}")
+                    continue
+
+                gc.collect()
+                torch.cuda.empty_cache()
+
+        num_processes = min(max(1, cpu_count() // 4), len(param_combinations))
+    mem = psutil.virtual_memory()
+    base_batch_size = max(1, len(param_combinations) // (num_processes * 2))
+    batch_size = min(base_batch_size, int((mem.available / 1e6) // max(1, len(df) // 1000)))
+
+    portfolios = {}
+    entries_dict = {}
+    exits_dict = {}
+    indicators_dict_results = {}
+
+    # === Optimization #9: Signal Stacking ===
+    stack_threshold = 2  # Require at least 2 indicators to agree
+
+    # === Optimization #4: Multi-Timeframe Confirmation ===
+    df_4h = df.resample('4h').agg({'close': 'last'}).ffill()
+    ema_4h = df_4h['close'].ewm(span=20).mean()
+    ema_4h_aligned = ema_4h.reindex(df.index, method='ffill')
+    mtf_confirm = df['close'] > ema_4h_aligned  # Confirm uptrend on higher timeframe
+
+    # === Optimization #5: Volume Surge Filter ===
+    if 'volume' in df.columns:
+        vol_avg = df['volume'].rolling(window=50).mean()
+        vol_surge = df['volume'] > 1.5 * vol_avg
+
+        # === Optimization #6: Crash Protection Logic ===
+        rolling_return = df['close'].pct_change(periods=15)
+        crash_mask = rolling_return > -0.03  # allow entries only if no recent crash
+
+        # === Optimization #8: Time-of-Day Bias ===
+        allowed_hours = set(range(9, 17))  # 9 AM to 4 PM
+        hour_mask = df.index.to_series().dt.hour.isin(allowed_hours)
+
+    else:
+        vol_surge = pd.Series(True, index=df.index)  # fallback if no volume data
+
+
+    # 🔢 Calculate total batch count
+    total_batches    = len(list(chunk_list(param_combinations, batch_size)))
+    batch_iterator   = chunk_list(param_combinations, batch_size)
+    global_start     = time.time()
+    smoothed_indicators_logged = set()  # Track which indicators have already been logged
+
+    for i, batch in enumerate(tqdm(
+        batch_iterator,
+        total=total_batches,
+        desc="🔄 Processing Batches",
+        unit="batch",
+        dynamic_ncols=True,
+        leave=False,
+        bar_format="{l_bar}{bar} [{percentage:3.0f}%] ETA: {remaining}s"
+    )):     
+        batch_start       = time.time()
+
+        # 🌐 Your batch processing logic goes here
+
+        elapsed_total     = time.time() - global_start
+        percent_complete  = round(((i + 1) / total_batches) * 100, 2)
+        est_total_time    = elapsed_total / ((i + 1) / total_batches)
+        est_remaining     = est_total_time - elapsed_total
+
+        logging.info(
+            f"✅ Batch {i+1}/{total_batches} [{percent_complete}%] ⏱ ETA: {est_remaining:.2f}s"
+        )
+
+        mem = psutil.virtual_memory()
+        if mem.percent > 85:
+            while mem.percent > 75:
+                time.sleep(3)
+                mem = psutil.virtual_memory()
+
+        with pool_context(processes=num_processes, maxtasksperchild=10) as pool:
+            try:
+                results = pool.map(run_backtest_helper, [(combo, df, lstm_signals, rsi, indicators_dict, smoothing_log_buffer) for combo, rsi in batch], chunksize=1)
+                # ✅ Log smoothing only once per indicator (after first batch)
+                if i == 0:
+                    newly_smoothed = set()
+                    for result in results:
+                        if len(result) == 6:
+                            _, _, _, _, _, smoothed = result
+                            newly_smoothed.update(smoothed)
+                    for ind in sorted(newly_smoothed - smoothed_indicators_logged):
+                        logging.info(f"🧼 Smoothing applied to: {ind}")
+                    smoothed_indicators_logged.update(newly_smoothed)
+
+                for result in results:
+                    try:
+                        combo, entries, exits, ind_series, rsi, smoothed = result
+                        if entries.sum() == 0 and exits.sum() == 0:
+                            continue
+
+                        combo_name = ' + '.join([name for name, _ in combo])
+                        prev_entries = entries.copy()
+
+                        # === Optimization #9: Signal Stacking — require multiple indicators to agree
+                        stack_mask = pd.Series(True, index=df.index)
+                        if config.get("use_signal_stacking", True) and isinstance(ind_series, dict) and ind_series:
+                            stacked_signals = pd.DataFrame(ind_series).astype(bool)
+                            if not stacked_signals.empty:
+                                stack_count = stacked_signals.sum(axis=1)
+                                stack_mask = stack_count >= stack_threshold
+                        entries = entries & stack_mask
+                        exits = exits & stack_mask
+
+                        # === Optimization #2: Volatility Filter — exclude low volatility zones
+                        if config.get("use_volatility_filter", True):
+                            atr = df['close'].rolling(window=14).std()
+                            atr_mean = atr.rolling(window=50).mean()
+                            vol_filter = atr < 2 * atr_mean
+                            entries = entries & vol_filter
+                            exits = exits & vol_filter
+
+                        # === Optimization #3: Regime Detection — only trade in trending markets
+                        is_trending = pd.Series(True, index=df.index)
+                        if config.get("use_regime_filter", True):
+                            adx = df['close'].rolling(window=14).std()
+                            adx_mean = adx.rolling(window=50).mean()
+                            adx_smooth = adx_mean.rolling(window=5).mean().ffill().bfill()
+                            is_trending = adx_smooth > adx_smooth.mean()
+                            entries = entries & is_trending
+                            exits = exits & is_trending
+
+                        # === Optimization #4: Multi-Timeframe Confirmation — confirm trend via 4h EMA
+                        if config.get("use_mtf_confirm", True):
+                            entries = entries & mtf_confirm
+                            exits = exits & mtf_confirm
+
+                        # === Optimization #5: Volume Surge Filter — entries during volume spikes
+                        if config.get("use_volume_surge", True):
+                            entries = entries & vol_surge
+                            exits = exits & vol_surge
+
+                        # === Optimization #6: Crash Protection — avoid recent dump zones
+                        if config.get("use_crash_protection", True):
+                            entries = entries & crash_mask
+                            exits = exits & crash_mask
+
+                        # === Optimization #8: Time-of-Day Bias — restrict trading to active hours
+                        if config.get("use_hour_mask", True):
+                            entries = entries & hour_mask
+                            exits = exits & hour_mask
+
+                        # === Optimization #1: Dynamic SL/TP using ATR — exit logic
+                        atr = df['close'].rolling(window=14).std()
+                        if config.get("use_trailing_exit", True):
+                            sl = atr * 1.5
+                            tp = atr * 2.5
+                        else:
+                            sl = None
+                            tp = None
+
+                        # === Optimization #3 (separate): Drawdown Guard — cancel trades if risk is too high
+                        if config.get("drawdown_guard", True):
+                            test_portfolio = vbt.Portfolio.from_signals(
+                                close=df['close'],
+                                entries=entries,
+                                exits=exits,
+                                init_cash=10000,
+                                freq='1d'
+                            )
+                            if test_portfolio.max_drawdown() > 0.05:
+                                entries[:] = False
+                                exits[:] = False
+
+                        portfolio = vbt.Portfolio.from_signals(
+                            close=df['close'],
+                            entries=entries,
+                            exits=exits,
+                            sl_stop=sl,
+                            tp_stop=tp,
+                            init_cash=10000,
+                            freq='1d'
+                        )
+                        portfolios[(combo, rsi)] = portfolio
+
+                        entries_dict[(combo, rsi)] = entries
+                        exits_dict[(combo, rsi)] = exits
+                        indicators_dict_results[(combo, rsi)] = ind_series
+                    except Exception as e:
+                        continue
+            except Exception as e:
+                continue
+
+        gc.collect()
+
+    if not portfolios:
+        raise ValueError("No valid portfolios generated")
+
+    best_combo = max(portfolios, key=lambda k: portfolios[k].total_return(), default=None)
+    if best_combo is None:
+        raise ValueError("No valid best combination found")
+    best_portfolio = portfolios[best_combo]
+    best_entries = entries_dict[best_combo]
+    best_exits = exits_dict[best_combo]
+    best_indicators = indicators_dict_results[best_combo]
+    best_return = best_portfolio.total_return()
+
+
+    plot_filepath = None
+    plot_fig = None
+    if plot:
+        try:
+            plot_fig = create_dynamic_plot(df, best_entries, best_exits, best_indicators, symbol, plot_config, best_combo[0], indicators_dict)
+            Path(paths['plots_dir']).mkdir(parents=True, exist_ok=True)
+            plot_filepath = os.path.join(paths['plots_dir'], f"backtest_{symbol}.html")
+            plot_fig.write_html(plot_filepath)
+        except Exception as e:
+            logging.info(f"Plot creation failed: {e}")
+
+    result_file = Path(paths['results_dir']) / f"results_{symbol}.pkl"
+    Path(paths['results_dir']).mkdir(parents=True, exist_ok=True)
+    with open(result_file, 'wb') as f:
+        pickle.dump({
+            'best_combo': best_combo[0],
+            'rsi_threshold': best_combo[1],
+            'best_return': best_return,
+            'use_lstm': use_lstm,
+            'plot_filepath': plot_filepath,
+            'symbol': symbol,
+        }, f)
+
+    combo_names = [name for name, _ in best_combo[0]]
+    params = [dict(p) for _, p in best_combo[0]]
+    entry_count = best_entries.sum()
+    exit_count = best_exits.sum()
+
+    strategy_lines = '\n'.join(
+        f"{name}({', '.join(f'{k}={v}' for k, v in param.items())})"
+        for name, param in zip(combo_names, params)
+    )
+
+    elapsed = best_portfolio.wrapper.index[-1] - best_portfolio.wrapper.index[0]
+
+
+    best_portfolio = portfolios[best_combo]
+    best_return = best_portfolio.total_return() * 100
+
+    summary_table = f"""
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ {symbol:<27} │
+    │ Best Strategy          │ {' + '.join(combo_names):<27} │
+    │ Entries / Exits        │ {f'{entry_count} / {exit_count}':<27} │
+    │ Best Return            │ {f'+{best_return:.2f}%':<27} │
+    │ Plot File              │ backtest_{symbol}.html       │
+    │ Time Elapsed           │ {str(elapsed):<27} │
+    └────────────────────────┴─────────────────────────────┘
+
+    """
+
+    # 🔥 Stylized log block
+
+    logging.info("Best strategy block")
+    logging.info(strategy_lines)
+    logging.info("Summary table")
+    logging.info("\n" + summary_table)
+
+    logging.info(f" Plot file saved: {plot_filepath}")
+    logging.info(f" Results file saved: {result_file}")
+    logging.info(f"💸🤑💰 Final Return: +{best_return:.2f}%")
+
+    werk_logger.setLevel(original_level)
+
+    csv_path = os.path.join("/home/madbob10/dash/data/csv_trade_logs/backtest", f"{config_name}.csv")
+    export_trades_to_csv(best_entries, best_exits, df, symbol, csv_path)
+    logging.info(f"🧾 Trade CSV exported: {csv_path}")
+
+    return portfolios, best_combo[0], best_return, best_entries, best_exits, lstm_predictions, plot_filepath, plot_fig

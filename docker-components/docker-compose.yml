@@ -9,7 +9,7 @@ services:
     ports:
       - "8050:8050"
     volumes:
-      - ./data:/home/isaac/Dash/data
+      - ./data:/home/madbob10/Dash/data
       # For development (uncomment to map source files for live editing)
       # - ./backtestrocm3.py:/app/backtestrocm3.py
       # - ./datalinux2.py:/app/datalinux2.py
