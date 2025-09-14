@@ -3,7 +3,7 @@ import os
 import json
 from trading_bot.config import settings
 from pathlib import Path
-from ...config.paths import CONFIG_DIR
+from ...config.paths import CONFIG_DIR 
 
 def get_data_view_content(selected_style):
     COLORS = selected_style['COLORS']

@@ -12,8 +12,12 @@ def register_callback(app):
         Input('reprocess-status', 'children')
     )
     def update_dropdowns(fetch_status, reprocess_status):
-        csv_files = [f for f in os.listdir(DATA_DIR) if f.endswith('.csv')]
+        data_dir_path = str(DATA_DIR)
+        if not os.path.exists(data_dir_path):
+            logging.error(f"DATA_DIR does not exist: {data_dir_path}")
+            return [], []
+        csv_files = [f for f in os.listdir(data_dir_path) if f.endswith('.csv')]
         logging.debug(f"Dropdown options: {csv_files}")
         options = [{'label': f, 'value': f} for f in csv_files]
-        backtest_options = options + [{'label': 'Entire File', 'value': 'all'}]
+        backtest_options = [{'label': 'Entire File', 'value': 'all'}] + options
         return options, backtest_options
