@@ -18,7 +18,7 @@ sys.path.append(str(Path(__file__).parent))
 try:
     from dash_app.components.layout.global_vars import get_layout as get_default_layout
     from dash_app.callbacks.callbacks import register_callbacks as register_default_callbacks
-    from generate_custom_css import generate_css
+    from assets.generate_custom_css import generate_css
 except ImportError as e:
     print(f"Failed to import modules: {e}")
     sys.exit(1)

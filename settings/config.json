@@ -750,7 +750,7 @@
     "figsize": [1200, 800]
   },
   "paths": {
-    "csv_dir": "data/logs",
+    "csv_dir": "data/csv_files",
     "plot_dir": "plots",
     "results_dir": "results"
   },
