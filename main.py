@@ -9,7 +9,7 @@ from pathlib import Path
 from dash import Dash
 from dash_app.components.layout.global_vars import (
     ORIGINAL_DARK, LIGHT_THEME, SOLARIZED_DARK, SOLARIZED_LIGHT, MONOKAI,
-    DRACULA, NORD, GRUVBOX_DARK, GRUVBOX_LIGHT, ONE_DARK , ISAAC_THEME
+    DRACULA, NORD, GRUVBOX_DARK, GRUVBOX_LIGHT, ONE_DARK, ISAAC_THEME
 )
 
 # Add project root to PYTHONPATH
@@ -17,9 +17,7 @@ sys.path.append(str(Path(__file__).parent))
 
 try:
     from dash_app.components.layout.global_vars import get_layout as get_default_layout
-    from live_trading_dashboard.components.backtest import get_layout as get_trading_layout
     from dash_app.callbacks.callbacks import register_callbacks as register_default_callbacks
-    from live_trading_dashboard.callbacks import register_callbacks as register_trading_callbacks
     from generate_custom_css import generate_css
 except ImportError as e:
     print(f"Failed to import modules: {e}")
@@ -106,7 +104,8 @@ def select_style():
         ("Nord", NORD),
         ("Gruvbox Dark", GRUVBOX_DARK),
         ("Gruvbox Light", GRUVBOX_LIGHT),
-        ("One Dark", ONE_DARK)
+        ("One Dark", ONE_DARK),
+        ("Isaac Theme", ISAAC_THEME)
     ]
 
     last_theme, last_theme_name = load_theme()
@@ -122,7 +121,7 @@ def select_style():
             print("Select a new style:")
             for i, (name, _) in enumerate(styles, 1):
                 print(f"{i}. {name}")
-            style_choice = input("Enter 1-10 (default is 1): ").strip()
+            style_choice = input("Enter 1-12 (default is 1): ").strip()
             
             try:
                 choice_idx = int(style_choice) - 1 if style_choice else 0
@@ -145,7 +144,7 @@ def select_style():
         print("No previous theme found. Select a style:")
         for i, (name, _) in enumerate(styles, 1):
             print(f"{i}. {name}")
-        choice = input("Enter 1-10 (default is 1): ").strip()
+        choice = input("Enter 1-12 (default is 1): ").strip()
         
         try:
             choice_idx = int(choice) - 1 if choice else 0
@@ -164,26 +163,13 @@ def select_style():
             save_theme("Original Dark")
             return ORIGINAL_DARK
 
-def select_layout(selected_style):
-    """Prompt user to select a layout."""
-    print("Select a layout:")
-    print("1. Trading Layout (port 8050)")
-    print("2. Default Layout (port 8051)")
-    choice = input("Enter 1 or 2 (default is 2): ").strip()
-    
-    if choice == '1':
-        print("Selected Trading Layout (port 8050)")
-        return get_trading_layout(), 8050, register_trading_callbacks
-    print("Selected Default Layout (port 8051)")
-    return get_default_layout(selected_style), 8051, register_default_callbacks
-
 # Initialize Dash app
 app = Dash(__name__, suppress_callback_exceptions=True, external_stylesheets=['/assets/custom_scrollbar.css'])
 
 # Store the latest plot state
 app.latest_plot = {'type': None, 'file': None, 'figure': None}
 
-# Select style and layout
+# Select style and always use default layout
 try:
     selected_style = select_style()
     generate_css(selected_style)
@@ -193,7 +179,8 @@ try:
     else:
         print(f"CSS file not found at {css_path}")
     app.selected_style = selected_style
-    layout, port, register_callbacks = select_layout(selected_style)
+    layout = get_default_layout(selected_style)
+    port = 8051
     kill_process_on_port(port)
     app.layout = layout
 except Exception as e:
@@ -202,7 +189,7 @@ except Exception as e:
 
 # Register callbacks
 try:
-    register_callbacks(app)
+    register_default_callbacks(app)
 except Exception as e:
     print(f"Error registering callbacks: {e}")
     sys.exit(1)
