@@ -8,7 +8,11 @@ def register_callback(app):
         Input('tabs', 'value')
     )
     def render_content(tab):
-        from dash_app.components.layout.global_vars import get_data_load_content, get_data_view_content
+        from dash_app.components.layout.global_vars import (
+            get_data_load_content,
+            get_data_view_content,
+            get_mt5_trading_content
+        )
         logging.debug(f"Rendering content for tab: {tab}")
         selected_style = getattr(app, 'selected_style', None)
         if selected_style is None:
@@ -19,4 +23,6 @@ def register_callback(app):
             return get_data_load_content(selected_style)
         elif tab == 'data-view':
             return get_data_view_content(selected_style)
+        elif tab == 'mt5-trading':
+            return get_mt5_trading_content(selected_style)
         return html.Div("Invalid tab selected")

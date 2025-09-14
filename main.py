@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import sys
 import os
 import subprocess
@@ -6,15 +5,14 @@ import platform
 import webbrowser
 import threading
 from pathlib import Path
+from flask import Flask
 from dash import Dash
 from dash_app.components.layout.global_vars import (
     ORIGINAL_DARK, LIGHT_THEME, SOLARIZED_DARK, SOLARIZED_LIGHT, MONOKAI,
     DRACULA, NORD, GRUVBOX_DARK, GRUVBOX_LIGHT, ONE_DARK, ISAAC_THEME
 )
-
 # Add project root to PYTHONPATH
 sys.path.append(str(Path(__file__).parent))
-
 try:
     from dash_app.components.layout.global_vars import get_layout as get_default_layout
     from dash_app.callbacks.callbacks import register_callbacks as register_default_callbacks
@@ -109,22 +107,21 @@ def select_style():
         ("One Dark", ONE_DARK),
         ("Isaac Theme", ISAAC_THEME)
     ]
-
     last_theme, last_theme_name = load_theme()
-    
+   
     if last_theme and last_theme_name:
         print(f"Last used theme: {last_theme_name}")
         print("Options:")
         print("1. Use last theme")
         print("2. Change theme")
         choice = input("Enter 1 or 2 (default is 1): ").strip()
-        
+       
         if choice == '2':
             print("Select a new style:")
             for i, (name, _) in enumerate(styles, 1):
                 print(f"{i}. {name}")
             style_choice = input("Enter 1-12 (default is 1): ").strip()
-            
+           
             try:
                 choice_idx = int(style_choice) - 1 if style_choice else 0
                 if 0 <= choice_idx < len(styles):
@@ -147,7 +144,7 @@ def select_style():
         for i, (name, _) in enumerate(styles, 1):
             print(f"{i}. {name}")
         choice = input("Enter 1-12 (default is 1): ").strip()
-        
+       
         try:
             choice_idx = int(choice) - 1 if choice else 0
             if 0 <= choice_idx < len(styles):
@@ -165,12 +162,12 @@ def select_style():
             save_theme("Original Dark")
             return ORIGINAL_DARK
 
-# Initialize Dash app
-app = Dash(__name__, suppress_callback_exceptions=True, external_stylesheets=['/assets/custom_scrollbar.css'])
-
+# Initialize Flask app as the backend
+flask_app = Flask(__name__)
+# Initialize Dash app, mounting it on Flask backend at /dash/ route
+app = Dash(__name__, server=flask_app, url_base_pathname='/dash/', suppress_callback_exceptions=True, external_stylesheets=['/assets/custom_scrollbar.css'])
 # Store the latest plot state
 app.latest_plot = {'type': None, 'file': None, 'figure': None}
-
 # Select style and always use default layout
 try:
     selected_style = select_style()
@@ -196,15 +193,20 @@ except Exception as e:
     print(f"Error registering callbacks: {e}")
     sys.exit(1)
 
+# Optional: Add a root route to Flask for non-Dash content (e.g., a landing page)
+@flask_app.route('/')
+def index():
+    return "Welcome to the Flask backend. Access the Dash app at <a href='/dash/'>/dash/</a>"
+
 if __name__ == '__main__':
     try:
         def run_app():
-            app.run(debug=False, port=port)
-        
+            flask_app.run(debug=False, port=port) # Run Flask directly instead of Dash
+       
         threading.Thread(target=run_app, daemon=True).start()
-        webbrowser.open(f'http://127.0.0.1:{port}')
+        webbrowser.open(f'http://127.0.0.1:{port}/dash/') # Open to Dash route
         while True:
             pass
     except Exception as e:
-        print(f"Error running Dash app on port {port}: {e}")
+        print(f"Error running Flask app on port {port}: {e}")
         sys.exit(1)
