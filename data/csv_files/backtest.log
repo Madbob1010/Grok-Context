@@ -1,0 +1,545 @@
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.29s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 86.35s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 54.37s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 36.95s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 25.61s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 17.27s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.42s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.84s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +3.76%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.76%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 17:36:32] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.33s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 84.10s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 53.03s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 36.20s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 25.13s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 16.92s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.36s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.86s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 12 / 75                     │
+    │ Best Return            │ +2.17%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.17%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 17:46:49] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.29s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 63.38s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 39.01s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 26.20s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 17.96s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 12.00s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 7.22s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.35s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=21)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 2155 / 5599                 │
+    │ Best Return            │ +0.96%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.96%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 17:51:20] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.37s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 82.22s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 51.66s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 35.20s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 24.52s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 16.46s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.07s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.69s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +3.76%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.76%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 17:56:42] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.37s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 82.20s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 51.80s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 35.74s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 24.82s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 16.67s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.22s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.79s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +0.04%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +0.04%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 17:58:42] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.25s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 88.66s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 55.61s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 38.01s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 26.22s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 17.57s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.72s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.98s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +3.76%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.76%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 18:01:15] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.29s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 80.85s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 50.99s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 34.78s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 24.29s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 16.43s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.09s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.71s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +3.76%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.76%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 18:05:54] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.13s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 58.84s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 36.13s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 24.26s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 16.63s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 11.03s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 6.70s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 3.10s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=28)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 2106 / 3304                 │
+    │ Best Return            │ +6.26%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +6.26%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 18:13:37] "POST /_dash-update-component HTTP/1.1" 200 -
+Backtest triggered
+127.0.0.1 - - [14/Sep/2025 18:14:02] "POST /_dash-update-component HTTP/1.1" 200 -
+Options parsed
+Config loaded
+Running backtest
+Processing symbol
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.12s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 28.14s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 20.85s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 15.91s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 12.19s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 8.85s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 5.77s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 2.84s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +3.76%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.76%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 18:14:31] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.25s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 87.67s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 54.48s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 37.19s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 25.84s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 17.48s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.73s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 5.01s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +3.76%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.76%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 18:16:21] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.21s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 83.08s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 52.20s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 35.52s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 24.71s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 16.56s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 10.12s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.72s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=14)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 33 / 65                     │
+    │ Best Return            │ +3.76%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: plots/backtest_BTCUSDT.html
+📊  Results file saved: results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +3.76%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [14/Sep/2025 18:17:39] "POST /_dash-update-component HTTP/1.1" 200 -

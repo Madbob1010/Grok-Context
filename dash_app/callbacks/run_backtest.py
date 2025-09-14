@@ -21,7 +21,7 @@ def save_result(symbol, best_combo, best_return, use_lstm, plot_filepath):
         "best_parameters": {
             indicator: {k: v for k, v in params} for indicator, params in best_combo
         },
-        "best_return": best_return * 100,  # Convert to percentage
+        "best_return": best_return,  
         "use_lstm": use_lstm,
         "plot_filepath": str(plot_filepath) if plot_filepath else None
     }
@@ -193,7 +193,7 @@ def register_callback(app):
                             param_dict = dict(params)
                             param_str = ', '.join(f"{k}={v}" for k, v in param_dict.items())
                             result_text += f"{indicator} ({param_str}), "
-                        result_text += f"Return: {best_return*100:.2f}%"
+                        result_text += f"Return: {best_return:.2f}%"
                         results.append(result_text)
 
                         try:
