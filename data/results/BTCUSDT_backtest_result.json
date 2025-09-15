@@ -10,5 +10,5 @@
     },
     "best_return": 3.760373453398843,
     "use_lstm": false,
-    "plot_filepath": "plots/backtest_BTCUSDT.html"
+    "plot_filepath": "data/plots/backtest_BTCUSDT.html"
 }

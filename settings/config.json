@@ -751,8 +751,8 @@
   },
   "paths": {
     "csv_dir": "data/csv_files",
-    "plot_dir": "plots",
-    "results_dir": "results"
+    "plot_dir": "data/plots",
+    "results_dir": "data/results"
   },
   "log_level": "INFO",
   "multiprocessing_timeout": 120,

@@ -4,8 +4,8 @@ from pathlib import Path
 # Define base directory relative to settings.py (Dash/dash_app/config -> Dash)
 BASE_DIR = Path(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 DATA_DIR = BASE_DIR / "data/csv_files"
-RESULTS_DIR = BASE_DIR / "results"
-PLOTS_DIR = BASE_DIR / "plots"
+RESULTS_DIR = BASE_DIR / "data/results"
+PLOTS_DIR = BASE_DIR / "data/plots"
 CONFIG_DIR = BASE_DIR / "settings"
 
 # Create directories if they don't exist

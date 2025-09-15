@@ -271,8 +271,8 @@ def register_callback(app):
                 },
                 "paths": {
                     "data_dir": "data/csv_files",
-                    "results_dir": "results",
-                    "plots_dir": "plots"
+                    "results_dir": "data/results",
+                    "plots_dir": "data/plots"
                 },
                 "log_level": "INFO",
                 "multiprocessing_timeout": 300
