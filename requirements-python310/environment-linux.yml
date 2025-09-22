@@ -1,4 +1,4 @@
-name: py310_backup
+name: py310_linux
 channels:
   - conda-forge
   - pytorch

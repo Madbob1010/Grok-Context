@@ -1,8 +1,7 @@
-name: py310_backup_windows
+name: py310_windows_amd
 channels:
   - conda-forge
   - pytorch
-  - nvidia  # For CUDA
   - defaults
 dependencies:
   - python=3.10.16
@@ -17,4 +16,3 @@ dependencies:
   - pytorch
   - torchvision
   - torchaudio
-  - pytorch-cuda=12.4  # Windows GPU support
