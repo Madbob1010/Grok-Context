@@ -641,3 +641,60 @@ RSI(length=14)
 🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
 ✅ Backtest complete
 127.0.0.1 - - [15/Sep/2025 18:55:00] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+========== 📈 BACKTEST STARTED ==========
+Backtest started
+[CONFIG] ⚙️  Config selected: WILLR RSI
+[DATA] 📦 Data loaded: BTCUSDT with 10081 rows
+[OPTIONS] 🧰 Options summary → Plot=Enabled | LSTM=Disabled
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+🧪 Param sweep summary: 36 combos across 4 processes (batch size: 4)
+
+✅ Batch 1/9 [11.11%] ⏱ ETA: 0.33s
+🧼 Smoothing applied to: RSI
+🧼 Smoothing applied to: WILLR
+✅ Batch 2/9 [22.22%] ⏱ ETA: 83.87s
+✅ Batch 3/9 [33.33%] ⏱ ETA: 52.29s
+✅ Batch 4/9 [44.44%] ⏱ ETA: 35.19s
+✅ Batch 5/9 [55.56%] ⏱ ETA: 24.25s
+✅ Batch 6/9 [66.67%] ⏱ ETA: 16.24s
+✅ Batch 7/9 [77.78%] ⏱ ETA: 9.88s
+✅ Batch 8/9 [88.89%] ⏱ ETA: 4.60s
+✅ Batch 9/9 [100.0%] ⏱ ETA: 0.00s
+
+========== 🌟 BEST STRATEGY ==========
+
+WILLR(timeperiod=14)
+RSI(length=5)
+
+========== 🧾 BACKTEST SUMMARY ==========
+
+
+
+    ┌────────────────────────┬─────────────────────────────┐
+    │ Symbol                 │ BTCUSDT                     │
+    │ Best Strategy          │ WILLR + RSI                 │
+    │ Entries / Exits        │ 12 / 75                     │
+    │ Best Return            │ +2.17%                      │
+    │ Plot File              │ backtest_BTCUSDT.html       │
+    │ Time Elapsed           │ 7 days 00:00:00             │
+    └────────────────────────┴─────────────────────────────┘
+
+    
+💾  Plot file saved: data/plots/backtest_BTCUSDT.html
+📊  Results file saved: data/results/results_BTCUSDT.pkl
+💸🤑💰 Final Return: +2.17%
+🧾 Trade CSV exported: /home/madbob10/dash/data/csv_trade_logs/backtest/WILLR RSI.csv
+✅ Backtest complete
+127.0.0.1 - - [22/Sep/2025 18:58:48] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:58:56] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:58:56] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:58:56] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -

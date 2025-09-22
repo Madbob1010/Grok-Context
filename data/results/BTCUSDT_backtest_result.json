@@ -5,10 +5,10 @@
             "timeperiod": 14
         },
         "RSI": {
-            "length": 14
+            "length": 5
         }
     },
-    "best_return": 3.760373453398843,
+    "best_return": 2.169086807773401,
     "use_lstm": false,
     "plot_filepath": "data/plots/backtest_BTCUSDT.html"
 }

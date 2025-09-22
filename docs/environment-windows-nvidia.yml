@@ -1,0 +1,20 @@
+name: py310_backup_windows
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia  # For CUDA
+  - defaults
+dependencies:
+  - python=3.10.16
+  - maturin
+  - ta-lib
+  - vectorbt
+  - numba=0.56.4
+  - numpy=1.23.5
+  - dash
+  - colorama
+  - dash-bootstrap-components
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.4  # Windows GPU support
