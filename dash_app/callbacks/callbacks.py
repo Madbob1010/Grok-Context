@@ -1,4 +1,4 @@
-# /home/isaac/dash/dash_app/callbacks/callbacks.py
+
 from dash import Dash
 import logging
 import importlib

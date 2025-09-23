@@ -14,6 +14,7 @@ from tqdm import tqdm
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 import plotly.graph_objects as go
+from dash_app.config.paths import HISTORY_DIR
 
 from trading_bot.backtest.backtester.setup_logging import setup_logging
 from trading_bot.backtest.backtester.generate_param_combinations import generate_param_combinations
@@ -438,7 +439,7 @@ def run_vectorbt_backtest(
 
     werk_logger.setLevel(original_level)
 
-    csv_path = os.path.join("/home/madbob10/dash/data/csv_trade_logs/backtest", f"{config_name}.csv")
+    csv_path = os.path.join(HISTORY_DIR, f"{config_name}.csv")
     export_trades_to_csv(best_entries, best_exits, df, symbol, csv_path)
     logging.info(f"🧾 Trade CSV exported: {csv_path}")
 

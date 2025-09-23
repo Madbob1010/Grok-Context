@@ -208,7 +208,7 @@ def process_symbol(symbol: str, start_date: datetime.datetime, end_date: datetim
         print(f"{Fore.RED}❌ Error with {symbol}: {e}{Style.RESET_ALL}")
         return ""
 
-def fetch_multiple_cryptos(symbols: list, start_date: datetime.datetime, end_date: datetime.datetime, data_dir: str = "/home/madbob10/Dash/data/") -> list:
+def fetch_multiple_cryptos(symbols: list, start_date: datetime.datetime, end_date: datetime.datetime, data_dir: str = DATA_DIR) -> list:
     """
     Fetch and update 1-minute data for multiple cryptocurrencies using multiprocessing.
     Returns a list of saved CSV paths.
