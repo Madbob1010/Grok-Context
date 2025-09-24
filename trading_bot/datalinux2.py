@@ -111,7 +111,7 @@ def update_crypto_csv(symbol: str, start_date: datetime.datetime, end_date: date
     """
     start_str = start_date.strftime("%Y-%m-%d")
     end_str = end_date.strftime("%Y-%m-%d")
-    filename = f"{symbol}_1m_{start_str}:{end_str}.csv"
+    filename = f"{symbol}_1m_{start_str}to{end_str}.csv"
     csv_path = os.path.join(os.path.expanduser(data_dir), filename)
 
     if os.path.exists(csv_path):
@@ -181,7 +181,7 @@ def reprocess_csv(csv_path: str, start_date: Optional[datetime.datetime], end_da
         symbol = os.path.basename(csv_path).split('_')[0]
         start_str = df['timestamp'].min().strftime("%Y-%m-%d")
         end_str = df['timestamp'].max().strftime("%Y-%m-%d")
-        new_filename = f"{symbol}_{timeframe}_{start_str}:{end_str}.csv"
+        new_filename = f"{symbol}_{timeframe}_{start_str}to{end_str}.csv"
         new_csv_path = os.path.join(data_dir, new_filename)
         
         # Save reprocessed CSV
