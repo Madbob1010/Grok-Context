@@ -1,4 +1,4 @@
-name: py310_windows_amd
+name: py310
 channels:
   - conda-forge
   - pytorch

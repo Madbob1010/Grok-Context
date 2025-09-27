@@ -698,3 +698,15 @@ RSI(length=5)
 127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -
 127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -
 127.0.0.1 - - [22/Sep/2025 18:59:09] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+
+AD()
+WILLR(timeperiod=21)
+Exception occurred: Cannot save file into a non-existent directory: 'C:\Users\Jamie\dash\data\history'
+127.0.0.1 - - [27/Sep/2025 13:19:40] "POST /dash/_dash-update-component HTTP/1.1" 200 -

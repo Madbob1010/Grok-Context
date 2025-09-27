@@ -1,0 +1,98 @@
+name: py310
+channels:
+  - conda-forge
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.10
+  # Core scientific stack
+  - numpy=1.23.5
+  - numba=0.56.4
+  - scipy=1.10.1
+  - pandas=1.5.3
+  - scikit-learn=1.2.2
+  - statsmodels=0.14.3
+  - bottleneck
+  - numexpr
+  - matplotlib=3.7.3
+  - seaborn
+  - h5py
+  - pyarrow
+  - xarray
+  - tables
+  - rtree
+  - ta-lib
+  # PyTorch stack
+  - pytorch
+  - torchvision
+  - torchaudio
+  # Dash / visualization
+  - dash
+  - dash-bootstrap-components
+  - plotly
+  - bokeh
+  - holoviews
+  - hvplot
+  - datashader
+  - panel
+  - streamlit
+  - altair
+  # Utilities
+  - colorama
+  - flask
+  - sqlalchemy
+  - cryptography
+  - requests
+  - httpx
+  - aiohttp
+  - aiobotocore
+  - boto3
+  - botocore=1.35.74
+  - dask
+  - distributed
+  - s3fs
+  - fsspec
+  - pyodbc
+  - pygit2
+  - watchdog
+  - pytest
+  - black
+  - flake8
+  - mypy
+  - autopep8
+  - yapf
+  - ipython
+  - ipykernel
+  - jupyter
+  - jupyterlab
+  - spyder
+  - spyder-kernels
+  # C / system libs
+  - cmake
+  - gmpy2
+  - lxml
+  - pyqt
+  - pyqtwebengine
+  - sip
+  - libffi
+  - libxml2
+  - libxslt
+  # For Rust/Python bindings
+  - maturin
+  # Pip-only packages
+  - pip
+  - pip:
+      - vectorbt==0.28.0
+      - MetaTrader5
+      - metaapi-cloud-copyfactory-sdk==11.1.1
+      - metaapi-cloud-metastats-sdk==5.1.0
+      - hf-xet==1.1.7
+      - python-engineio==3.14.2
+      - python-socketio==4.6.1
+      - scrapy==2.11.2
+      - twisted==24.7.0
+      - service-identity
+      - vosk==0.3.44
+      - pygments
+      - rich
+      - streamlit
