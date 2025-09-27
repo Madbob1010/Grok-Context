@@ -3,7 +3,7 @@ import platform
 import sys
 import torch
 from colorama import Fore, Style
-from typing import Optional
+from typing import Optional, Any
 import talib
 import numpy as np
 
@@ -29,65 +29,8 @@ def setup_pytorch():
         logging.error(f"PyTorch with ROCm setup failed: {e}")
         return False         
 
-       # Validation Function
-def validate_indicator_output(name: str, result: any) -> bool:
-    """Validate the output of an indicator."""
-    print(f"\nValidating {name}...")
-    try:
-        if isinstance(result, tuple):
-            arrays = result
-        else:
-            arrays = (result,)
-        
-        for i, arr in enumerate(arrays):
-            if not isinstance(arr, np.ndarray):
-                print(f"{Fore.RED}[ERROR] {name} output {i} is not a numpy array: {type(arr)}{Style.RESET_ALL}")
-                return False
-            
-            nan_count = np.isnan(arr).sum()
-            inf_count = np.isinf(arr).sum()
-            print(f"{name} output {i} - NaN count: {nan_count}, Inf count: {inf_count}, Length: {arr.size}")
-            
-            if nan_count > 0:
-                first_valid = np.where(~np.isnan(arr))[0]
-                if len(first_valid) > 0:
-                    first_valid_idx = first_valid[0]
-                    if np.any(np.isnan(arr[first_valid_idx:])):
-                        print(f"{Fore.RED}[ERROR] {name} output {i} has NaN values after initial lookback period{Style.RESET_ALL}")
-                        return False
-                else:
-                    print(f"{Fore.RED}[ERROR] {name} output {i} is all NaN{Style.RESET_ALL}")
-                    return False
-            
-            if inf_count > 0:
-                print(f"{Fore.RED}[ERROR] {name} output {i} contains infinite values{Style.RESET_ALL}")
-                return False
-            
-            if name in ["RSI", "MFI", "ULTOSC", "PLUS_DI", "MINUS_DI", "ADX", "DX", "ADXR"]:
-                if np.any(arr[~np.isnan(arr)] < 0) or np.any(arr[~np.isnan(arr)] > 100):
-                    print(f"{Fore.RED}[ERROR] {name} output {i} values out of range [0, 100]{Style.RESET_ALL}")
-                    return False
-            elif name == "WILLR":
-                if np.any(arr[~np.isnan(arr)] < -100) or np.any(arr[~np.isnan(arr)] > 0):
-                    print(f"{Fore.RED}[ERROR] {name} output {i} values out of range [-100, 0]{Style.RESET_ALL}")
-                    return False
-            elif name in ["CDL2CROWS", "CDL3BLACKCROWS", "CDL3INSIDE", "CDL3LINESTRIKE", "CDL3OUTSIDE", "CDLABANDONEDBABY"]:
-                if np.any(~np.isin(arr[~np.isnan(arr)], [-100, 0, 100])):
-                    print(f"{Fore.RED}[ERROR] {name} output {i} values not in [-100, 0, 100]{Style.RESET_ALL}")
-                    return False
-            elif name == "CORREL":
-                if np.any(arr[~np.isnan(arr)] < -1) or np.any(arr[~np.isnan(arr)] > 1):
-                    print(f"{Fore.RED}[ERROR] {name} output {i} values out of range [-1, 1]{Style.RESET_ALL}")
-                    return False
-        
-        print(f"{Fore.GREEN}[OK] {name} validation passed{Style.RESET_ALL}")
-        return True
-    except Exception as e:
-        print(f"{Fore.RED}[ERROR] Validation for {name} failed: {e}{Style.RESET_ALL}")
-        return False
-
 # Validation Function
-def validate_indicator_output(name: str, result: any) -> bool:
+def validate_indicator_output(name: str, result: Any) -> bool:
     """Validate the output of an indicator."""
     print(f"\nValidating {name}...")
     try:
@@ -216,7 +159,12 @@ def calculate_macd_talib(close: np.ndarray, fastperiod: int = 12, slowperiod: in
     
     try:
         # Replace NaN/infinite values with interpolated values
-        close = np.nan_to_num(close, nan=np.nanmean(close), posinf=np.nanmax(close), neginf=np.nanmin(close))
+        close = np.nan_to_num(
+            close,
+            nan=float(np.nanmean(close)),
+            posinf=float(np.nanmax(close)),
+            neginf=float(np.nanmin(close))
+        )
         macd, signal, hist = talib.MACD(close, fastperiod=fastperiod, slowperiod=slowperiod, signalperiod=signalperiod)
         if trim_nans:
             valid = ~np.isnan(macd) & ~np.isnan(signal) & ~np.isnan(hist)

@@ -4,7 +4,7 @@ import logging
 from typing import Dict, Optional
 from trading_bot.utils.helpers import INDICATOR_FUNCTIONS, INDICATOR_COLUMNS
 
-def compute_indicator(df: pd.DataFrame, indicator: Dict, params: Dict, cache: Dict = None, smoothed_indicators: Optional[set] = None) -> Dict[str, pd.Series]:
+def compute_indicator(df: pd.DataFrame, indicator: Dict, params: Dict, cache: Optional[Dict] = None, smoothed_indicators: Optional[set] = None) -> Dict[str, pd.Series]:
     # === Optimization #7: Define noisy indicators to smooth ===
     NOISY_INDICATORS = {
         'RSI', 'RSID', 'RSIK', 'CCI', 'WILLR', 'STOCH', 'STOCHRSI',

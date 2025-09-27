@@ -19,7 +19,7 @@ def load_and_validate_data(csv_file: str) -> tuple[pd.DataFrame, str]:
         if not all(col in df.columns for col in expected_columns):
             logging.warning(f"Missing expected columns in {csv_file}")
             print(f"{Fore.YELLOW}[WARN] Skipping {symbol}: Missing expected columns{Style.RESET_ALL}")
-            return None, symbol
+            return pd.DataFrame(), symbol
         
         df['timestamp'] = pd.to_datetime(df['timestamp'])
         df = df.set_index('timestamp')
@@ -31,4 +31,4 @@ def load_and_validate_data(csv_file: str) -> tuple[pd.DataFrame, str]:
     except Exception as e:
         logging.error(f"Error loading {csv_file}: {e}")
         print(f"{Fore.RED}[ERROR] Failed to process {csv_file}: {e}{Style.RESET_ALL}")
-        return None, None
+        return pd.DataFrame(), ""

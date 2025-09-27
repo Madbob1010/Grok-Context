@@ -111,7 +111,7 @@ def register_callback(app):
             if not config_path.exists():
                 logging.error(f"Config file not found at {config_path}")
                 raise FileNotFoundError(f"Config file not found at {config_path}")
-            config = load_config(config_path)
+            config = load_config(str(config_path))
             logging.info("Config loaded")
 
             config["enabled_optimizations"]     = selected_opts or []

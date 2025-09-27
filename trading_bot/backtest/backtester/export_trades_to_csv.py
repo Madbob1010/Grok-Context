@@ -12,8 +12,17 @@ def export_trades_to_csv(entries: pd.Series, exits: pd.Series, df: pd.DataFrame,
     for entry_time in entry_times:
         try:
             exit_time = next(paired_exits)
-            entry_price = df.loc[entry_time, 'close']
-            exit_price = df.loc[exit_time, 'close']
+            entry_val = df.loc[entry_time, 'close']
+            exit_val = df.loc[exit_time, 'close']
+            if isinstance(entry_val, (int, float, complex)):
+                entry_price = float(entry_val.real if isinstance(entry_val, complex) else entry_val)
+            else:
+                raise TypeError(f"Entry value at {entry_time} is not a numeric type: {type(entry_val)}")
+
+            if isinstance(exit_val, (int, float, complex)):
+                exit_price = float(exit_val.real if isinstance(exit_val, complex) else exit_val)
+            else:
+                raise TypeError(f"Exit value at {exit_time} is not a numeric type: {type(exit_val)}")
 
             trade_type = "Buy" if entry_price < exit_price else "Sell"
             volume = 1.0  # Customize if needed

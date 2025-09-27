@@ -751,3 +751,44 @@ Final Return: +0.32%
 Trade CSV exported: C:\Users\Jamie\dash\data\history\AD WILLR.csv
 Post-backtest metrics: CPU 32.1% | Memory 50.8% | Total rows processed: 90729
 127.0.0.1 - - [27/Sep/2025 13:35:54] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+------------------------------
+Pre-backtest metrics: CPU 0.0% | Memory 53.8%
+
+Batch 1/9 [11.11%] ETA: 0.01s
+Batch metrics: CPU 26.1% | Memory 53.8% | Delta CPU +26.10%
+Smoothing applied to: WILLR
+Batch 2/9 [22.22%] ETA: 47.94s
+Batch metrics: CPU 29.1% | Memory 53.9% | Delta CPU +29.10%
+Batch 3/9 [33.33%] ETA: 37.73s
+Batch metrics: CPU 30.7% | Memory 53.9% | Delta CPU +30.70%
+Batch 4/9 [44.44%] ETA: 30.29s
+Batch metrics: CPU 36.5% | Memory 53.8% | Delta CPU +36.50%
+Batch 5/9 [55.56%] ETA: 23.58s
+Batch metrics: CPU 32.0% | Memory 53.9% | Delta CPU +32.00%
+Batch 6/9 [66.67%] ETA: 17.34s
+Batch metrics: CPU 30.9% | Memory 53.9% | Delta CPU +30.90%
+Batch 7/9 [77.78%] ETA: 11.40s
+Batch metrics: CPU 34.3% | Memory 53.9% | Delta CPU +34.30%
+Batch 8/9 [88.89%] ETA: 5.63s
+Batch metrics: CPU 32.1% | Memory 53.9% | Delta CPU +32.10%
+Batch 9/9 [100.0%] ETA: 0.00s
+Batch metrics: CPU 33.0% | Memory 53.9% | Delta CPU +33.00%
+AD()
+WILLR(timeperiod=21)
+
+    +------------------------+-----------------------------+
+    | Symbol                | BTCUSDT                     |
+    | Best Strategy         | AD + WILLR                  |
+    | Entries / Exits       | 64 / 54                     |
+    | Best Return           | +0.32%                      |
+    | Plot File             | backtest_BTCUSDT.html      |
+    | Time Elapsed          | 7 days 00:00:00             |
+    +------------------------+-----------------------------+
+    
+Final Return: +0.32%
+Trade CSV exported: C:\Users\Jamie\dash\data\history\AD WILLR.csv
+Post-backtest metrics: CPU 32.0% | Memory 54.0% | Total rows processed: 90729
+127.0.0.1 - - [27/Sep/2025 14:28:32] "POST /dash/_dash-update-component HTTP/1.1" 200 -

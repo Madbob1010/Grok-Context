@@ -45,7 +45,7 @@ def apply_condition(indicator_df: pd.DataFrame, condition_template: str, indicat
         condition = rewrite_condition(condition)
 
         # Evaluate final condition
-        local_vars = indicator_df.to_dict('series')
+        local_vars = {str(k): v for k, v in indicator_df.to_dict('series').items()}
         result = eval(condition, {}, local_vars)
 
         return pd.Series(result).astype(bool).fillna(False)

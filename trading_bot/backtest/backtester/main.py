@@ -15,8 +15,8 @@ if __name__ == "__main__":
     symbol = "BTCUSDT"
     data_path = os.path.join(DATA_DIR, "BTCUSDT_1m_2025-06-21:2025-06-28.csv")
     df = pd.read_csv(data_path, parse_dates=['timestamp'], index_col='timestamp')
-    portfolios, best_combo, best_return, best_entries, best_exits, lstm_predictions, plot_filepath = main(
+    portfolios, best_combo, best_return, best_entries, best_exits, lstm_predictions, plot_filepath, plot_figure = main(
         df, symbol, config_path, use_lstm=False, plot=True
     )
 
-__all__ = ['run_vectorbt_backtest', 'load_config', 'StyledFormatter']
+__all__ = ['run_vectorbt_backtest', 'load_config']
