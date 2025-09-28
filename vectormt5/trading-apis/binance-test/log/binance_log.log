@@ -1,0 +1,35 @@
+2025-09-28 08:41:32,039 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 08:41:32,998 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv
+2025-09-28 08:41:46,504 [INFO] Live mode stopped by user
+2025-09-28 08:48:47,825 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 08:48:48,459 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv
+2025-09-28 08:48:51,218 [INFO] Live mode stopped by user
+2025-09-28 09:28:36,249 [INFO] Wiped existing C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv
+2025-09-28 09:28:36,249 [INFO] Preloading 1 days for BTCUSDT
+2025-09-28 09:28:37,429 [INFO] Preloaded data to C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv
+2025-09-28 09:28:37,429 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 09:28:45,866 [INFO] Live mode stopped by user
+2025-09-28 09:29:42,783 [INFO] Wiped existing C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv
+2025-09-28 09:29:42,784 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 09:29:43,533 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv (price change)
+2025-09-28 09:29:47,850 [INFO] Live mode stopped by user
+2025-09-28 09:43:13,682 [INFO] Starting live mode for ETHUSDT at 1m, updating every 60s
+2025-09-28 09:43:14,395 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/ETHUSDT_live.csv (price change)
+2025-09-28 09:43:16,984 [INFO] Live mode stopped by user
+2025-09-28 09:43:25,908 [INFO] Starting live mode for XRPUSDT at 1m, updating every 60s
+2025-09-28 09:43:26,507 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/XRPUSDT_live.csv (price change)
+2025-09-28 09:44:27,089 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/XRPUSDT_live.csv (price change)
+2025-09-28 09:45:27,725 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/XRPUSDT_live.csv (price change)
+2025-09-28 09:46:28,329 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/XRPUSDT_live.csv (price change)
+2025-09-28 09:47:27,292 [INFO] Live mode stopped by user
+2025-09-28 09:49:21,609 [INFO] Wiped existing C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data/BTCUSDT_live.csv
+2025-09-28 09:49:21,609 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 09:49:22,263 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data/BTCUSDT_live.csv (price change)
+2025-09-28 09:49:49,130 [INFO] Live mode stopped by user
+2025-09-28 09:50:22,503 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 09:50:23,224 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data/BTCUSDT_live.csv (price change)
+2025-09-28 09:50:27,958 [INFO] Live mode stopped by user
+2025-09-28 09:50:41,633 [INFO] Wiped existing C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data/BTCUSDT_live.csv
+2025-09-28 09:50:41,633 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 09:50:42,229 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data/BTCUSDT_live.csv (price change)
+2025-09-28 09:50:46,718 [INFO] Live mode stopped by user

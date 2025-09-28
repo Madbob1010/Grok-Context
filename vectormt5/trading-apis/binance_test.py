@@ -7,7 +7,7 @@ import time
 import logging
 
 # Setup logging
-log_dir = 'C:/Users/Jamie/dash/vectormt5/trading-apis'
+log_dir = 'C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/log'
 os.makedirs(log_dir, exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
@@ -20,6 +20,9 @@ logging.basicConfig(
 
 # Define local timezone (AST, UTC-4 for Nova Scotia)
 LOCAL_TZ = pytz.timezone('America/Halifax')
+
+# Symbol mapping
+SYMBOL_MAP = {'1': 'BTCUSDT', '2': 'ETHUSDT', '3': 'XRPUSDT'}
 
 def fetch_binance_klines(symbol='BTCUSDT', interval='1m', start_time=None, end_time=None, limit=1000):
     """Fetch OHLCV data from Binance API and convert timestamps to AST."""
@@ -58,52 +61,61 @@ def fetch_binance_klines(symbol='BTCUSDT', interval='1m', start_time=None, end_t
         return None
 
 if __name__ == '__main__':
-    print('Configure Binance Data Feed Settings:')
-    symbol = input('Enter symbol (BTCUSDT, ETHUSDT, XRPUSDT): ').upper()
-    mode = input('Mode (historical/live): ').lower()
+    print('Configure Binance Live Data Feed Settings:')
+    symbol_input = input('Enter symbol(s) (1=BTCUSDT, 2=ETHUSDT, 3=XRPUSDT; comma-separated or single): ')
+    symbols = [SYMBOL_MAP.get(s.strip(), None) for s in symbol_input.split(',')]
+    symbols = [s for s in symbols if s]  # Filter invalid
+    if not symbols:
+        print('Invalid symbol selection.')
+        logging.error('Invalid symbol selection')
+        exit()
     interval = input('Interval (e.g., 1m, 5m, 1h): ')
-    mt5_symbol = symbol.replace('USDT', 'USD')
-    output_dir = 'C:/Users/Jamie/dash/vectormt5/trading-apis'
-    
-    if mode == 'historical':
-        days = int(input('Number of days back (e.g., 7): '))
-        start_time = datetime.now(pytz.UTC) - timedelta(days=days)
-        end_time = datetime.now(pytz.UTC)
-        logging.info(f'Fetching historical {symbol} {interval} data for {days} days')
-        df = fetch_binance_klines(symbol, interval, start_time, end_time)
-        if df is not None:
-            raw_csv = f'{output_dir}/{symbol}_{interval}_historical.csv'
-            mt5_csv = f'{output_dir}/{mt5_symbol}_{interval}.csv'
-            # Save raw data with AST timestamps
-            df.to_csv(raw_csv, index=False)
-            # Format for MT5 import (YYYY.MM.DD HH:MM, no timezone)
-            df['DateTime'] = df['timestamp'].dt.strftime('%Y.%m.%d %H:%M')
-            df = df[['DateTime', 'open', 'high', 'low', 'close', 'volume']].rename(columns={'open':'Open', 'high':'High', 'low':'Low', 'close':'Close', 'volume':'Volume'})
-            df.to_csv(mt5_csv, index=False, sep=',', header=False)
-            print(f'Formatted CSV saved to {mt5_csv}. Import to MT5 History Center for {mt5_symbol} {interval.upper()}. Timestamps in AST (UTC-4).')
-            logging.info(f'Historical data saved to {raw_csv} and {mt5_csv}')
-        else:
-            print('Failed to fetch historical data.')
-    elif mode == 'live':
-        update_sec = int(input('Update interval in seconds (e.g., 60): '))
+    preload_days = int(input('Preload days of historical data (0 to skip): '))
+    update_sec = int(input('Update interval in seconds (e.g., 60): '))
+    output_dir = 'C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data'
+    os.makedirs(output_dir, exist_ok=True)  # Create the live_data directory if it doesn't exist
+    last_prices = {}  # Track last close prices per symbol
+    for symbol in symbols:
         csv_path = f'{output_dir}/{symbol}_live.csv'
-        logging.info(f'Starting live mode for {symbol} at {interval}, updating every {update_sec}s')
-        print(f'Live mode: Fetching latest {interval} data every {update_sec}s. Appending to {csv_path} (AST timestamps). Press Ctrl+C to stop.')
-        while True:
-            try:
+        # Wipe existing CSV
+        if os.path.exists(csv_path):
+            os.remove(csv_path)
+            logging.info(f'Wiped existing {csv_path}')
+        # Preload historical data if requested (for initial population)
+        if preload_days > 0:
+            start_time = datetime.now(pytz.UTC) - timedelta(days=preload_days)
+            end_time = datetime.now(pytz.UTC)
+            logging.info(f'Preloading {preload_days} days for {symbol}')
+            df = fetch_binance_klines(symbol, interval, start_time, end_time)
+            if df is not None:
+                df.to_csv(csv_path, index=False)
+                last_prices[symbol] = df['close'].iloc[-1] if not df.empty else None
+                logging.info(f'Preloaded data to {csv_path}')
+            else:
+                print(f'Failed to preload data for {symbol}.')
+        else:
+            last_prices[symbol] = None
+    logging.info(f'Starting live mode for {", ".join(symbols)} at {interval}, updating every {update_sec}s')
+    print(f'Live mode: Fetching latest {interval} data every {update_sec}s. Appending to per-symbol CSVs (AST timestamps) in {output_dir}. Press Ctrl+C to stop.')
+    while True:
+        try:
+            for symbol in symbols:
+                csv_path = f'{output_dir}/{symbol}_live.csv'
                 df = fetch_binance_klines(symbol, interval, limit=1)
                 if df is not None:
-                    print(f'Fetched {symbol} at {df["timestamp"].iloc[-1]}: Close={df["close"].iloc[-1]}')
-                    with open(csv_path, 'a') as f:
-                        df.to_csv(f, header=not os.path.exists(csv_path), index=False)
-                    logging.info(f'Appended live data to {csv_path}')
+                    current_close = df['close'].iloc[-1]
+                    if last_prices.get(symbol) is None or current_close != last_prices[symbol]:
+                        print(f'Fetched {symbol} at {df["timestamp"].iloc[-1]}: Close={current_close} (change detected)')
+                        with open(csv_path, 'a') as f:
+                            df.to_csv(f, header=not os.path.exists(csv_path), index=False)
+                        logging.info(f'Appended live data to {csv_path} (price change)')
+                        last_prices[symbol] = current_close
+                    else:
+                        print(f'No price change for {symbol}; skipping append.')
                 else:
-                    print('No new data fetched.')
-                time.sleep(update_sec)
-            except KeyboardInterrupt:
-                print('Live mode stopped.')
-                logging.info('Live mode stopped by user')
-                break
-    else:
-        print('Invalid mode. Choose "historical" or "live".')
-        logging.error('Invalid mode selected')
+                    print(f'No new data fetched for {symbol}.')
+            time.sleep(update_sec)
+        except KeyboardInterrupt:
+            print('Live mode stopped.')
+            logging.info('Live mode stopped by user')
+            break
