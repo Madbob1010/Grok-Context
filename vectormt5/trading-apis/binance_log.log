@@ -1,3 +1,6 @@
 2025-09-28 08:41:32,039 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
 2025-09-28 08:41:32,998 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv
 2025-09-28 08:41:46,504 [INFO] Live mode stopped by user
+2025-09-28 08:48:47,825 [INFO] Starting live mode for BTCUSDT at 1m, updating every 60s
+2025-09-28 08:48:48,459 [INFO] Appended live data to C:/Users/Jamie/dash/vectormt5/trading-apis/BTCUSDT_live.csv
+2025-09-28 08:48:51,218 [INFO] Live mode stopped by user
