@@ -62,18 +62,15 @@ def show_progress(message, duration=None):
         return spinner
 
 def list_available_servers():
-    """List available servers in MT5 terminal (post-init; no full API scan)."""
+    """List available servers in MT5 terminal."""
     try:
         logging.info("Initializing MT5 for server check")
-        if not mt5.initialize(path=TERMINAL_PATH, timeout=30000):
+        if not mt5.initialize(path=TERMINAL_PATH):
             logging.error(f"Failed to initialize MT5 for server check: {mt5.last_error()}")
             return []
-        terminal_info = mt5.terminal_info()
-        servers = [terminal_info.server] if terminal_info and terminal_info.server else []
+        account_info = mt5.account_info()
+        servers = [account_info.server] if account_info and account_info.server else []
         logging.info(f"Available servers: {servers}")
-        print(terminal_info.servers)  # Log servers for verification
-        if not servers:
-            print("⚠️ Empty servers—scan in MT5 (Ctrl+O > Server > Scan) and retry.")
         mt5.shutdown()
         return servers
     except Exception as e:
@@ -83,14 +80,14 @@ def list_available_servers():
 
 def test_mt5(login, password, server, retries=3):
     """
-    Test MT5 connection, fetch BTCUSD tick (with time conversion), and trade execution.
+    Test MT5 connection and fetch BTCUSD tick data.
     Args:
         login (int): MT5 account login number
         password (str): MT5 account password
         server (str): MT5 server name
         retries (int): Number of connection attempts
     Returns:
-        bool: True if all tests succeed, False otherwise
+        bool: True if connection and tick fetch succeed, False otherwise
     """
     logging.info("Starting MT5 connection test")
     # Verify terminal path exists
@@ -117,11 +114,11 @@ def test_mt5(login, password, server, retries=3):
         return False
     print("✅")
 
-    success_count = 0
     for i in range(retries):
         logging.info(f"Attempt {i+1}/{retries} to connect to MT5")
         print(f"\n🔄 Attempt {i+1}/{retries}...")
-        # Shutdown with progress
+        # Show progress for shutdown and backoff
+        spinner = itertools.cycle(['|', '/', '-', '\\'])
         print("🛑 Shutting down MT5... [", end="", flush=True)
         try:
             mt5.shutdown()
@@ -129,10 +126,11 @@ def test_mt5(login, password, server, retries=3):
         except Exception as e:
             logging.error(f"Error during MT5 shutdown: {e}")
             debug_trace("MT5 shutdown failed")
+        print(f"\b{next(spinner)}", end="", flush=True)
         time.sleep(2**i)  # Exponential backoff
         print("\b] ✅", flush=True)
 
-        # Change dir
+        # Change working directory to MT5 folder
         try:
             os.chdir(TERMINAL_DIR)
             logging.debug(f"Changed working directory to {TERMINAL_DIR}")
@@ -142,11 +140,11 @@ def test_mt5(login, password, server, retries=3):
             print(f"❌ Failed to change directory to {TERMINAL_DIR}: {e}")
             continue
 
-        # Initialize with credentials (avoids hangs)
+        # Initialize MT5 with progress bar
         print("📦 Initializing MT5...", end="", flush=True)
         show_progress("", 2)
         try:
-            if not mt5.initialize(path=TERMINAL_PATH, login=login, password=password, server=server, timeout=60000):
+            if not mt5.initialize(path=TERMINAL_PATH):
                 logging.error(f"MT5 initialize failed: {mt5.last_error()}")
                 print("❌", mt5.last_error())
                 continue
@@ -158,25 +156,38 @@ def test_mt5(login, password, server, retries=3):
             continue
         print("✅")
 
-        # Login status (redundant post-init with creds, but check)
+        # Check current login status
         print("🔎 Checking login status...", end="", flush=True)
         show_progress("", 0.5)
         try:
             current_account = mt5.account_info()
             if current_account and current_account.login == login:
-                logging.info(f"Already logged in as {current_account.login}. Proceeding.")
+                logging.info(f"Already logged in as {current_account.login}. Proceeding with existing session.")
                 print(f"✅ Already logged in as {current_account.login}")
             else:
-                logging.error("Login mismatch post-init")
-                print("❌ Login mismatch")
-                continue
+                # Login with provided credentials
+                print("🔐 Logging in...", end="", flush=True)
+                show_progress("", 3)
+                try:
+                    if not mt5.login(login, password, server, timeout=30000):
+                        error_code, error_msg = mt5.last_error()
+                        logging.error(f"Login failed. Error code: {error_code}, Message: {error_msg}")
+                        print(f"❌ Login failed. Error code: {error_code}, Message: {error_msg}")
+                        continue
+                    logging.info("MT5 login successful")
+                    print("✅")
+                except Exception as e:
+                    logging.error(f"Exception during MT5 login: {e}")
+                    debug_trace("MT5 login failed")
+                    print("❌ Exception during MT5 login")
+                    continue
         except Exception as e:
-            logging.error(f"Exception during login check: {e}")
-            debug_trace("Login check failed")
-            print("❌ Exception during login check")
+            logging.error(f"Exception during login status check: {e}")
+            debug_trace("Login status check failed")
+            print("❌ Exception during login status check")
             continue
 
-        # Connection check with ping metric
+        # Check connection with progress bar
         print("📡 Checking connection...", end="", flush=True)
         show_progress("", 0.5)
         try:
@@ -184,124 +195,99 @@ def test_mt5(login, password, server, retries=3):
             logging.debug(f"Terminal info: {term}")
             logging.debug(f"Account info: {acct}")
             if not (term and term.connected and acct):
-                logging.error("Connection failed")
+                logging.error("Connection failed: terminal or account info missing")
                 print("❌ Connection failed")
                 continue
-            ping_ms = term.ping_last / 1000  # Convert to ms
-            logging.info(f"Connected: {acct.name}, Balance: {acct.balance}, Ping: {ping_ms:.2f} ms")
-            print(f"✅ {acct.name}, Balance: {acct.balance}, Ping: {ping_ms:.2f} ms")
+            logging.info(f"Connected: {acct.name}, Balance: {acct.balance}")
+            print(f"✅ {acct.name}, Balance: {acct.balance}")
         except Exception as e:
             logging.error(f"Exception during connection check: {e}")
             debug_trace("Connection check failed")
             print("❌ Exception during connection check")
             continue
 
-        # Select BTCUSD
+        # Ensure BTCUSD is available and selected
         print("📈 Selecting BTCUSD...", end="", flush=True)
         show_progress("", 0.5)
         try:
             if not mt5.symbol_select("BTCUSD", True):
-                logging.error(f"BTCUSD select failed: {mt5.last_error()}")
-                print("❌ BTCUSD select failed", mt5.last_error())
+                logging.error(f"BTCUSD symbol not found or could not be selected: {mt5.last_error()}")
+                print("❌ BTCUSD symbol not found or could not be selected.", mt5.last_error())
                 continue
-            logging.info("BTCUSD selected")
+            logging.info("BTCUSD symbol selected")
         except Exception as e:
-            logging.error(f"Exception during symbol select: {e}")
-            debug_trace("Symbol select failed")
-            print("❌ Exception during symbol select")
+            logging.error(f"Exception during symbol selection: {e}")
+            debug_trace("Symbol selection failed")
+            print("❌ Exception during symbol selection")
             continue
 
-        # Fetch tick with time conversion
+        # Fetch BTCUSD tick with progress bar
         print("📈 Fetching BTCUSD tick...", end="", flush=True)
         show_progress("", 1)
         try:
             tick = mt5.symbol_info_tick("BTCUSD")
             logging.debug(f"BTCUSD tick: {tick}")
             if tick:
-                mt5_time_utc = datetime.fromtimestamp(tick.time, tz=timezone.utc)
-                mt5_time_adt = mt5_time_utc.astimezone(timezone(timedelta(hours=-3)))  # ADT offset
-                logging.info(f"BTCUSD tick fetched, UTC: {mt5_time_utc}, ADT: {mt5_time_adt}")
-                print(f"✅ UTC: {mt5_time_utc}, ADT: {mt5_time_adt}")
+                logging.info(f"BTCUSD tick fetched, server time: {tick.time}")
+                print(f"✅ Server time: {tick.time}")
+                # Market readiness checks
+                symbol_info = mt5.symbol_info("BTCUSD")
+                term = mt5.terminal_info()
+                current_time = datetime.fromtimestamp(tick.time, tz=timezone.utc)
+                is_trade_allowed = term.trade_allowed and symbol_info.trade_mode == mt5.SYMBOL_TRADE_MODE_FULL
+                is_market_open = (symbol_info.session_close > symbol_info.session_open) and (current_time.timestamp() >= symbol_info.session_open and current_time.timestamp() <= symbol_info.session_close)
+                if is_trade_allowed and is_market_open:
+                    logging.info("Market readiness checks passed")
+                    print("🚀 Ready for live-trading")
+                else:
+                    logging.warning("Market not ready: Trade allowed? %s, Market open? %s", is_trade_allowed, is_market_open)
+                    print("⚠️ Not ready for live-trading: Check trade allowed and market open status")
             else:
-                logging.error(f"Tick fetch failed: {mt5.last_error()}")
+                logging.error(f"Failed to fetch BTCUSD tick: {mt5.last_error()}")
                 print("❌", mt5.last_error())
         except Exception as e:
             logging.error(f"Exception during tick fetch: {e}")
             debug_trace("Tick fetch failed")
             print("❌ Exception during tick fetch")
 
-        # Test trade (quant: log retcode metric)
-        print("💹 Testing trade execution...", end="", flush=True)
-        show_progress("", 2)
-        try:
-            lot = 0.1
-            symbol = "BTCUSD"
-            price = mt5.symbol_info_tick(symbol).ask
-            request = {
-                "action": mt5.TRADE_ACTION_DEAL,
-                "symbol": symbol,
-                "volume": lot,
-                "type": mt5.ORDER_TYPE_BUY,
-                "price": price,
-                "sl": price - 1000,
-                "tp": price + 1000,
-                "deviation": 20,
-                "magic": 123456,
-                "comment": "Python test",
-                "type_time": mt5.ORDER_TIME_GTC,
-                "type_filling": mt5.ORDER_FILLING_IOC,
-            }
-            result = mt5.order_send(request)
-            logging.info(f"Trade result: {result}, Retcode: {result.retcode if result else 'N/A'}")
-            print(f"✅ Retcode: {result.retcode if result else 'N/A'} (0=success)")
-            if result and result.retcode != mt5.TRADE_RETCODE_DONE:
-                logging.error(f"Trade failed: {mt5.last_error()}")
-                print(f"⚠️ Trade failed, error: {mt5.last_error()}")
-        except Exception as e:
-            logging.error(f"Exception during trade: {e}")
-            debug_trace("Trade failed")
-            print("❌ Exception during trade")
-
-        success_count += 1
-
-    success_rate = (success_count / retries) * 100
-    logging.info(f"Success rate: {success_rate:.2f}% over {retries} attempts")
-    print(f"📊 Success rate: {success_rate:.2f}%")
-    return success_count == retries  # Full success for live readiness
+    logging.error("All attempts to connect to MT5 failed")
+    print("\n❌ All attempts failed.")
+    return False
 
 if __name__ == "__main__":
     logging.info("Script started")
+    # Suggest running as administrator for Windows 11
     if os.name == 'nt':
         try:
             if not ctypes.windll.shell32.IsUserAnAdmin():
-                logging.warning("Not running as admin")
-                print("⚠️ Run as admin for full access.")
+                logging.warning("Not running as administrator")
+                print("⚠️ Consider running this script as administrator to avoid permission issues.")
         except Exception as e:
-            logging.error(f"Admin check failed: {e}")
+            logging.error(f"Failed to check admin status: {e}")
             debug_trace("Admin check failed")
 
     try:
         if test_mt5(LOGIN, PASSWORD, SERVER):
-            logging.info("MT5 live, BTCUSD loaded, trade ready.")
-            print("🚀 MT5 live and ready for quant trading.")
+            logging.info("MT5 is live and BTCUSD is loaded.")
+            print("🚀 MT5 is live and BTCUSD is loaded.")
         else:
-            logging.error("MT5 failed. Exiting.")
-            print("❌ MT5 failed. Exiting.")
+            logging.error("MT5 connection failed. Exiting.")
+            print("❌ MT5 connection failed. Exiting.")
             sys.exit(1)
     except Exception as e:
-        logging.critical(f"Fatal error: {e}")
-        debug_trace("Fatal error")
+        logging.critical(f"Fatal error in main: {e}")
+        debug_trace("Fatal error in main")
         print("❌ Fatal error. Exiting.")
         sys.exit(1)
-
-    # Shutdown
+    
+    # Clean up with progress bar
     print("🛑 Shutting down MT5...", end="", flush=True)
     show_progress("", 0.5)
     try:
         mt5.shutdown()
-        logging.info("Shutdown success")
-        print("✅ Shutdown success")
+        logging.info("MT5 shutdown successfully")
+        print("✅ MT5 shutdown successfully")
     except Exception as e:
-        logging.error(f"Shutdown failed: {e}")
+        logging.error(f"Failed to shutdown MT5: {e}")
         debug_trace("Shutdown failed")
-        print(f"❌ Shutdown failed: {e}")
+        print(f"❌ Failed to shutdown MT5: {e}")
