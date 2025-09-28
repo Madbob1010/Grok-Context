@@ -1,4 +1,3 @@
-
 from dash import Dash
 import logging
 import importlib
@@ -18,7 +17,8 @@ def register_callbacks(app: Dash):
         'reprocess_data',
         'update_chart',
         'run_backtest',
-        'config_editor'
+        'config_editor',
+        'mt5_trading'  # New addition for MT5 panel callbacks
     ]
 
     callback_dir = Path(__file__).parent

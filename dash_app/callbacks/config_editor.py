@@ -52,7 +52,7 @@ def indicator_block(name, indicator_def, prefix, current_data=None, selected_sty
         'boxSizing': 'border-box'
     }
 
-    components = [html.H5(name, style={'color': COLORS['text'], 'marginTop': 0})]
+    components: list = [html.H5(name, style={'color': COLORS['text'], 'marginTop': 0})]
 
     # Dynamically handle all parameters from indicator_def
     for param, val in indicator_def.get("params", {}).items():

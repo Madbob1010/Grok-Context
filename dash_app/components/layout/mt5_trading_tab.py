@@ -1,4 +1,10 @@
-from dash import dcc, html, callback, Output, Input
+# dash_app/components/mt5_trading_tab.py
+from dash import dcc, html
+
+# Credentials (use uppercase for constants)
+LOGIN = 846788
+PASSWORD = "Hw7#ApmFfxlJ8P"
+SERVER = "Coinexx-demo"
 
 def get_mt5_trading_content(selected_style):
     COLORS = selected_style['COLORS']
@@ -7,7 +13,7 @@ def get_mt5_trading_content(selected_style):
     dropdown_style = selected_style['dropdown_style']
 
     return html.Div([
-        html.H3("📈 MT5 Trading (Blueprint)", style={'color': COLORS['text']}),
+        html.H3("📈 MT5 Trading Panel", style={'color': COLORS['text']}),
         html.Hr(style={'borderColor': COLORS['border']}),
         html.H4("Connect to MetaTrader 5", style={'color': COLORS['text']}),
         html.Div([
@@ -15,21 +21,21 @@ def get_mt5_trading_content(selected_style):
             dcc.Input(
                 id='mt5-account-input',
                 type='number',
-                placeholder='MT5 Account Number',
+                value=LOGIN,
                 style=input_style
             ),
             html.Label("Password:", style={'color': COLORS['text'], 'display': 'block', 'marginTop': '10px'}),
             dcc.Input(
                 id='mt5-password-input',
                 type='password',
-                placeholder='MT5 Password',
+                value=PASSWORD,
                 style=input_style
             ),
             html.Label("Server:", style={'color': COLORS['text'], 'display': 'block', 'marginTop': '10px'}),
             dcc.Input(
                 id='mt5-server-input',
                 type='text',
-                placeholder='MT5 Server',
+                value=SERVER,
                 style=input_style
             ),
             html.Button('🔗 Connect to MT5', id='mt5-connect-button', n_clicks=0, style={**button_style, 'marginTop': '10px'}),
@@ -39,7 +45,8 @@ def get_mt5_trading_content(selected_style):
                 children=[
                     html.Div(id='mt5-connect-status', style={'color': COLORS['text'], 'marginTop': '10px'})
                 ]
-            )
+            ),
+            dcc.Store(id='mt5-connection-store', data={'connected': False, 'account': None, 'password': None, 'server': None})
         ]),
         html.Hr(style={'borderColor': COLORS['border']}),
         html.H4("Account Information", style={'color': COLORS['text']}),
@@ -51,7 +58,7 @@ def get_mt5_trading_content(selected_style):
             dcc.Input(
                 id='mt5-symbol-input',
                 type='text',
-                value='BTCUSD',
+                value='EURUSD',  # Changed to match live_runner.py
                 style=input_style
             ),
             html.Label("Trade Type:", style={'color': COLORS['text'], 'display': 'block', 'marginTop': '10px'}),
@@ -81,6 +88,39 @@ def get_mt5_trading_content(selected_style):
                     html.Div(id='mt5-trade-status', style={'color': COLORS['text'], 'marginTop': '10px'})
                 ]
             )
+        ]),
+        html.Hr(style={'borderColor': COLORS['border']}),
+        html.H4("Close Trade", style={'color': COLORS['text']}),
+        html.Div([
+            html.Label("Ticket Number:", style={'color': COLORS['text'], 'display': 'block'}),
+            dcc.Input(
+                id='mt5-close-ticket',
+                type='number',
+                placeholder='Ticket to Close',
+                style=input_style
+            ),
+            html.Button('❌ Close Trade', id='mt5-close-button', n_clicks=0, style={**button_style, 'marginTop': '10px'}),
+            dcc.Loading(
+                id="loading-mt5-close",
+                type="default",
+                children=[
+                    html.Div(id='mt5-close-status', style={'color': COLORS['text'], 'marginTop': '10px'})
+                ]
+            )
+        ]),
+        html.Hr(style={'borderColor': COLORS['border']}),
+        html.H4("Live Trading", style={'color': COLORS['text']}),
+        html.Div([
+            html.Button('▶ Start Live Trading', id='mt5-start-live-button', n_clicks=0, style={**button_style, 'marginRight': '10px'}),
+            html.Button('⏹ Stop Live Trading', id='mt5-stop-live-button', n_clicks=0, style={**button_style}),
+            dcc.Loading(
+                id="loading-mt5-live",
+                type="default",
+                children=[
+                    html.Div(id='mt5-live-status', style={'color': COLORS['text'], 'marginTop': '10px'})
+                ]
+            ),
+            dcc.Store(id='mt5-live-store', data={'running': False})
         ])
     ], style={
         'backgroundColor': COLORS['background'],
@@ -93,39 +133,3 @@ def get_mt5_trading_content(selected_style):
         'scrollbarWidth': 'thin',
         'scrollbarColor': f'{COLORS["accent"]} {COLORS["background"]}'
     })
-
-# === Callback for MT5 Connection (Dummy Blueprint) ===
-@callback(
-    Output('mt5-connect-status', 'children'),
-    Output('mt5-account-info', 'children'),
-    Input('mt5-connect-button', 'n_clicks'),
-    Input('mt5-account-input', 'value'),
-    Input('mt5-password-input', 'value'),
-    Input('mt5-server-input', 'value')
-)
-def connect_to_mt5(n_clicks, account, password, server):
-    if n_clicks == 0 or not account or not password or not server:
-        return "Enter account details to connect.", ""
-    # Dummy response for blueprint visuals
-    info_text = (
-        f"Account: {account}\n"
-        f"Balance: 10000.00\n"
-        f"Equity: 10000.00\n"
-        f"Margin: 0.00\n"
-        f"Free Margin: 10000.00"
-    )
-    return "Connected to MT5 successfully! (Dummy)", info_text
-
-# === Callback for Placing Trade (Dummy Blueprint) ===
-@callback(
-    Output('mt5-trade-status', 'children'),
-    Input('mt5-trade-button', 'n_clicks'),
-    Input('mt5-symbol-input', 'value'),
-    Input('mt5-trade-type', 'value'),
-    Input('mt5-volume-input', 'value')
-)
-def place_trade(n_clicks, symbol, trade_type, volume):
-    if n_clicks == 0 or not symbol or not trade_type or not volume:
-        return "Enter trade details to proceed."
-    # Dummy response for blueprint visuals
-    return f"Trade placed successfully! (Dummy) Order: 123456789 Symbol: {symbol} Type: {trade_type} Volume: {volume}"
