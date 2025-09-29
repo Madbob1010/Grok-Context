@@ -11,7 +11,7 @@ def register_callback(app):
         from dash_app.components.layout.global_vars import (
             get_data_load_content,
             get_data_view_content,
-            get_mt5_trading_content
+            
         )
         logging.debug(f"Rendering content for tab: {tab}")
         selected_style = getattr(app, 'selected_style', None)
@@ -23,6 +23,5 @@ def register_callback(app):
             return get_data_load_content(selected_style)
         elif tab == 'data-view':
             return get_data_view_content(selected_style)
-        elif tab == 'mt5-trading':
-            return get_mt5_trading_content(selected_style)
+        
         return html.Div("Invalid tab selected")

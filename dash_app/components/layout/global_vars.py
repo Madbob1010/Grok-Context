@@ -1,7 +1,6 @@
 from dash import dcc, html
 from .data_load_tab import get_data_load_content
 from .data_view_tab import get_data_view_content
-from .mt5_trading_tab import get_mt5_trading_content
 
 def get_layout(selected_style):
     """Return the Dash app layout with the selected style."""
@@ -26,22 +25,6 @@ def get_layout(selected_style):
                         'margin': '0'
                     }),
             dcc.Tab(label='Data Load', value='data-load', 
-                    style={
-                        'color': COLORS['text'], 
-                        'backgroundColor': COLORS['accent'], 
-                        'border': COLORS['border'],
-                        'padding': '10px',
-                        'margin': '0'
-                    },
-                    selected_style={
-                        'color': COLORS['text'], 
-                        'backgroundColor': COLORS['background'], 
-                        'border': COLORS['border'],
-                        'fontWeight': 'bold',
-                        'padding': '10px',
-                        'margin': '0'
-                    }),
-            dcc.Tab(label='MT5 Trading', value='mt5-trading', 
                     style={
                         'color': COLORS['text'], 
                         'backgroundColor': COLORS['accent'], 
@@ -90,8 +73,6 @@ def get_tabs_content(value, selected_style):
         return get_data_load_content(selected_style)
     elif value == 'data-view':
         return get_data_view_content(selected_style)
-    elif value == 'mt5-trading':
-        return get_mt5_trading_content(selected_style)
     return html.P("Select a tab to view content.", style={'color': COLORS['text']})
 
 # 1. Original Dark Theme

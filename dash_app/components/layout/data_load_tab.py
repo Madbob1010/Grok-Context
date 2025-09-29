@@ -27,8 +27,8 @@ def get_data_load_content(selected_style):
             html.Label("Date Range:", style={'color': COLORS['text'], 'display': 'block'}),
             dcc.DatePickerRange(
                 id='fetch-date-range',
-                start_date=(datetime.datetime.now() - datetime.timedelta(days=7)).date(),
-                end_date=datetime.datetime.now().date(),
+                start_date=(datetime.datetime.now() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'),
+                end_date=datetime.datetime.now().strftime('%Y-%m-%d'),
                 display_format='YYYY-MM-DD',
                 style=date_picker_range_style
             )
@@ -62,8 +62,8 @@ def get_data_load_content(selected_style):
             dcc.DatePickerRange(
                 id='reprocess-date-range',
                 display_format='YYYY-MM-DD',
-                end_date=datetime.datetime.now().date(),
-                max_date_allowed=datetime.datetime.now().date(),
+                end_date=datetime.datetime.now().strftime('%Y-%m-%d'),
+                max_date_allowed=datetime.datetime.now(),
                 style=date_picker_range_style
             )
         ]),

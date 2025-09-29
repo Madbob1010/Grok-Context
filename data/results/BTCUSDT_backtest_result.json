@@ -6,7 +6,7 @@
             "timeperiod": 21
         }
     },
-    "best_return": 0.32435679500506015,
+    "best_return": 3.360470147505057,
     "use_lstm": false,
     "plot_filepath": "data/plots\\backtest_BTCUSDT.html"
 }

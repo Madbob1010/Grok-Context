@@ -1,9 +1,15 @@
 from dash import dcc, html, callback, Output, Input
 import os
 import json
+from typing import List, Dict
+import logging
 from trading_bot.config import settings
 from pathlib import Path
 from ...config.paths import CONFIG_DIR 
+
+# Set up logging for troubleshooting
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 def get_data_view_content(selected_style):
     COLORS = selected_style['COLORS']
@@ -12,8 +18,21 @@ def get_data_view_content(selected_style):
     input_style = selected_style['input_style']
 
     config_dir = Path(os.getenv("CONFIG_DIR", CONFIG_DIR))
-    config_files = [f for f in os.listdir(config_dir) if f.endswith('.json')] if os.path.exists(config_dir) else []
+    data_dir = Path(settings.DATA_DIR)
+
+    # Log directory paths for troubleshooting
+    logger.info(f"Config directory: {config_dir}")
+    logger.info(f"Data directory: {data_dir}")
+
+    config_files = [f for f in os.listdir(config_dir) if f.endswith('.json')] if config_dir.exists() and config_dir.is_dir() else []
     default_config = 'config' if 'config.json' in config_files else config_files[0] if config_files else None
+    logger.info(f"Config files found: {config_files}")
+
+    csv_options: List[Dict[str, str]] = (
+        [{'label': 'Entire File', 'value': 'all'}] +
+        [{'label': s, 'value': s} for s in os.listdir(data_dir) if s.endswith('.csv')]
+    ) if data_dir.exists() and data_dir.is_dir() else [{'label': 'Entire File', 'value': 'all'}]
+    logger.info(f"CSV options: {csv_options}")
 
     return html.Div([
         dcc.Store(id='theme-store', data=COLORS),
@@ -23,7 +42,7 @@ def get_data_view_content(selected_style):
         html.Label("Select Cryptocurrency Data:", style={'color': COLORS['text']}),
         dcc.Dropdown(
             id='symbol-dropdown',
-            options=[{'label': s, 'value': s} for s in os.listdir(settings.DATA_DIR) if s.endswith('.csv')] if os.path.exists(settings.DATA_DIR) else [],
+            options=[{'label': s, 'value': s} for s in os.listdir(data_dir) if s.endswith('.csv')] if data_dir.exists() and data_dir.is_dir() else [],
             value=None,
             style=dropdown_style
         ),
@@ -134,8 +153,7 @@ def get_data_view_content(selected_style):
         html.Label("Select CSV Files (or Entire File):", style={'color': COLORS['text']}),
         dcc.Dropdown(
             id='backtest-csv-dropdown',
-            options=[{'label': 'Entire File', 'value': 'all'}] +
-                    [{'label': s, 'value': s} for s in os.listdir(settings.DATA_DIR) if s.endswith('.csv')] if os.path.exists(settings.DATA_DIR) else [],
+            options=csv_options, # type: ignore
             value=None,
             multi=True,
             style=dropdown_style
@@ -149,7 +167,7 @@ def get_data_view_content(selected_style):
                 {'label': 'Use LSTM', 'value': 'use_lstm'}
             ],
             value=['plot'],
-            style={'margin': '10px', 'color': COLORS['text']}
+            style={'color': COLORS['text'], 'margin': '10px'}
         ),
 
         html.Button('🚀 Run Backtest', id='backtest-button', n_clicks=0, style={**button_style, 'marginTop': '10px'})
@@ -164,14 +182,14 @@ def get_data_view_content(selected_style):
     })
 
 # === Scoring Logic ===
-def generate_optimization_scores(indicator_names, COLORS):
+def generate_optimization_scores(indicator_names: List[str], COLORS: Dict[str, str]) -> html.Table:
     optimization_keys = [
         "sl_tp", "volume_surge", "drawdown_guard", "regime_detection",
         "mtf_confirm", "hour_mask", "crash_protection",
         "adaptive_smoothing", "signal_stacking"
     ]
 
-    def score(indicator, opt):
+    def score(indicator: str, opt: str) -> str:
         if indicator in ["ADX", "Supertrend", "MomentumSlope"]:
             return "✅ Recommended" if opt in ["regime_detection", "crash_protection"] else \
                    "☑️ Sometimes helpful" if opt == "signal_stacking" else "❌ Not typically useful"
@@ -185,8 +203,7 @@ def generate_optimization_scores(indicator_names, COLORS):
             return "✅ Recommended" if opt == "sl_tp" else "☑️ Sometimes helpful"
         elif indicator in ["VAR", "STDDEV", "ROC_Threshold", "NATR"]:
             return "✅ Recommended" if opt == "drawdown_guard" else "☑️ Sometimes helpful"
-        else:
-            return "☑️ Sometimes helpful"
+        return "☑️ Sometimes helpful"
 
     header = html.Tr([
         html.Th("Indicator", style={
@@ -239,7 +256,7 @@ def generate_optimization_scores(indicator_names, COLORS):
     Input('config-dropdown', 'value'),
     Input('theme-store', 'data')
 )
-def update_recommendation_table(config_name, COLORS):
+def update_recommendation_table(config_name: str, COLORS: Dict[str, str]):
     if not config_name:
         return html.Div("No config selected", style={'color': 'gray', 'fontStyle': 'italic'})
 
@@ -251,6 +268,7 @@ def update_recommendation_table(config_name, COLORS):
             exit = config_data.get("exit_indicators", [])
             names = [i["name"] for i in entry + exit if "name" in i]
     except Exception as e:
+        logger.error(f"Error loading config: {str(e)}")
         return html.Div(f"Error loading config: {str(e)}", style={'color': 'red'})
 
     return generate_optimization_scores(names, COLORS)

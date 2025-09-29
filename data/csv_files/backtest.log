@@ -792,3 +792,45 @@ Final Return: +0.32%
 Trade CSV exported: C:\Users\Jamie\dash\data\history\AD WILLR.csv
 Post-backtest metrics: CPU 32.0% | Memory 54.0% | Total rows processed: 90729
 127.0.0.1 - - [27/Sep/2025 14:28:32] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+------------------------------
+Pre-backtest metrics: CPU 0.0% | Memory 52.4%
+
+Batch 1/9 [11.11%] ETA: 0.02s
+Batch metrics: CPU 46.2% | Memory 52.4% | Delta CPU +46.20%
+Smoothing applied to: WILLR
+Batch 2/9 [22.22%] ETA: 83.03s
+Batch metrics: CPU 35.6% | Memory 52.8% | Delta CPU +35.60%
+Batch 3/9 [33.33%] ETA: 59.63s
+Batch metrics: CPU 46.1% | Memory 52.9% | Delta CPU +46.10%
+Batch 4/9 [44.44%] ETA: 45.04s
+Batch metrics: CPU 47.4% | Memory 52.8% | Delta CPU +47.40%
+Batch 5/9 [55.56%] ETA: 34.08s
+Batch metrics: CPU 50.8% | Memory 53.2% | Delta CPU +50.80%
+Batch 6/9 [66.67%] ETA: 24.57s
+Batch metrics: CPU 54.2% | Memory 53.2% | Delta CPU +54.20%
+Batch 7/9 [77.78%] ETA: 15.94s
+Batch metrics: CPU 52.7% | Memory 53.1% | Delta CPU +52.70%
+Batch 8/9 [88.89%] ETA: 7.80s
+Batch metrics: CPU 52.7% | Memory 53.1% | Delta CPU +52.70%
+Batch 9/9 [100.0%] ETA: 0.00s
+Batch metrics: CPU 49.5% | Memory 52.8% | Delta CPU +49.50%
+Results saved as JSON: data\results\results_BTCUSDT.json
+AD()
+WILLR(timeperiod=21)
+
+    +------------------------+-----------------------------+
+    | Symbol                | BTCUSDT                     |
+    | Best Strategy         | AD + WILLR                  |
+    | Entries / Exits       | 88 / 38                     |
+    | Best Return           | +3.36%                      |
+    | Plot File             | backtest_BTCUSDT.html      |
+    | Time Elapsed          | 7 days 00:00:00             |
+    +------------------------+-----------------------------+
+    
+Final Return: +3.36%
+Trade CSV exported: C:\Users\Jamie\dash\data\history\AD WILLR.csv
+Post-backtest metrics: CPU 55.4% | Memory 52.2% | Total rows processed: 90729
+127.0.0.1 - - [29/Sep/2025 19:31:48] "POST /_dash-update-component HTTP/1.1" 200 -

@@ -4,7 +4,6 @@ import subprocess
 import platform
 import webbrowser
 import threading
-imports = ['sys', 'os', 'subprocess', 'platform', 'webbrowser', 'threading', 'time', 'Path', 'Flask', 'BaseDash', 'ORIGINAL_DARK', 'LIGHT_THEME', 'SOLARIZED_DARK', 'SOLARIZED_LIGHT', 'MONOKAI', 'DRACULA', 'NORD', 'GRUVBOX_DARK', 'GRUVBOX_LIGHT', 'ONE_DARK', 'ISAAC_THEME', 're', 'psutil', 'get_default_layout', 'register_default_callbacks', 'generate_css', 'Any', 'Optional']
 import time
 from pathlib import Path
 from flask import Flask
@@ -15,8 +14,8 @@ from dash_app.components.layout.global_vars import (
 )
 import re
 import psutil
+from typing import Optional
 
-# Ensure project root is on PYTHONPATH
 sys.path.append(str(Path(__file__).parent))
 
 try:
@@ -27,58 +26,37 @@ except ImportError as e:
     print(f"Failed to import modules: {e}")
     sys.exit(1)
 
-# ----------------------------
-# Utilities
-# ----------------------------
-
 def safe_log(message):
-    """Log message, stripping non-ASCII chars on Windows to avoid encoding errors."""
     if platform.system() == 'Windows':
-        message = re.sub(r'[^\x00-\x7F]+', '', message)  # ASCII-only for Windows cp1252
-    print(message)  # Replace with logging.info if using logging module
+        message = re.sub(r'[^\x00-\x7F]+', '', message)
+    print(message)
 
 def kill_process_on_port(port: int, retries=3):
-    """Kill any process using the specified port with retries, skipping PID 0."""
     system = platform.system()
     for attempt in range(1, retries + 1):
         try:
             if system in ["Linux", "Darwin"]:
-                result = subprocess.run(
-                    ["lsof", "-t", "-i", f":{port}"],
-                    capture_output=True,
-                    text=True
-                )
+                result = subprocess.run(["lsof", "-t", "-i", f":{port}"], capture_output=True, text=True)
                 for pid in result.stdout.strip().splitlines():
                     if pid:
                         subprocess.run(["kill", "-9", pid])
                         safe_log(f"Killed process {pid} on port {port} (attempt {attempt})")
             elif system == "Windows":
-                result = subprocess.run(
-                    f"netstat -aon | findstr :{port}",
-                    shell=True,
-                    capture_output=True,
-                    text=True
-                )
+                result = subprocess.run(f"netstat -aon | findstr :{port}", shell=True, capture_output=True, text=True)
                 for line in result.stdout.strip().splitlines():
                     if line:
                         pid = line.split()[-1]
-                        if pid != '0':  # Skip system PID
+                        if pid != '0':
                             subprocess.run(["taskkill", "/PID", pid, "/F"])
                             safe_log(f"Killed process {pid} on port {port} (attempt {attempt})")
-            time.sleep(1)  # Brief delay to avoid race conditions
-            # Verify port cleared
-            check = subprocess.run(
-                f"netstat -aon | findstr :{port}" if system == "Windows" else ["lsof", "-t", "-i", f":{port}"],
-                shell=system == "Windows",
-                capture_output=True
-            )
+            time.sleep(1)
+            check = subprocess.run(f"netstat -aon | findstr :{port}" if system == "Windows" else ["lsof", "-t", "-i", f":{port}"], shell=system == "Windows", capture_output=True)
             if not check.stdout.strip():
                 break
         except Exception as e:
             safe_log(f"Error killing on port {port} (attempt {attempt}): {e}")
 
 def save_theme(theme_name: str):
-    """Save the selected theme to a file in assets directory."""
     theme_file = os.path.join('assets', 'last_theme.txt')
     try:
         with open(theme_file, 'w') as f:
@@ -88,7 +66,6 @@ def save_theme(theme_name: str):
         safe_log(f"Error saving theme: {e}")
 
 def load_theme():
-    """Load the last selected theme from a file in assets directory."""
     theme_file = os.path.join('assets', 'last_theme.txt')
     try:
         if os.path.exists(theme_file):
@@ -114,7 +91,6 @@ def load_theme():
         return None, None
 
 def select_style():
-    """Prompt user to select a style or use the last theme."""
     styles = [
         ("Original Dark", ORIGINAL_DARK),
         ("Light Theme", LIGHT_THEME),
@@ -136,7 +112,7 @@ def select_style():
         if choice == '2':
             for i, (name, _) in enumerate(styles, 1):
                 safe_log(f"{i}. {name}")
-            style_choice = input("Enter 1-12 (default 1): ").strip()
+            style_choice = input("Enter 1-11 (default 1): ").strip()
             try:
                 idx = int(style_choice) - 1 if style_choice else 0
                 if 0 <= idx < len(styles):
@@ -153,7 +129,7 @@ def select_style():
         safe_log("No previous theme found. Select a style:")
         for i, (name, _) in enumerate(styles, 1):
             safe_log(f"{i}. {name}")
-        choice = input("Enter 1-12 (default 1): ").strip()
+        choice = input("Enter 1-11 (default 1): ").strip()
         try:
             idx = int(choice) - 1 if choice else 0
             if 0 <= idx < len(styles):
@@ -166,69 +142,68 @@ def select_style():
         save_theme("Original Dark")
         return ORIGINAL_DARK
 
-# ----------------------------
-# Custom Dash subclass
-# ----------------------------
-
-from typing import Any, Optional
-
 class CustomDash(BaseDash):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.latest_plot = {'type': None, 'file': None, 'figure': None}
-        self.selected_style: Optional[Any] = None
-
-# ----------------------------
-# App initialization
-# ----------------------------
-
-flask_app = Flask(__name__)
-app = CustomDash(
-    __name__,
-    server=flask_app,
-    url_base_pathname='/dash/',
-    suppress_callback_exceptions=True,
-    external_stylesheets=['/assets/custom_scrollbar.css']
-)
-
-# ----------------------------
-# Flask routes
-# ----------------------------
-
-@flask_app.route('/')
-def index():
-    return "Welcome to the Flask backend. Access the Dash app at <a href='/dash/'>/dash/</a>"
-
-# ----------------------------
-# Entrypoint
-# ----------------------------
+        self.selected_style: Optional[dict] = None
 
 if __name__ == '__main__':
     try:
-        # Monitor system resources
         cpu_before = psutil.cpu_percent()
         mem_before = psutil.virtual_memory().percent
         safe_log(f"Pre-start metrics: CPU {cpu_before}% | Memory {mem_before}%")
         
-        selected_style = select_style()
-        generate_css(selected_style)
-        css_path = os.path.join('assets', 'custom_scrollbar.css')
-        safe_log(f"CSS file {'found' if os.path.exists(css_path) else 'not found'} at {css_path}")
-        app.selected_style = selected_style
-        layout = get_default_layout(selected_style)
-        port = 8051
+        # Prompt for mode selection
+        mode = input("Enter 'b' for backtesting or 'l' for live trading: ").strip().lower()
+        port = 8052 if mode == 'l' else 8051
+
         kill_process_on_port(port)
-        app.layout = layout
 
-        register_default_callbacks(app)
+        if mode == 'l':
+            # Launch MT5 live trading app in a subprocess
+            mt5_script = r"C:\Users\Jamie\dash\vectormt5\flask_app\mt5_app.py"
+            if os.path.exists(mt5_script):
+                subprocess.Popen(["python", mt5_script])
+                webbrowser.open(f'http://127.0.0.1:{port}/dash/')
+            else:
+                safe_log(f"MT5 script not found at {mt5_script}")
+        else:
+            # Launch main backtesting app
+            selected_style = select_style()
+            generate_css(selected_style)
+            css_path = os.path.join('assets', 'custom_scrollbar.css')
+            safe_log(f"CSS file {'found' if os.path.exists(css_path) else 'not found'} at {css_path}")
+            app = CustomDash(__name__)
+            app.selected_style = selected_style
+            layout = get_default_layout(selected_style)
+            app.layout = layout
 
-        def run_app():
-            flask_app.run(debug=False, port=port)
+            register_default_callbacks(app)
 
-        threading.Thread(target=run_app, daemon=True).start()
-        webbrowser.open(f'http://127.0.0.1:{port}/dash/')
-        while True:
-            time.sleep(1)
+            def run_app():
+                app.server.run(debug=False, port=port)
+                safe_log(f"Server stopped on port {port}")
+
+            server_thread = threading.Thread(target=run_app, daemon=False)
+            server_thread.start()
+            webbrowser.open(f'http://127.0.0.1:{port}/dash/')
+
+            # Monitor resources and allow graceful shutdown
+            try:
+                while server_thread.is_alive():
+                    cpu_current = psutil.cpu_percent()
+                    mem_current = psutil.virtual_memory().percent
+                    safe_log(f"Running metrics: CPU {cpu_current}% | Memory {mem_current}%")
+                    time.sleep(10)
+            except KeyboardInterrupt:
+                safe_log("Shutting down server...")
+                app.server.shutdown()
+                server_thread.join()
+                safe_log("Server shutdown complete")
+
     except Exception as e:
-        safe_log(f"Error running Flask app on port {port}: {e}")
+        safe_log(f"Error running app: {e}")
+        if 'app' in locals():
+            app.server.shutdown()
         sys.exit(1)
