@@ -14,6 +14,9 @@ def generate_signal(df, csv_path, timeperiod=21):
     Returns:
         tuple: (signal, close_price, qty) or (None, None, None) if insufficient data.
     """
+    logging.debug("Starting signal generation for CSV: %s, timeperiod: %d", csv_path, timeperiod)
+    logging.info("Trading logic: Williams %%R (timeperiod=%d), Buy: WILLR > -20, Sell: WILLR < -80", timeperiod)
+    
     # Initialize lists for high, low, close prices
     high_prices = []
     low_prices = []
@@ -27,15 +30,21 @@ def generate_signal(df, csv_path, timeperiod=21):
                 high_prices = historical_df['High'].tail(timeperiod - 1).tolist()
                 low_prices = historical_df['Low'].tail(timeperiod - 1).tolist()
                 close_prices = historical_df['Close'].tail(timeperiod - 1).tolist()
-                logging.debug(f"Loaded {len(close_prices)} prices from {csv_path}")
+                logging.debug("Loaded %d historical prices from %s", len(close_prices), csv_path)
+            else:
+                logging.warning("CSV %s missing required columns: High, Low, Close", csv_path)
+        else:
+            logging.debug("No CSV found at %s", csv_path)
     except Exception as e:
-        logging.warning(f"Error reading CSV {csv_path}: {e}")
+        logging.warning("Error reading CSV %s: %s", csv_path, e)
 
     # Append latest prices from input DataFrame
     if not df.empty and all(col in df.columns for col in ['High', 'Low', 'Close']):
         high_prices.append(df['High'].iloc[-1])
         low_prices.append(df['Low'].iloc[-1])
         close_prices.append(df['Close'].iloc[-1])
+        logging.debug("Appended latest prices: High=%.2f, Low=%.2f, Close=%.2f", 
+                     df['High'].iloc[-1], df['Low'].iloc[-1], df['Close'].iloc[-1])
     else:
         logging.error("Input DataFrame is empty or missing required columns")
         return None, None, None
@@ -43,7 +52,7 @@ def generate_signal(df, csv_path, timeperiod=21):
     # Check if enough data for WILLR
     min_periods = timeperiod
     if len(close_prices) < min_periods:
-        logging.warning(f"Insufficient data for WILLR: {len(close_prices)}/{min_periods} periods")
+        logging.warning("Insufficient data for WILLR: %d/%d periods", len(close_prices), min_periods)
         return None, None, None
 
     # Convert to pandas Series
@@ -58,16 +67,19 @@ def generate_signal(df, csv_path, timeperiod=21):
             logging.warning("WILLR calculation returned NaN")
             return None, None, None
 
+        logging.debug("Calculated WILLR: %.2f", willr.iloc[-1])
+
         # Generate signal
         signal = 'buy' if willr.iloc[-1] > -20 else 'sell' if willr.iloc[-1] < -80 else None
         if signal is None:
-            logging.info(f"No signal generated: WILLR={willr.iloc[-1]:.2f}")
+            logging.info("No signal generated: WILLR=%.2f", willr.iloc[-1])
             return None, None, None
 
         close_price = close_series.iloc[-1]
         qty = 0.1  # Fixed quantity
-        logging.info(f"Generated {signal} signal: WILLR={willr.iloc[-1]:.2f}, Close={close_price}")
+        logging.info("Generated %s signal: WILLR=%.2f, Close=%.2f, Qty=%.2f", 
+                     signal, willr.iloc[-1], close_price, qty)
         return signal, close_price, qty
     except Exception as e:
-        logging.error(f"Error calculating WILLR: {e}")
+        logging.error("Error calculating WILLR: %s", e)
         return None, None, None

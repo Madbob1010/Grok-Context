@@ -4,6 +4,8 @@ import logging
 from validate_data import validate_data
 
 def fetch_mt5_latest(broker_symbol, interval, last_timestamp, local_tz):
+    logging.info("Fetching latest data for %s, interval: %s", broker_symbol, interval)
+    
     timeframe_map = {
         '1m': mt5.TIMEFRAME_M1, '3m': mt5.TIMEFRAME_M3, '5m': mt5.TIMEFRAME_M5,
         '15m': mt5.TIMEFRAME_M15, '30m': mt5.TIMEFRAME_M30, '1h': mt5.TIMEFRAME_H1,
@@ -13,26 +15,37 @@ def fetch_mt5_latest(broker_symbol, interval, last_timestamp, local_tz):
     }
     timeframe = timeframe_map.get(interval, mt5.TIMEFRAME_M1)
     if not mt5.symbol_select(broker_symbol, True):
-        logging.error(f"Failed to select symbol {broker_symbol} in Market Watch: {mt5.last_error()}")
+        logging.error("Failed to select symbol %s in Market Watch: %s", 
+                      broker_symbol, mt5.last_error())
         return None
+    logging.debug("Selected symbol %s for latest data fetch", broker_symbol)
+    
     rates = mt5.copy_rates_from_pos(broker_symbol, timeframe, 0, 1)
     if rates is None or len(rates) == 0:
-        logging.error(f"Failed to fetch latest rates for {broker_symbol}: {mt5.last_error()}")
+        logging.warning("No new rates fetched for %s: %s", broker_symbol, mt5.last_error())
         return None
+    
     tick = mt5.symbol_info_tick(broker_symbol)
     if tick is None:
-        logging.error(f"Failed to fetch tick for {broker_symbol}: {mt5.last_error()}")
+        logging.error("Failed to fetch tick for %s: %s", broker_symbol, mt5.last_error())
         return None
+    
     df = pd.DataFrame(rates)
     df['DateTime'] = pd.to_datetime(df['time'], unit='s').dt.tz_localize('UTC').dt.tz_convert(local_tz).dt.strftime('%Y.%m.%d %H:%M:%S')
     df = df.rename(columns={'open': 'Open', 'high': 'High', 'low': 'Low', 'close': 'Close', 'tick_volume': 'Tick Volume'})
     df['Real Volume'] = 0
     df['Spread'] = tick.ask - tick.bid
     df = df[['DateTime', 'Open', 'High', 'Low', 'Close', 'Tick Volume', 'Real Volume', 'Spread']]
+    
     if last_timestamp and df['DateTime'].iloc[-1] <= last_timestamp:
+        logging.debug("No new data for %s: latest timestamp %s <= last known %s", 
+                      broker_symbol, df['DateTime'].iloc[-1], last_timestamp)
         return None
+    
     if not validate_data(df):
-        logging.error(f"Validation failed for {broker_symbol} MT5 data.")
+        logging.error("Validation failed for %s MT5 latest data", broker_symbol)
         return None
-    logging.info(f"Fetched latest MT5 data for {broker_symbol}: {df['DateTime'].iloc[-1]}, Close={df['Close'].iloc[-1]}, Spread={df['Spread'].iloc[-1]}")
+    
+    logging.info("Fetched latest data for %s: Time=%s, Close=%.2f, Spread=%.2f", 
+                 broker_symbol, df['DateTime'].iloc[-1], df['Close'].iloc[-1], df['Spread'].iloc[-1])
     return df

@@ -2,7 +2,7 @@ import vectorbt as vbt
 import pandas as pd
 import numpy as np
 import logging
-import pickle
+import json
 import torch
 import time
 import gc
@@ -50,17 +50,15 @@ def run_vectorbt_backtest(
     werk_logger = logging.getLogger('werkzeug')
     original_level = werk_logger.level
     werk_logger.setLevel(logging.ERROR)
-    device = setup_pytorch()  # Note: For ROCm, ensure PyTorch is built with ROCm support and set device='cuda' if available
-    safe_log("")  # Blank line
-    # Backtest Started Log
+    device = setup_pytorch()
+    safe_log("")
     config_name = Path(config_path).stem if config_path else "Unknown"
     safe_log("Backtest started")
     safe_log(f"Config selected: {config_name}")
     safe_log(f"Data loaded: {symbol} with {len(df)} rows")
     safe_log(f"Options summary -> Plot={'Enabled' if plot else 'Disabled'} | LSTM={'Enabled' if use_lstm else 'Disabled'}")
-    safe_log("-" * 30)  # ASCII divider
+    safe_log("-" * 30)
 
-    # Monitor initial resources
     cpu_before = psutil.cpu_percent()
     mem_before = psutil.virtual_memory().percent
     safe_log(f"Pre-backtest metrics: CPU {cpu_before}% | Memory {mem_before}%")
@@ -74,7 +72,7 @@ def run_vectorbt_backtest(
     batch_size = min(base_batch_size, int((mem.available / 1e6) // max(1, len(df) // 1000)))
 
     safe_log(f"Param sweep summary: {len(param_combinations)} combos across {num_processes} processes (batch size: {batch_size})")
-    safe_log("")  # Blank line
+    safe_log("")
 
     entry_indicators = config['entry_indicators']
     exit_indicators = config['exit_indicators']
@@ -118,13 +116,11 @@ def run_vectorbt_backtest(
 
     if use_lstm:
         safe_log(f"Training LSTM model for {symbol}")
-        # Multi-Feature Construction
         df['RSI_14'] = df['close'].rolling(window=14).apply(lambda x: (x.diff().gt(0).sum() / len(x)) * 100)
         df['MACD_diff_12_26_9'] = df['close'].ewm(span=12).mean() - df['close'].ewm(span=26).mean()
         df['volatility'] = df['close'].rolling(window=14).std()
         df['hour_norm'] = df.index.to_series().dt.hour / 23.0
 
-        # Fill missing values
         df['RSI_14'] = df['RSI_14'].ffill().bfill()
         df['MACD_diff_12_26_9'] = df['MACD_diff_12_26_9'].ffill().bfill()
         df['volatility'] = df['volatility'].ffill().bfill()
@@ -200,31 +196,25 @@ def run_vectorbt_backtest(
     exits_dict = {}
     indicators_dict_results = {}
 
-    # Signal Stacking
-    stack_threshold = 2  # Require at least 2 indicators to agree
+    stack_threshold = 2
 
-    # Multi-Timeframe Confirmation
     df_4h = df.resample('4h').agg({'close': 'last'}).ffill()
     ema_4h = df_4h['close'].ewm(span=20).mean()
     ema_4h_aligned = ema_4h.reindex(df.index, method='ffill')
-    mtf_confirm = df['close'] > ema_4h_aligned  # Confirm uptrend on higher timeframe
+    mtf_confirm = df['close'] > ema_4h_aligned
 
-    # Volume Surge Filter
     if 'volume' in df.columns:
         vol_avg = df['volume'].rolling(window=50).mean()
         vol_surge = df['volume'] > 1.5 * vol_avg
-        # Crash Protection Logic
         rolling_return = df['close'].pct_change(periods=15)
-        crash_mask = rolling_return > -0.03  # Allow entries only if no recent crash
-        # Time-of-Day Bias
-        allowed_hours = set(range(9, 17))  # 9 AM to 4 PM
+        crash_mask = rolling_return > -0.03
+        allowed_hours = set(range(9, 17))
         hour_mask = df.index.to_series().dt.hour.isin(allowed_hours)
     else:
-        vol_surge = pd.Series(True, index=df.index)  # Fallback if no volume data
+        vol_surge = pd.Series(True, index=df.index)
         crash_mask = pd.Series(True, index=df.index)
         hour_mask = pd.Series(True, index=df.index)
 
-    # Calculate total batch count
     total_batches = len(list(chunk_list(param_combinations, batch_size)))
     batch_iterator = chunk_list(param_combinations, batch_size)
     global_start = time.time()
@@ -241,13 +231,11 @@ def run_vectorbt_backtest(
     )):     
         batch_start = time.time()
 
-        # Batch processing
         elapsed_total = time.time() - global_start
         percent_complete = round(((i + 1) / total_batches) * 100, 2)
         est_total_time = elapsed_total / ((i + 1) / total_batches)
         est_remaining = est_total_time - elapsed_total
 
-        # Log batch metrics
         cpu_batch = psutil.cpu_percent()
         mem_batch = psutil.virtual_memory().percent
         safe_log(f"Batch {i+1}/{total_batches} [{percent_complete}%] ETA: {est_remaining:.2f}s")
@@ -262,7 +250,6 @@ def run_vectorbt_backtest(
         with pool_context(processes=num_processes, maxtasksperchild=10) as pool:
             try:
                 results = pool.map(run_backtest_helper, [(combo, df, lstm_signals, rsi, indicators_dict, smoothing_log_buffer) for combo, rsi in batch], chunksize=1)
-                # Log smoothing only once per indicator (after first batch)
                 if i == 0:
                     newly_smoothed = set()
                     for result in results:
@@ -282,7 +269,6 @@ def run_vectorbt_backtest(
                         combo_name = ' + '.join([name for name, _ in combo])
                         prev_entries = entries.copy()
 
-                        # Signal Stacking
                         stack_mask = pd.Series(True, index=df.index)
                         if config.get("use_signal_stacking", True) and isinstance(ind_series, dict) and ind_series:
                             stacked_signals = pd.DataFrame(ind_series).astype(bool)
@@ -292,7 +278,6 @@ def run_vectorbt_backtest(
                         entries = entries & stack_mask
                         exits = exits & stack_mask
 
-                        # Volatility Filter
                         if config.get("use_volatility_filter", True):
                             atr = df['close'].rolling(window=14).std()
                             atr_mean = atr.rolling(window=50).mean()
@@ -300,7 +285,6 @@ def run_vectorbt_backtest(
                             entries = entries & vol_filter
                             exits = exits & vol_filter
 
-                        # Regime Detection
                         is_trending = pd.Series(True, index=df.index)
                         if config.get("use_regime_filter", True):
                             adx = df['close'].rolling(window=14).std()
@@ -310,27 +294,22 @@ def run_vectorbt_backtest(
                             entries = entries & is_trending
                             exits = exits & is_trending
 
-                        # Multi-Timeframe Confirmation
                         if config.get("use_mtf_confirm", True):
                             entries = entries & mtf_confirm
                             exits = exits & mtf_confirm
 
-                        # Volume Surge Filter
                         if config.get("use_volume_surge", True):
                             entries = entries & vol_surge
                             exits = exits & vol_surge
 
-                        # Crash Protection
                         if config.get("use_crash_protection", True):
                             entries = entries & crash_mask
                             exits = exits & crash_mask
 
-                        # Time-of-Day Bias
                         if config.get("use_hour_mask", True):
                             entries = entries & hour_mask
                             exits = exits & hour_mask
 
-                        # Dynamic SL/TP using ATR
                         atr = df['close'].rolling(window=14).std()
                         if config.get("use_trailing_exit", True):
                             sl = atr * 1.5
@@ -339,7 +318,6 @@ def run_vectorbt_backtest(
                             sl = None
                             tp = None
 
-                        # Drawdown Guard
                         if config.get("drawdown_guard", True):
                             test_portfolio: Portfolio = vbt.Portfolio.from_signals(
                                 close=df['close'],
@@ -348,7 +326,7 @@ def run_vectorbt_backtest(
                                 init_cash=10000,
                                 freq='1d'
                             )
-                            if test_portfolio.max_drawdown() > 0.05:  # type: ignore[attr-defined]
+                            if test_portfolio.max_drawdown() > 0.05:
                                 entries[:] = False
                                 exits[:] = False
 
@@ -397,17 +375,68 @@ def run_vectorbt_backtest(
         except Exception as e:
             safe_log(f"Plot creation failed: {e}")
 
-    result_file = Path(paths['results_dir']) / f"results_{symbol}.pkl"
+    # Detailed results saving as JSON for live trading compatibility
+    result_file = Path(paths['results_dir']) / f"results_{symbol}.json"
     Path(paths['results_dir']).mkdir(parents=True, exist_ok=True)
-    with open(result_file, 'wb') as f:
-        pickle.dump({
-            'best_combo': best_combo[0],
-            'rsi_threshold': best_combo[1],
-            'best_return': best_return,
-            'use_lstm': use_lstm,
-            'plot_filepath': plot_filepath,
-            'symbol': symbol,
-        }, f)
+    
+    # Construct detailed strategy config
+    best_strategy_config = {
+        "symbol": symbol,
+        "entry_indicators": [
+            {k: v for k, v in ind.items() if k in ["name", "function", "params", "source", "condition_template", "type", "plot"]}
+            for ind in config['entry_indicators'] if ind['name'] in [name for name, _ in best_combo[0]]
+        ],
+        "exit_indicators": [
+            {k: v for k, v in ind.items() if k in ["name", "function", "params", "source", "condition_template", "type", "plot"]}
+            for ind in config['exit_indicators'] if ind['name'] in [name for name, _ in best_combo[0]]
+        ],
+        "rsi_threshold": list(best_combo[1]) if isinstance(best_combo[1], (list, tuple)) else best_combo[1],
+        "entry_logic": config.get("entry_logic", "AND"),
+        "exit_logic": config.get("exit_logic", "AND"),
+        "best_parameters": {
+            name: dict(params) for name, params in best_combo[0]
+        },
+        "best_return": float(best_return),
+        "use_lstm": use_lstm,
+        "lstm": {
+            k: [int(v[0]), int(v[1]), int(v[2])] if isinstance(v, (list, tuple)) else v
+            for k, v in lstm_config.items()
+        } if use_lstm else {},
+        "signal_logic": {
+            "buy_threshold": -20 if "WILLR" in [name for name, _ in best_combo[0]] else None,
+            "sell_threshold": -80 if "WILLR" in [name for name, _ in best_combo[0]] else None,
+            "stack_threshold": int(config.get("stack_threshold", 2)),
+            "volatility_filter": config.get("use_volatility_filter", True),
+            "regime_filter": config.get("use_regime_filter", True),
+            "mtf_confirm": config.get("use_mtf_confirm", True),
+            "volume_surge": config.get("use_volume_surge", True),
+            "crash_protection": config.get("use_crash_protection", True),
+            "hour_mask": config.get("use_hour_mask", True),
+            "trailing_exit": config.get("use_trailing_exit", True),
+            "drawdown_guard": config.get("drawdown_guard", True),
+            "sl_multiplier": 1.5 if config.get("use_trailing_exit", True) else None,
+            "tp_multiplier": 2.5 if config.get("use_trailing_exit", True) else None,
+            "drawdown_limit": 0.05 if config.get("drawdown_guard", True) else None
+        },
+        "plot_filepath": str(plot_filepath) if plot_filepath else None,
+        "plotting": {
+            k: v for k, v in plot_config.items()
+            if k in ["template", "height", "width"]
+        },
+        "paths": {
+            k: str(v) for k, v in paths.items()
+            if k in ["data_dir", "results_dir", "plots_dir"]
+        },
+        "log_level": config.get("log_level", "INFO"),
+        "multiprocessing_timeout": config.get("multiprocessing_timeout", 300)
+    }
+    
+    try:
+        with open(result_file, 'w', encoding='utf-8') as f:
+            json.dump(best_strategy_config, f, indent=4, default=str)
+        safe_log(f"Results saved as JSON: {result_file}")
+    except Exception as e:
+        safe_log(f"Error saving results JSON: {e}")
 
     combo_names = [name for name, _ in best_combo[0]]
     params = [dict(p) for _, p in best_combo[0]]
@@ -440,7 +469,6 @@ def run_vectorbt_backtest(
     safe_log(f"Results file saved: {result_file}")
     safe_log(f"Final Return: +{best_return:.2f}%")
 
-    # Ensure HISTORY_DIR exists
     Path(HISTORY_DIR).mkdir(parents=True, exist_ok=True)
     csv_path = os.path.join(HISTORY_DIR, f"{config_name}.csv")
     export_trades_to_csv(best_entries, best_exits, df, symbol, csv_path)
@@ -448,10 +476,8 @@ def run_vectorbt_backtest(
 
     werk_logger.setLevel(original_level)
 
-    # Final resource metrics
     cpu_after = psutil.cpu_percent()
     mem_after = psutil.virtual_memory().percent
     safe_log(f"Post-backtest metrics: CPU {cpu_after}% | Memory {mem_after}% | Total rows processed: {len(df) * len(param_combinations)}")
 
     return portfolios, best_combo[0], best_return, best_entries, best_exits, lstm_predictions, plot_filepath, plot_fig
-

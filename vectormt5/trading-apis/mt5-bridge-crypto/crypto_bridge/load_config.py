@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import json
 import logging
@@ -21,11 +22,14 @@ def load_config(results_file=None):
             with config_path.open('r') as f:
                 config = json.load(f)
                 default_config.update(config)
-                logging.info(f'Loaded config from {config_path}')
+                logging.info("Loaded configuration: log_dir=%s, output_dir=%s, timezone=%s", 
+                             default_config['log_dir'], default_config['output_dir'], default_config['timezone'])
+                logging.debug("Full config.json content: %s", config)
         except Exception as e:
-            logging.warning(f'Error loading config: {e}. Using default config.')
+            logging.warning("Error loading config: %s. Using default config.", e)
     else:
-        logging.info(f'No config file found at {config_path}. Using default config.')
+        logging.info("No config file found at %s. Using default config: log_dir=%s, output_dir=%s, timezone=%s", 
+                     config_path, default_config['log_dir'], default_config['output_dir'], default_config['timezone'])
     
     # Override trading parameters with results file if provided
     if results_file and Path(results_file).exists():
@@ -36,8 +40,15 @@ def load_config(results_file=None):
                     'symbol': results.get('symbol', 'BTCUSD'),
                     'best_parameters': results.get('best_parameters', default_config['trading_parameters']['best_parameters'])
                 }
-                logging.info(f'Loaded trading parameters from {results_file}')
+                logging.info("Loaded trading parameters: symbol=%s, best_parameters=%s", 
+                             default_config['trading_parameters']['symbol'], 
+                             default_config['trading_parameters']['best_parameters'])
+                logging.debug("Full results file content: %s", results)
         except Exception as e:
-            logging.warning(f'Error loading results file {results_file}: {e}. Using default trading parameters.')
+            logging.warning("Error loading results file %s: %s. Using default trading parameters.", results_file, e)
+    else:
+        logging.info("No results file found at %s. Using default trading parameters: symbol=%s, best_parameters=%s", 
+                     results_file, default_config['trading_parameters']['symbol'], 
+                     default_config['trading_parameters']['best_parameters'])
     
     return default_config
