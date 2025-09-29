@@ -1,5 +1,5 @@
 {
-    "symbol": "BTCUSDT",
+    "symbol": "BTCUSD",
     "best_parameters": {
         "MACD": {
             "fast": 12,
@@ -8,5 +8,5 @@
         }
     },
     "best_return": 0.0,
-    "plot_filepath": "data/plots/backtest_BTC_1m.html"
+    "plot_filepath": "data/plots/backtest_BTCUSD_1m.html"
 }

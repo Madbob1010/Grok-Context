@@ -1,0 +1,6 @@
+{
+    "log_dir": "C:/Users/Jamie/dash/vectormt5/trading-apis/mt5-bridge-crypto/log",
+    "output_dir": "C:/Users/Jamie/dash/vectormt5/trading-apis/mt5-bridge-crypto/live_data",
+    "symbol_map": {"1": "BTCUSDT", "2": "ETHUSDT", "3": "XRPUSDT"},
+    "timezone": "America/Halifax"
+}

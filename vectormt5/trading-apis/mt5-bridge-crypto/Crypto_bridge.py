@@ -26,10 +26,10 @@ def setup_logging(log_dir):
 
 # Load configuration
 def load_config():
-    config_path = Path('C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/config.json')
+    config_path = Path(r'C:\Users\Jamie\dash\vectormt5\trading-apis\mt5-bridge-crypto\config.json')
     default_config = {
-        'log_dir': 'C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/log',
-        'output_dir': 'C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data',
+        'log_dir': r'C:\Users\Jamie\dash\vectormt5\trading-apis\mt5-bridge-crypto\log',
+        'output_dir': r'C:\Users\Jamie\dash\vectormt5\trading-apis\mt5-bridge-crypto\live_data',
         'timezone': 'America/Halifax'
     }
     if config_path.exists():
