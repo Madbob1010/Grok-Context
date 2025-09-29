@@ -19,11 +19,13 @@ from send_mt5_order import send_mt5_order
 from save_trading_parameters import save_trading_parameters
 
 if __name__ == '__main__':
-    # Load config and setup
-    config = load_config()
+    # Load config and trading parameters from results file
+    results_file = r'C:\Users\Jamie\dash\vectormt5\trading-apis\mt5-bridge-crypto\results_BTCUSDT.json'
+    config = load_config(results_file=results_file)
     log_dir = config['log_dir']
     output_dir = config['output_dir']
     LOCAL_TZ = pytz.timezone(config['timezone'])
+    trading_parameters = config['trading_parameters']
     setup_logging(log_dir)
 
     # Initialize MT5
@@ -125,8 +127,9 @@ if __name__ == '__main__':
                                 df_to_write.to_csv(f, header=not os.path.exists(csv_path), index=False, sep=';')
                             logging.info(f'Flushed {len(data_buffers[symbol])} rows from MT5 to {csv_path}')
                             data_buffers[symbol] = []
-                        # Generate signal using CSV data for sufficient periods
-                        signal, close_price, qty = generate_signal(df, csv_path)
+                        # Generate signal using WILLR parameters from JSON
+                        timeperiod = trading_parameters['best_parameters'].get('WILLR', {}).get('timeperiod', 21)
+                        signal, close_price, qty = generate_signal(df, csv_path, timeperiod)
                         if signal is not None:
                             order_params = align_and_validate(symbol, signal, qty, close_price)
                             if order_params:
