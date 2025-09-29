@@ -1,5 +1,4 @@
 import pandas as pd
-import requests
 import os
 import pytz
 from datetime import datetime, timedelta
@@ -31,7 +30,6 @@ def load_config():
     default_config = {
         'log_dir': 'C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/log',
         'output_dir': 'C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data',
-        'symbol_map': {'1': 'BTCUSDT', '2': 'ETHUSDT', '3': 'XRPUSDT'},
         'timezone': 'America/Halifax'
     }
     if config_path.exists():
@@ -46,22 +44,22 @@ def load_config():
         logging.info(f'No config file found at {config_path}. Using default config.')
     return default_config
 
-# Get valid Binance symbols using requests
+# Get valid MT5 symbols
 def get_valid_symbols():
     try:
-        response = requests.get('https://api.binance.com/api/v3/exchangeInfo', timeout=10)
-        if response.status_code != 200:
-            logging.error(f'Failed to fetch exchange info: {response.status_code} {response.text}')
+        symbols = mt5.symbols_get()
+        if not symbols:
+            logging.error(f"Failed to fetch MT5 symbols: {mt5.last_error()}")
             return set()
-        data = response.json()
-        valid_symbols = {s['symbol'] for s in data['symbols'] if s['status'] == 'TRADING'}
-        logging.info(f"Valid symbols fetched: {len(valid_symbols)} symbols")
+        valid_symbols = {s.name for s in symbols}  # Include all symbols
+        logging.info(f"Valid MT5 symbols fetched: {len(valid_symbols)} symbols")
+        logging.debug(f"All available symbols: {', '.join(sorted(list(valid_symbols))[:10])}...")
         return valid_symbols
     except Exception as e:
-        logging.error(f'Error fetching valid symbols: {e}')
+        logging.error(f'Error fetching MT5 symbols: {e}')
         return set()
 
-# Valid intervals for Binance and MT5
+# Valid intervals for MT5
 VALID_INTERVALS = ['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M']
 
 def get_interval_seconds(interval):
@@ -109,57 +107,48 @@ def validate_data(df):
         return False
     return True
 
-# Fetch Binance klines with retry (for historical data)
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=4, max=10))
-def fetch_binance_klines(symbol='BTCUSDT', interval='1m', start_time=None, end_time=None, limit=1000):
-    try:
-        base_url = 'https://api.binance.com/api/v3/klines'
-        data = []
-        current_start = start_time
-        while True:
-            params = {'symbol': symbol, 'interval': interval, 'limit': limit}
-            if current_start:
-                params['startTime'] = int(current_start.timestamp() * 1000)
-            if end_time:
-                params['endTime'] = int(end_time.timestamp() * 1000)
-            response = requests.get(base_url, params=params, timeout=10)
-            if response.status_code == 429:
-                retry_after = int(response.headers.get('Retry-After', 60))
-                logging.warning(f'Rate limit exceeded for {symbol}. Waiting {retry_after}s.')
-                time.sleep(retry_after)
-                continue
-            if response.status_code != 200:
-                logging.error(f'API request failed for {symbol}: {response.status_code} {response.text}')
-                return None
-            used_weight = int(response.headers.get('X-MBX-USED-WEIGHT-1M', 0))
-            if used_weight > 1000:
-                logging.warning(f'High API weight ({used_weight}/1200). Delaying...')
-                time.sleep(5)
-            klines = response.json()
-            if not klines:
-                break
-            data.extend(klines)
-            current_start = datetime.fromtimestamp(klines[-1][0] / 1000, tz=pytz.UTC) + timedelta(seconds=get_interval_seconds(interval))
-            if len(klines) < limit or (end_time and current_start >= end_time):
-                break
-            time.sleep(0.1)
-        if not data:
-            logging.warning(f'No data fetched for {symbol}.')
-            return None
-        df = pd.DataFrame(data, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume', 'close_time', 'quote_asset_volume', 'number_of_trades', 'taker_buy_base_asset_volume', 'taker_buy_quote_asset_volume', 'ignore'])
-        df['DateTime'] = pd.to_datetime(df['timestamp'], unit='ms').dt.tz_localize('UTC').dt.tz_convert(LOCAL_TZ).dt.strftime('%Y.%m.%d %H:%M:%S')
-        df = df[['DateTime', 'open', 'high', 'low', 'close', 'volume']].astype({'open': 'float', 'high': 'float', 'low': 'float', 'close': 'float', 'volume': 'float'})
-        df = df.rename(columns={'open': 'Open', 'high': 'High', 'low': 'Low', 'close': 'Close', 'volume': 'Tick Volume'})
-        df['Real Volume'] = 0
-        df['Spread'] = 0
-        df = df[['DateTime', 'Open', 'High', 'Low', 'Close', 'Tick Volume', 'Real Volume', 'Spread']]
-        if not validate_data(df):
-            logging.error(f"Validation failed for {symbol} data.")
-            return None
-        return df
-    except Exception as e:
-        logging.error(f'Error fetching data for {symbol}: {e}')
+# Fetch historical data from MT5 (for preload)
+def fetch_mt5_historical(broker_symbol, interval, start_time, end_time):
+    timeframe_map = {
+        '1m': mt5.TIMEFRAME_M1,
+        '3m': mt5.TIMEFRAME_M3,
+        '5m': mt5.TIMEFRAME_M5,
+        '15m': mt5.TIMEFRAME_M15,
+        '30m': mt5.TIMEFRAME_M30,
+        '1h': mt5.TIMEFRAME_H1,
+        '2h': mt5.TIMEFRAME_H2,
+        '4h': mt5.TIMEFRAME_H4,
+        '6h': mt5.TIMEFRAME_H6,
+        '8h': mt5.TIMEFRAME_H8,
+        '12h': mt5.TIMEFRAME_H12,
+        '1d': mt5.TIMEFRAME_D1,
+        '3d': mt5.TIMEFRAME_D1,
+        '1w': mt5.TIMEFRAME_W1,
+        '1M': mt5.TIMEFRAME_MN1
+    }
+    timeframe = timeframe_map.get(interval, mt5.TIMEFRAME_M1)
+    if not mt5.symbol_select(broker_symbol, True):
+        logging.error(f"Failed to select symbol {broker_symbol} in Market Watch: {mt5.last_error()}")
         return None
+    rates = mt5.copy_rates_range(broker_symbol, timeframe, start_time, end_time)
+    if rates is None or len(rates) == 0:
+        logging.error(f"Failed to fetch historical rates for {broker_symbol}: {mt5.last_error()}")
+        return None
+    tick = mt5.symbol_info_tick(broker_symbol)
+    if tick is None:
+        logging.error(f"Failed to fetch tick for {broker_symbol}: {mt5.last_error()}")
+        return None
+    df = pd.DataFrame(rates)
+    df['DateTime'] = pd.to_datetime(df['time'], unit='s').dt.tz_localize('UTC').dt.tz_convert(LOCAL_TZ).dt.strftime('%Y.%m.%d %H:%M:%S')
+    df = df.rename(columns={'open': 'Open', 'high': 'High', 'low': 'Low', 'close': 'Close', 'tick_volume': 'Tick Volume'})
+    df['Real Volume'] = 0
+    df['Spread'] = tick.ask - tick.bid  # Approximate spread for historical data
+    df = df[['DateTime', 'Open', 'High', 'Low', 'Close', 'Tick Volume', 'Real Volume', 'Spread']]
+    if not validate_data(df):
+        logging.error(f"Validation failed for {broker_symbol} MT5 historical data.")
+        return None
+    logging.info(f"Fetched {len(df)} historical rows for {broker_symbol} from MT5: {start_time} to {end_time}")
+    return df
 
 # Fetch latest data from MT5 (for live mode)
 def fetch_mt5_latest(broker_symbol, interval, last_timestamp=None):
@@ -176,11 +165,14 @@ def fetch_mt5_latest(broker_symbol, interval, last_timestamp=None):
         '8h': mt5.TIMEFRAME_H8,
         '12h': mt5.TIMEFRAME_H12,
         '1d': mt5.TIMEFRAME_D1,
-        '3d': mt5.TIMEFRAME_D1,  # Approximate
+        '3d': mt5.TIMEFRAME_D1,
         '1w': mt5.TIMEFRAME_W1,
         '1M': mt5.TIMEFRAME_MN1
     }
     timeframe = timeframe_map.get(interval, mt5.TIMEFRAME_M1)
+    if not mt5.symbol_select(broker_symbol, True):
+        logging.error(f"Failed to select symbol {broker_symbol} in Market Watch: {mt5.last_error()}")
+        return None
     rates = mt5.copy_rates_from_pos(broker_symbol, timeframe, 0, 1)  # Get the latest bar
     if rates is None or len(rates) == 0:
         logging.error(f"Failed to fetch latest rates for {broker_symbol}: {mt5.last_error()}")
@@ -208,31 +200,31 @@ def generate_signal(df):
     macd, signal_line, _ = MACD(df['Close'])
     signal = 'buy' if macd.iloc[-1] > signal_line.iloc[-1] else 'sell'
     return signal, df['Close'].iloc[-1], 0.1  # Adjusted qty for larger lot size
+
 # Align and validate signal with MT5 broker
-def align_and_validate(symbol_binance, signal, qty_binance, trigger_price):
-    broker_symbol = symbol_binance.replace('USDT', 'USD')  # Map to broker symbol (e.g., BTCUSDT -> BTCUSD)
-    if not mt5.symbol_select(broker_symbol, True):
-        logging.error(f"Broker symbol {broker_symbol} not available.")
+def align_and_validate(symbol, signal, qty, trigger_price):
+    if not mt5.symbol_select(symbol, True):
+        logging.error(f"Broker symbol {symbol} not available: {mt5.last_error()}")
         return None
-    broker_info = mt5.symbol_info(broker_symbol)
+    broker_info = mt5.symbol_info(symbol)
     if not broker_info:
-        logging.error(f"Failed to get info for {broker_symbol}.")
+        logging.error(f"Failed to get info for {symbol}: {mt5.last_error()}")
         return None
-    logging.info(f"Broker symbol {broker_symbol} selected. Contract size: {broker_info.trade_contract_size}, Volume step: {broker_info.volume_step}, Volume min: {broker_info.volume_min}")
-    broker_price = mt5.symbol_info_tick(broker_symbol).ask if signal == 'buy' else mt5.symbol_info_tick(broker_symbol).bid
+    logging.info(f"Broker symbol {symbol} selected. Contract size: {broker_info.trade_contract_size}, Volume step: {broker_info.volume_step}, Volume min: {broker_info.volume_min}")
+    broker_price = mt5.symbol_info_tick(symbol).ask if signal == 'buy' else mt5.symbol_info_tick(symbol).bid
     contract_size = broker_info.trade_contract_size
     volume_step = broker_info.volume_step
     volume_min = broker_info.volume_min
     # Calculate lots, ensuring at least volume_min
-    lots = round(qty_binance / contract_size / volume_step) * volume_step
+    lots = round(qty / contract_size / volume_step) * volume_step
     lots = max(lots, volume_min)  # Enforce minimum lot size
     if not (broker_info.volume_min <= lots <= broker_info.volume_max):
         logging.error(f"Invalid lots: {lots} (min: {broker_info.volume_min}, max: {broker_info.volume_max})")
         return None
     price_rounded = round(broker_price, broker_info.digits)
-    logging.info(f"Validated order: Symbol={broker_symbol}, Signal={signal}, Lots={lots}, Price={price_rounded}")
+    logging.info(f"Validated order: Symbol={symbol}, Signal={signal}, Lots={lots}, Price={price_rounded}")
     return {
-        'symbol': broker_symbol,
+        'symbol': symbol,
         'type': mt5.ORDER_TYPE_BUY if signal == 'buy' else mt5.ORDER_TYPE_SELL,
         'volume': lots,
         'price': price_rounded,
@@ -265,14 +257,14 @@ def send_mt5_order(order_params):
 
 # Save trading parameters
 def save_trading_parameters(symbol, interval, output_dir):
-    params_path = Path(output_dir) / f'{symbol.replace("USDT", "")}_{interval}_params.json'
+    params_path = Path(output_dir) / f'{symbol}_{interval}_params.json'
     trading_params = {
         'symbol': symbol,
         'best_parameters': {
             'MACD': {'fast': 12, 'slow': 26, 'signal': 9}
         },
         'best_return': 0.0,
-        'plot_filepath': f'data/plots/backtest_{symbol.replace("USDT", "")}_{interval}.html'
+        'plot_filepath': f'data/plots/backtest_{symbol}_{interval}.html'
     }
     try:
         with params_path.open('w') as f:
@@ -286,7 +278,6 @@ if __name__ == '__main__':
     config = load_config()
     log_dir = config['log_dir']
     output_dir = config['output_dir']
-    SYMBOL_MAP = config['symbol_map']
     LOCAL_TZ = pytz.timezone(config['timezone'])
     setup_logging(log_dir)
 
@@ -298,13 +289,16 @@ if __name__ == '__main__':
 
     # Get user input
     print('Configure Cross-Provider Trading Settings:')
-    symbol_input = input('Enter symbol(s) (1=BTCUSDT, 2=ETHUSDT, 3=XRPUSDT; comma-separated or single): ')
+    symbol_input = input('Enter MT5 symbol(s) (e.g., BTCUSD, ETHUSD, XRPUSD; comma-separated or single): ')
     valid_symbols = get_valid_symbols()
-    symbols = [SYMBOL_MAP.get(s.strip(), None) for s in symbol_input.split(',')]
-    symbols = [s for s in symbols if s and s in valid_symbols]
+    symbols = [s.strip() for s in symbol_input.split(',')]
+    symbols = [s for s in symbols if s in valid_symbols]
     if not symbols:
-        print(f'Invalid or non-trading symbol selection. Valid symbols include: {", ".join(sorted(list(valid_symbols))[:5])}...')
-        logging.error(f'Invalid or non-trading symbol selection. Input: {symbol_input}, Valid symbols: {", ".join(sorted(list(valid_symbols))[:5])}...')
+        all_symbols = valid_symbols  # Use valid_symbols as all_symbols
+        print(f'Invalid or non-trading symbol selection. Valid MT5 symbols include: {", ".join(sorted(list(valid_symbols))[:5])}...')
+        print(f'All available symbols include: {", ".join(sorted(list(all_symbols))[:5])}...')
+        print('Ensure the symbol is in MT5 Market Watch (right-click Market Watch > Show All).')
+        logging.error(f'Invalid or non-trading symbol selection. Input: {symbol_input}, Valid symbols: {", ".join(sorted(list(valid_symbols))[:5])}..., All symbols: {", ".join(sorted(list(all_symbols))[:5])}...')
         mt5.shutdown()
         exit()
     interval = input('Interval (e.g., 1m, 5m, 1h, 1d): ')
@@ -327,17 +321,17 @@ if __name__ == '__main__':
     data_buffers = {symbol: [] for symbol in symbols}
     flush_interval = 1
 
-    # Preload historical data from Binance
+    # Preload historical data from MT5
     for symbol in tqdm(symbols, desc='Preloading symbols'):
-        csv_path = f'{output_dir}/{symbol.replace("USDT", "")}_{interval}_live.csv'
+        csv_path = f'{output_dir}/{symbol}_{interval}_live.csv'
         if os.path.exists(csv_path):
             os.remove(csv_path)
             logging.info(f'Wiped existing {csv_path}')
         if preload_days > 0:
             end_time = datetime.now(pytz.UTC).replace(second=0, microsecond=0)
             start_time = end_time - timedelta(days=preload_days)
-            logging.info(f'Preloading {preload_days} days for {symbol} from Binance: {start_time} to {end_time}')
-            df = fetch_binance_klines(symbol, interval, start_time, end_time)
+            logging.info(f'Preloading {preload_days} days for {symbol} from MT5: {start_time} to {end_time}')
+            df = fetch_mt5_historical(symbol, interval, start_time, end_time)
             if df is not None:
                 df = df[df['DateTime'] < end_time.astimezone(LOCAL_TZ).strftime('%Y.%m.%d %H:%M:%S')]
                 if not df.empty:
@@ -345,12 +339,12 @@ if __name__ == '__main__':
                     save_trading_parameters(symbol, interval, output_dir)
                     last_timestamps[symbol] = df['DateTime'].iloc[-1]
                     last_prices[symbol] = df['Close'].iloc[-1]
-                    logging.info(f'Preloaded {len(df)} rows from Binance to {csv_path}')
+                    logging.info(f'Preloaded {len(df)} rows from MT5 to {csv_path}')
                 else:
                     logging.warning(f'No valid historical data after filtering for {symbol}.')
             else:
-                print(f'Failed to preload data for {symbol} from Binance.')
-                logging.error(f'Failed to preload data for {symbol} from Binance')
+                print(f'Failed to preload data for {symbol} from MT5.')
+                logging.error(f'Failed to preload data for {symbol} from MT5')
         else:
             last_timestamps[symbol] = None
             last_prices[symbol] = None
@@ -370,15 +364,14 @@ if __name__ == '__main__':
             iteration += 1
             with tqdm(total=len(symbols), desc=f'Live mode iteration {iteration}') as pbar:
                 for symbol in symbols:
-                    broker_symbol = symbol.replace('USDT', 'USD')
-                    csv_path = f'{output_dir}/{symbol.replace("USDT", "")}_{interval}_live.csv'
-                    df = fetch_mt5_latest(broker_symbol, interval, last_timestamps.get(symbol))
+                    csv_path = f'{output_dir}/{symbol}_{interval}_live.csv'
+                    df = fetch_mt5_latest(symbol, interval, last_timestamps.get(symbol))
                     if df is not None:
                         current_timestamp = df['DateTime'].iloc[-1]
                         current_close = df['Close'].iloc[-1]
                         data_buffers[symbol].append(df)
-                        logging.info(f'Buffered MT5 data for {broker_symbol}: {current_timestamp}, Close={current_close}, Spread={df["Spread"].iloc[-1]}')
-                        print(f'Fetched {broker_symbol} from MT5 at {current_timestamp}: Close={current_close} (new data)')
+                        logging.info(f'Buffered MT5 data for {symbol}: {current_timestamp}, Close={current_close}, Spread={df["Spread"].iloc[-1]}')
+                        print(f'Fetched {symbol} from MT5 at {current_timestamp}: Close={current_close} (new data)')
                         last_timestamps[symbol] = current_timestamp
                         last_prices[symbol] = current_close
                         if len(data_buffers[symbol]) >= flush_interval:
@@ -388,12 +381,12 @@ if __name__ == '__main__':
                             logging.info(f'Flushed {len(data_buffers[symbol])} rows from MT5 to {csv_path}')
                             data_buffers[symbol] = []
                         # Generate signal and execute (using MT5 price to avoid divergence)
-                        signal, _, qty_binance = generate_signal(df)  # Use MT5 df for signal
-                        order_params = align_and_validate(symbol, signal, qty_binance, current_close)
+                        signal, _, qty = generate_signal(df)  # Use MT5 df for signal
+                        order_params = align_and_validate(symbol, signal, qty, current_close)
                         if order_params:
                             send_mt5_order(order_params)
                     else:
-                        print(f'No new data from MT5 for {broker_symbol}.')
+                        print(f'No new data from MT5 for {symbol}.')
                     pbar.update(1)
             sleep_time = align_to_next_interval(interval)
             if sleep_time == 0:
@@ -404,7 +397,7 @@ if __name__ == '__main__':
             logging.info('Live mode stopped by user')
             for symbol in symbols:
                 if data_buffers[symbol]:
-                    csv_path = f'{output_dir}/{symbol.replace("USDT", "")}_{interval}_live.csv'
+                    csv_path = f'{output_dir}/{symbol}_{interval}_live.csv'
                     df_to_write = pd.concat(data_buffers[symbol], ignore_index=True)
                     with open(csv_path, 'a', newline='') as f:
                         df_to_write.to_csv(f, header=not os.path.exists(csv_path), index=False, sep=';')
