@@ -1,10 +1,6 @@
 {
     "log_dir": "C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/log",
     "output_dir": "C:/Users/Jamie/dash/vectormt5/trading-apis/binance-test/live_data",
-    "symbol_map": {
-        "1": "BTCUSDT",
-        "2": "ETHUSDT",
-        "3": "XRPUSDT"
-    },
+    "symbol_map": {"1": "BTCUSDT", "2": "ETHUSDT", "3": "XRPUSDT"},
     "timezone": "America/Halifax"
 }
