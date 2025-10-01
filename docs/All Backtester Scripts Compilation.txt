@@ -1,0 +1,920 @@
+File: C:\Users\Jamie\dash\trading_bot\backtest\backtester\All_Scripts_Compilation.py
+
+### Compilation Overview
+This is a single compiled file containing all Python scripts from the backtester folder. Each section includes:
+- The original filename.
+- Brief descriptions of key functions (extracted/summarized from docstrings or code purpose).
+- The full script content in a Python-compatible format.
+
+Use this for AI context, analysis, or import. To execute, split into individual files or import selectively. Folder path: C:\Users\Jamie\dash\trading_bot\backtest\backtester
+
+### 1. Original File: main.py
+- **main**: Runs backtest with JSON config, loads data, and calls vectorbt backtest.
+- Exports: run_vectorbt_backtest, load_config.
+
+'''python
+import pandas as pd
+import os
+
+from trading_bot.backtest.backtester.load_config import load_config
+from trading_bot.backtest.backtester.run_vectorbt_backtest import run_vectorbt_backtest
+from dash_app.config.paths import CONFIG_DIR, DATA_DIR
+
+def main(df: pd.DataFrame, symbol: str, config_path: str, use_lstm: bool = False, plot: bool = False):
+    """Main function to run backtest with JSON configuration."""
+    config = load_config(config_path)
+    return run_vectorbt_backtest(df, symbol, config, use_lstm, plot, config_path=config_path)
+
+if __name__ == "__main__":
+    config_path = os.path.join(CONFIG_DIR, "config.json")
+    symbol = "BTCUSDT"
+    data_path = os.path.join(DATA_DIR, "BTCUSDT_1m_2025-06-21:2025-06-28.csv")
+    df = pd.read_csv(data_path, parse_dates=['timestamp'], index_col='timestamp')
+    portfolios, best_combo, best_return, best_entries, best_exits, lstm_predictions, plot_filepath, plot_figure = main(
+        df, symbol, config_path, use_lstm=False, plot=True
+    )
+
+__all__ = ['run_vectorbt_backtest', 'load_config']
+'''
+
+### 2. Original File: run_backtest_helper.py
+- **run_backtest_helper**: Helper for backtesting single param combo with cache; computes indicators, applies conditions, combines signals.
+
+'''python
+import pandas as pd
+
+from typing import Dict, Optional, Tuple, Set
+from trading_bot.backtest.backtester.compute_indicator import compute_indicator
+from trading_bot.backtest.backtester.apply_condition import apply_condition
+from trading_bot.backtest.backtester.combine_signals import combine_signals
+
+def run_backtest_helper(args: Tuple[Tuple, pd.DataFrame, Optional[pd.Series], Optional[float], Dict, set]) -> Tuple[Tuple, pd.Series, pd.Series, Dict, Optional[float], set]:
+    """Helper function for backtesting a single parameter combination with local cache."""
+    param_combo, df, lstm_signals, rsi_threshold, indicators_dict, smoothing_log_buffer = args
+    indicator_series = {}
+    local_cache = {}  # Local cache for this process
+
+    for name, params_tuple in param_combo:
+        indicator = indicators_dict.get(name)
+        if not indicator:
+            continue
+        params = dict(params_tuple)
+        series_dict = compute_indicator(df, indicator, params, cache=local_cache, smoothed_indicators=smoothing_log_buffer)
+        if not series_dict:
+            continue
+        indicator_series.update(series_dict)
+
+    if not indicator_series:
+        return param_combo, pd.Series(False, index=df.index), pd.Series(False, index=df.index), {}, rsi_threshold, set()
+
+    indicator_df = pd.DataFrame(indicator_series)
+    indicator_df['close'] = df['close']
+
+    entry_signals = []
+    exit_signals = []
+    for name, params_tuple in param_combo:
+        indicator = indicators_dict.get(name)
+        if not indicator:
+            continue
+        params = dict(params_tuple)
+        condition_template = indicator['condition_template']
+        signal = apply_condition(indicator_df, condition_template, indicator, params, rsi_threshold)
+        if indicator['type'] in ['entry', 'both']:
+            entry_signals.append(signal)
+        if indicator['type'] in ['exit', 'both']:
+            exit_signals.append(signal)
+
+    entry_logic = next((indicators_dict[name].get('entry_logic', 'AND') for name, _ in param_combo), 'AND')
+    exit_logic = next((indicators_dict[name].get('exit_logic', 'AND') for name, _ in param_combo), 'AND')
+    entries = combine_signals(entry_signals, entry_logic)
+    exits = combine_signals(exit_signals, exit_logic)
+
+    if lstm_signals is not None:
+        entries = entries & lstm_signals
+        exits = exits & ~lstm_signals
+
+    if entries.isnull().any() or exits.isnull().any():
+        return param_combo, pd.Series(False, index=df.index), pd.Series(False, index=df.index), {}, rsi_threshold, set()
+
+    return param_combo, entries, exits, indicator_series, rsi_threshold, smoothing_log_buffer
+'''
+
+### 3. Original File: run_vectorbt_backtest.py
+- **safe_log**: Logs messages, stripping non-ASCII on Windows.
+- **run_vectorbt_backtest**: Runs vectorbt backtest with dynamic indicators, multiprocessing, LSTM option, plotting, and exports results.
+
+'''python
+import vectorbt as vbt
+import pandas as pd
+import numpy as np
+import logging
+import json
+import torch
+import time
+import gc
+import psutil
+import os
+import re
+import platform
+from itertools import product
+from multiprocessing import cpu_count
+from tqdm import tqdm
+from pathlib import Path
+from typing import Dict, Optional, Tuple
+import plotly.graph_objects as go
+from dash_app.config.paths import HISTORY_DIR
+from vectorbt.portfolio import Portfolio
+
+from trading_bot.backtest.backtester.setup_logging import setup_logging
+from trading_bot.backtest.backtester.generate_param_combinations import generate_param_combinations
+from trading_bot.utils.helpers import setup_pytorch, INDICATOR_COLUMNS
+from trading_bot.models.lstm import train_lstm_model
+from trading_bot.backtest.backtester.build_feature_tensor_from_config import build_feature_tensor_from_config
+from trading_bot.backtest.backtester.pool_context import pool_context
+from trading_bot.backtest.backtester.run_backtest_helper import run_backtest_helper
+from trading_bot.backtest.backtester.create_dynamic_plot import create_dynamic_plot
+from trading_bot.backtest.backtester.chunk_list import chunk_list
+from trading_bot.backtest.backtester.export_trades_to_csv import export_trades_to_csv
+
+def safe_log(msg):
+    """Log message, stripping non-ASCII chars on Windows to avoid encoding errors."""
+    if platform.system() == 'Windows':
+        msg = re.sub(r'[^\x00-\x7F]+', '', msg)  # ASCII-only for cp1252
+    logging.info(msg)
+
+def run_vectorbt_backtest(
+    df: pd.DataFrame,
+    symbol: str,
+    config: Dict,
+    use_lstm: bool = False,
+    plot: bool = False,
+    config_path=None
+) -> Tuple[Dict[tuple, vbt.Portfolio], list, float, pd.Series, pd.Series, Optional[pd.Series], Optional[str], Optional[go.Figure]]:
+    """Run vectorbt backtest with dynamic indicators and optimized multiprocessing."""
+    setup_logging(config['paths']['data_dir'], config.get('log_level', 'INFO'))
+    safe_log(f"Starting dynamic backtest for {symbol}")
+    werk_logger = logging.getLogger('werkzeug')
+    original_level = werk_logger.level
+    werk_logger.setLevel(logging.ERROR)
+    device = setup_pytorch()
+    safe_log("")
+    config_name = Path(config_path).stem if config_path else "Unknown"
+    safe_log("Backtest started")
+    safe_log(f"Config selected: {config_name}")
+    safe_log(f"Data loaded: {symbol} with {len(df)} rows")
+    safe_log(f"Options summary -> Plot={'Enabled' if plot else 'Disabled'} | LSTM={'Enabled' if use_lstm else 'Disabled'}")
+    safe_log("-" * 30)
+
+    cpu_before = psutil.cpu_percent()
+    mem_before = psutil.virtual_memory().percent
+    safe_log(f"Pre-backtest metrics: CPU {cpu_before}% | Memory {mem_before}%")
+
+    param_combinations = generate_param_combinations(config)
+    smoothing_log_buffer = set()
+
+    num_processes = min(max(1, cpu_count() // 4), len(param_combinations))
+    mem = psutil.virtual_memory()
+    base_batch_size = max(1, len(param_combinations) // (num_processes * 2))
+    batch_size = min(base_batch_size, int((mem.available / 1e6) // max(1, len(df) // 1000)))
+
+    safe_log(f"Param sweep summary: {len(param_combinations)} combos across {num_processes} processes (batch size: {batch_size})")
+    safe_log("")
+
+    entry_indicators = config['entry_indicators']
+    exit_indicators = config['exit_indicators']
+
+    indicators_dict = {ind['name']: ind for ind in entry_indicators + exit_indicators}
+
+    lstm_predictions = None
+    if use_lstm:
+        feature_tensor = build_feature_tensor_from_config(config, df)
+        lstm_model = train_lstm_model(feature_tensor, device=device)
+        with torch.no_grad():
+            lstm_predictions = pd.Series(lstm_model(torch.tensor(feature_tensor, dtype=torch.float32).to(device)).cpu().numpy().flatten() > 0.5, index=df.index)
+
+    portfolios = {}
+    best_return = -np.inf
+    best_combo = None
+    best_entries = None
+    best_exits = None
+    best_portfolio = None
+    best_indicators = None
+
+    param_chunks = list(chunk_list(param_combinations, batch_size))
+
+    for chunk in tqdm(param_chunks, desc="Processing batches", leave=False):
+        args_list = [(combo, df, lstm_predictions, rsi, indicators_dict, smoothing_log_buffer) for combo, rsi in chunk]
+
+        with pool_context(processes=num_processes) as pool:
+            results = pool.map(run_backtest_helper, args_list)
+
+        for param_combo, entries, exits, indicator_series, rsi_threshold, _ in results:
+            if entries.empty or exits.empty:
+                continue
+
+            key = (tuple(param_combo), rsi_threshold)
+            try:
+                portfolio = vbt.Portfolio.from_signals(df['close'], entries, exits, freq='1min')
+                total_return = portfolio.total_return()
+                portfolios[key] = portfolio
+
+                if total_return > best_return:
+                    best_return = total_return
+                    best_combo = (param_combo, rsi_threshold)
+                    best_entries = entries
+                    best_exits = exits
+                    best_portfolio = portfolio
+                    best_indicators = indicator_series
+            except Exception:
+                continue
+
+        gc.collect()
+
+    if not best_combo:
+        raise ValueError("No valid parameter combinations found.")
+
+    plot_filepath = None
+    plot_fig = None
+    if plot:
+        plot_config = config.get('plot_config', {})
+        paths = config.get('paths', {})
+        plot_dir = paths.get('plots_dir', '.')
+        os.makedirs(plot_dir, exist_ok=True)
+        plot_filepath = os.path.join(plot_dir, f"backtest_{symbol}.html")
+        plot_fig = create_dynamic_plot(df, best_entries, best_exits, best_indicators, symbol, plot_config, best_combo[0], indicators_dict)
+        plot_fig.write_html(plot_filepath)
+        safe_log(f"Plot file saved: {plot_filepath}")
+
+    result_dir = config['paths'].get('results_dir', '.')
+    os.makedirs(result_dir, exist_ok=True)
+    result_file = os.path.join(result_dir, f"backtest_results_{symbol}_{config_name}.json")
+
+    paths = config.get('paths', {})
+    plot_config = config.get('plot_config', {})
+
+    best_strategy_config = {
+        "symbol": symbol,
+        "best_combo": [
+            {"name": name, "params": dict(params)}
+            for name, params in best_combo[0]
+        ],
+        "rsi_threshold": best_combo[1],
+        "total_return": best_return,
+        "entry_logic": next((indicators_dict[name].get('entry_logic', 'AND') for name, _ in best_combo[0]), 'AND'),
+        "exit_logic": next((indicators_dict[name].get('exit_logic', 'AND') for name, _ in best_combo[0]), 'AND'),
+        "use_lstm": use_lstm,
+        "lstm_predictions": lstm_predictions.to_dict() if lstm_predictions is not None else None,
+        "strategy_options": {
+            "regime_filter": config.get("use_regime_filter", True),
+            "mtf_confirm": config.get("use_mtf_confirm", True),
+            "volume_surge": config.get("use_volume_surge", True),
+            "crash_protection": config.get("use_crash_protection", True),
+            "hour_mask": config.get("use_hour_mask", True),
+            "trailing_exit": config.get("use_trailing_exit", True),
+            "drawdown_guard": config.get("drawdown_guard", True),
+            "sl_multiplier": 1.5 if config.get("use_trailing_exit", True) else None,
+            "tp_multiplier": 2.5 if config.get("use_trailing_exit", True) else None,
+            "drawdown_limit": 0.05 if config.get("drawdown_guard", True) else None
+        },
+        "plot_filepath": str(plot_filepath) if plot_filepath else None,
+        "plotting": {
+            k: v for k, v in plot_config.items()
+            if k in ["template", "height", "width"]
+        },
+        "paths": {
+            k: str(v) for k, v in paths.items()
+            if k in ["data_dir", "results_dir", "plots_dir"]
+        },
+        "log_level": config.get("log_level", "INFO"),
+        "multiprocessing_timeout": config.get("multiprocessing_timeout", 300)
+    }
+    
+    try:
+        with open(result_file, 'w', encoding='utf-8') as f:
+            json.dump(best_strategy_config, f, indent=4, default=str)
+        safe_log(f"Results saved as JSON: {result_file}")
+    except Exception as e:
+        safe_log(f"Error saving results JSON: {e}")
+
+    combo_names = [name for name, _ in best_combo[0]]
+    params = [dict(p) for _, p in best_combo[0]]
+    entry_count = best_entries.sum()
+    exit_count = best_exits.sum()
+
+    strategy_lines = '\n'.join(
+        f"{name}({', '.join(f'{k}={v}' for k, v in param.items())})"
+        for name, param in zip(combo_names, params)
+    )
+
+    elapsed = best_portfolio.wrapper.index[-1] - best_portfolio.wrapper.index[0]
+    best_return = best_portfolio.total_return() * 100
+
+    summary_table = f"""
+    +------------------------+-----------------------------+
+    | Symbol                | {symbol:<27} |
+    | Best Strategy         | {' + '.join(combo_names):<27} |
+    | Entries / Exits       | {f'{entry_count} / {exit_count}':<27} |
+    | Best Return           | {f'+{best_return:.2f}%':<27} |
+    | Plot File             | backtest_{symbol}.html      |
+    | Time Elapsed          | {str(elapsed):<27} |
+    +------------------------+-----------------------------+
+    """
+
+    safe_log("Best strategy block")
+    safe_log(strategy_lines)
+    safe_log("Summary table")
+    safe_log(summary_table)
+    safe_log(f"Results file saved: {result_file}")
+    safe_log(f"Final Return: +{best_return:.2f}%")
+
+    Path(HISTORY_DIR).mkdir(parents=True, exist_ok=True)
+    csv_path = os.path.join(HISTORY_DIR, f"{config_name}.csv")
+    export_trades_to_csv(best_entries, best_exits, df, symbol, csv_path)
+    safe_log(f"Trade CSV exported: {csv_path}")
+
+    werk_logger.setLevel(original_level)
+
+    cpu_after = psutil.cpu_percent()
+    mem_after = psutil.virtual_memory().percent
+    safe_log(f"Post-backtest metrics: CPU {cpu_after}% | Memory {mem_after}% | Total rows processed: {len(df) * len(param_combinations)}")
+
+    return portfolios, best_combo[0], best_return, best_entries, best_exits, lstm_predictions, plot_filepath, plot_fig
+'''
+
+### 4. Original File: rewrite_condition.py
+- **rewrite_condition**: Rewrites natural language conditions to pandas-eval compatible expressions (e.g., "VAR increases" to var.iloc[-1] > var.iloc[-2]).
+
+'''python
+import re
+
+def rewrite_condition(condition_str: str) -> str:
+    import re
+
+    # Detects "VAR decreases"
+    m = re.match(r"^(\w+)\s+decreases$", condition_str)
+    if m:
+        var = m.group(1)
+        return f"{var}.iloc[-1] < {var}.iloc[-2]"
+
+    # Detects "VAR increases"
+    m = re.match(r"^(\w+)\s+increases$", condition_str)
+    if m:
+        var = m.group(1)
+        return f"{var}.iloc[-1] > {var}.iloc[-2]"
+
+    # Detects "IND crosses above VALUE"
+    m = re.match(r"^(\w+)\s+crosses above\s+([0-9.]+)$", condition_str)
+    if m:
+        var, level = m.groups()
+        return f"({var} > {level}) & ({var}.shift(1) <= {level})"
+
+    # Detects "IND crosses below VALUE"
+    m = re.match(r"^(\w+)\s+crosses below\s+([0-9.]+)$", condition_str)
+    if m:
+        var, level = m.groups()
+        return f"({var} < {level}) & ({var}.shift(1) >= {level})"
+
+    # Default: return original
+    return condition_str
+'''
+
+### 5. Original File: export_trades_to_csv.py
+- **export_trades_to_csv**: Exports trade data from entries/exits to CSV with details like ticket, price, profit.
+
+'''python
+import pandas as pd
+
+def export_trades_to_csv(entries: pd.Series, exits: pd.Series, df: pd.DataFrame, symbol: str, filepath: str):
+    trades = []
+    ticket_counter = 10000  # Starting ticket ID
+
+    entry_times = entries[entries].index
+    exit_times = exits[exits].index
+
+    paired_exits = iter(exit_times)
+
+    for entry_time in entry_times:
+        try:
+            exit_time = next(paired_exits)
+            entry_val = df.loc[entry_time, 'close']
+            exit_val = df.loc[exit_time, 'close']
+            if isinstance(entry_val, (int, float, complex)):
+                entry_price = float(entry_val.real if isinstance(entry_val, complex) else entry_val)
+            else:
+                raise TypeError(f"Entry value at {entry_time} is not a numeric type: {type(entry_val)}")
+
+            if isinstance(exit_val, (int, float, complex)):
+                exit_price = float(exit_val.real if isinstance(exit_val, complex) else exit_val)
+            else:
+                raise TypeError(f"Exit value at {exit_time} is not a numeric type: {type(exit_val)}")
+
+            trade_type = "Buy" if entry_price < exit_price else "Sell"
+            volume = 1.0  # Customize if needed
+            sl = round(entry_price * 0.98, 2)
+            tp = round(entry_price * 1.02, 2)
+            profit = round((exit_price - entry_price) * volume, 2) if trade_type == "Buy" else round((entry_price - exit_price) * volume, 2)
+
+            trades.append({
+                "Symbol": symbol,
+                "Ticket": ticket_counter,
+                "Time": entry_time.strftime("%Y-%m-%d %H:%M:%S"),
+                "Type": trade_type,
+                "Volume": volume,
+                "Price": round(entry_price, 2),
+                "S / L": sl,
+                "T / P": tp,
+                "Profit": profit
+            })
+
+            ticket_counter += 1
+        except StopIteration:
+            break
+
+    pd.DataFrame(trades).to_csv(filepath, index=False)
+'''
+
+### 6. Original File: create_dynamic_plot.py
+- **create_dynamic_plot**: Creates Plotly figure with price, indicators, buy/sell signals overlaid.
+
+'''python
+import pandas as pd
+import plotly.graph_objects as go
+import logging
+
+from typing import Dict, List
+
+def create_dynamic_plot(df: pd.DataFrame, entries: pd.Series, exits: pd.Series, indicators: Dict, symbol: str, plot_config: Dict, best_combo: list, indicators_dict: Dict) -> go.Figure:
+    """Create a dynamic Plotly figure with price and all indicators overlaid on the same plot."""
+    try:
+        fig = go.Figure()
+
+        # Add price trace
+        fig.add_trace(
+            go.Scatter(x=df.index, y=df['close'], mode='lines', name='Close Price', line=dict(color='blue'))
+        )
+
+        # Collect all indicator series to plot
+        plot_series = []
+        for name, params_tuple in best_combo:
+            indicator = indicators_dict.get(name)
+            if not indicator or 'plot' not in indicator:
+                continue
+            params = dict(params_tuple)
+            param_str = '_'.join(f"{k}_{str(v).replace('.', '_')}" for k, v in params.items())
+            if isinstance(indicator['plot'], bool) and indicator['plot']:
+                series_name = f"{name}_{param_str}"
+                if series_name in indicators and len(indicators[series_name]) == len(df):
+                    plot_series.append(series_name)
+            elif isinstance(indicator['plot'], list):
+                for output_name in indicator['plot']:
+                    series_name = f"{name}_{output_name}_{param_str}"
+                    if series_name in indicators and len(indicators[series_name]) == len(df):
+                        plot_series.append(series_name)
+
+        # Add indicator traces
+        colors = ['red', 'green', 'purple', 'orange']  # Cycle through colors for indicators
+        for i, series_name in enumerate(plot_series):
+            color = colors[i % len(colors)]
+            fig.add_trace(
+                go.Scatter(x=df.index, y=indicators[series_name], mode='lines', name=series_name, line=dict(color=color, dash='dash' if 'MACD' in series_name else 'solid'))
+            )
+            if "RSI" in series_name:
+                fig.add_hline(y=30, line_dash="dash", line_color="gray", annotation_text="Oversold", annotation_position="top right")
+                fig.add_hline(y=70, line_dash="dash", line_color="gray", annotation_text="Overbought", annotation_position="top left")
+
+        # Add buy/sell signals
+        buy_index = entries[entries].index.intersection(df.index)
+        fig.add_trace(
+            go.Scatter(
+                x=buy_index,
+                y=df.loc[buy_index, 'close'],
+                mode='markers',
+                name='Buy Signal',
+                marker=dict(symbol='triangle-up', color='green', size=10)
+            )
+        )
+
+        sell_index = exits[exits].index.intersection(df.index)
+        fig.add_trace(
+            go.Scatter(
+                x=sell_index,
+                y=df.loc[sell_index, 'close'],
+                mode='markers',
+                name='Sell Signal',
+                marker=dict(symbol='triangle-down', color='red', size=10)
+            )
+        )
+
+        # Update layout
+        fig.update_layout(
+            title=f'Backtest Results for {symbol} with All Indicators',
+            template=plot_config.get('template', 'plotly'),
+            showlegend=True,
+            xaxis_title="Date",
+            yaxis_title="Price / Indicator Value",
+            height=plot_config.get('height', 800),
+            width=plot_config.get('width', 1200),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+        )
+
+        # Optionally add a secondary y-axis if scales differ significantly (e.g., for RSI)
+        # This is commented out but can be enabled if needed
+        # fig.update_layout(
+        #     yaxis2=dict(title="Indicator Value", overlaying='y', side='right'),
+        # )
+        # for series_name in plot_series:
+        #     if "RSI" in series_name or "MACD" in series_name:
+        #         fig.update_traces(yaxis="y2", selector=dict(name=series_name))
+
+        fig.update_xaxes(matches='x')
+        return fig
+    except Exception as e:
+        logging.error(f"Plot creation failed: {e}")
+        raise
+'''
+
+### 7. Original File: compute_indicator.py
+- **compute_indicator**: Computes indicator series with caching and auto-smoothing for noisy indicators.
+
+'''python
+import pandas as pd
+import logging
+
+from typing import Dict, Optional
+from trading_bot.utils.helpers import INDICATOR_FUNCTIONS, INDICATOR_COLUMNS
+
+def compute_indicator(df: pd.DataFrame, indicator: Dict, params: Dict, cache: Optional[Dict] = None, smoothed_indicators: Optional[set] = None) -> Dict[str, pd.Series]:
+    # === Optimization #7: Define noisy indicators to smooth ===
+    NOISY_INDICATORS = {
+        'RSI', 'RSID', 'RSIK', 'CCI', 'WILLR', 'STOCH', 'STOCHRSI',
+        'MOM', 'ROC', 'ROCP', 'ROCR', 'TRIX', 'ULTOSC', 'CMO',
+        'ADOSC', 'PPO', 'MomentumSlope'
+    }
+
+    """Compute indicator series with caching."""
+    cache_key = (indicator['name'], frozenset(params.items()))
+    if cache and cache_key in cache:
+        return cache[cache_key]
+
+    func = INDICATOR_FUNCTIONS[indicator['function']]
+    required_cols = INDICATOR_COLUMNS[indicator['function']]
+
+    if not all(col in df.columns for col in required_cols):
+        return {}
+
+    args = [df[col].values for col in required_cols] + list(params.values())
+
+    try:
+        result = func(*args)
+        if len(result) == 0:  # Handle empty result from calculate_macd_talib
+            return {}
+    except Exception as e:
+        return {}
+
+    param_str = '_'.join(f"{k}_{str(v).replace('.', '_')}" for k, v in params.items())
+    if 'output_names' in indicator:
+        output_names = indicator['output_names']
+        if not isinstance(result, tuple) or len(result) != len(output_names):
+            return {}
+        series_dict = {}
+        for name, arr in zip(output_names, result):
+            if arr.size > 0:
+                raw_series = pd.Series(arr, index=df.index).ffill()
+                if indicator['name'].upper() in NOISY_INDICATORS:
+                    raw_series = raw_series.rolling(window=5).mean().ffill()
+                    if smoothed_indicators is not None:
+                        smoothed_indicators.add(indicator['name'].upper())
+                        logging.info(f"Smoothing applied to {indicator['name'].upper()} → {name} with params {params}")
+                series_dict[f"{indicator['name']}_{name}_{param_str}"] = raw_series
+    else:
+        raw_series = pd.Series(result, index=df.index).ffill()
+
+        # === Optimization #7: Auto-smooth noisy indicators ===
+        if indicator['name'].upper() in NOISY_INDICATORS:
+            raw_series = raw_series.rolling(window=5).mean().ffill()
+            if smoothed_indicators is not None:
+                smoothed_indicators.add(indicator['name'].upper())
+
+        series_dict = {f"{indicator['name']}_{param_str}": raw_series}
+
+    if cache is not None:
+        cache[cache_key] = series_dict
+    return series_dict
+'''
+
+### 8. Original File: combine_signals.py
+- **combine_signals**: Combines boolean signals using AND/OR logic.
+
+'''python
+import pandas as pd
+
+def combine_signals(signals: list, logic: str) -> pd.Series:
+    """Combine multiple boolean signals using the specified logic."""
+    if not signals or not signals[0].index.size:
+        return pd.Series(False, index=signals[0].index if signals else None)
+    if logic.upper() == "AND":
+        return pd.concat(signals, axis=1).all(axis=1)
+    elif logic.upper() == "OR":
+        return pd.concat(signals, axis=1).any(axis=1)
+    else:
+        raise ValueError(f"Invalid logic: {logic}")
+'''
+
+### 9. Original File: chunk_list.py
+- **chunk_list**: Splits list into chunks for batch processing.
+
+'''python
+def chunk_list(lst, chunk_size):
+    """Split list into chunks."""
+    for i in range(0, len(lst), chunk_size):
+        yield lst[i:i + chunk_size]
+'''
+
+### 10. Original File: build_feature_tensor_from_config.py
+- **build_feature_tensor_from_config**: Builds scaled feature tensor for LSTM from config and DataFrame, including core features and indicators.
+
+'''python
+import pandas as pd
+import numpy as np
+
+from trading_bot.utils.helpers import INDICATOR_FUNCTIONS, INDICATOR_COLUMNS
+from sklearn.preprocessing import MinMaxScaler
+
+def build_feature_tensor_from_config(config: dict, df: pd.DataFrame) -> np.ndarray:
+    from trading_bot.utils.helpers import INDICATOR_FUNCTIONS, INDICATOR_COLUMNS
+    from sklearn.preprocessing import MinMaxScaler
+
+    feature_series_list = []
+
+    # Core engineered features 💥
+    if 'close' in df.columns:
+        feature_series_list.append(df['close'].ffill().bfill())
+    if 'volume' in df.columns:
+        feature_series_list.append(df['volume'].ffill().bfill())
+    df['volatility'] = df['close'].rolling(window=14).std().ffill().bfill()
+    feature_series_list.append(df['volatility'])
+
+    df['hour_norm'] = df.index.to_series().dt.hour / 23.0
+    feature_series_list.append(df['hour_norm'].ffill().bfill())
+
+    df['RSI_14'] = df['close'].rolling(window=14).apply(lambda x: (x.diff().gt(0).sum() / len(x)) * 100).ffill().bfill()
+    df['MACD_diff_12_26_9'] = df['close'].ewm(span=12).mean() - df['close'].ewm(span=26).mean()
+    df['MACD_diff_12_26_9'] = df['MACD_diff_12_26_9'].ffill().bfill()
+
+    feature_series_list.append(df['RSI_14'])
+    feature_series_list.append(df['MACD_diff_12_26_9'])
+
+    # Strategy indicators from config 🎯
+    all_indicators = config['entry_indicators'] + [
+        ind for ind in config['exit_indicators'] if ind not in config['entry_indicators']
+    ]
+
+    for indicator in all_indicators:
+        try:
+            func = INDICATOR_FUNCTIONS[indicator['function']]
+            required_cols = INDICATOR_COLUMNS[indicator['function']]
+            if not all(col in df.columns for col in required_cols):
+                continue
+
+            args = [df[col].values for col in required_cols] + list(indicator['params'].values())
+            result = func(*args)
+            if not result or len(result) == 0:
+                continue
+
+            if isinstance(result, tuple):
+                for arr in result:
+                    s = pd.Series(arr, index=df.index).ffill().bfill()
+                    feature_series_list.append(s)
+            else:
+                s = pd.Series(result, index=df.index).ffill().bfill()
+                feature_series_list.append(s)
+
+        except Exception:
+            continue
+
+    if len(feature_series_list) == 0:
+        raise ValueError("❌ No valid features found to build LSTM tensor")
+
+    feature_matrix = pd.concat(feature_series_list, axis=1)
+    scaler = MinMaxScaler()
+    scaled = scaler.fit_transform(feature_matrix.values)
+
+    return scaled
+'''
+
+### 11. Original File: apply_condition.py
+- **apply_condition**: Applies condition template to generate boolean signal series, with rewriting and evaluation.
+
+'''python
+import pandas as pd
+
+from typing import Dict, Optional
+from trading_bot.backtest.backtester.rewrite_condition import rewrite_condition
+
+def apply_condition(indicator_df: pd.DataFrame, condition_template: str, indicator: Dict, params: Dict, rsi_threshold: Optional[float] = None) -> pd.Series:
+    """Apply the condition to generate a boolean series using a template."""
+    param_str = '_'.join(f"{k}_{str(v).replace('.', '_')}" for k, v in params.items())
+
+    try:
+        # Build sanitized parameter string
+        param_str = '_'.join(f"{k}_{str(v).replace('.', '_')}" for k, v in params.items())
+
+        # Initialize dictionary for template substitution
+        series_names = {}
+
+        # Add output series mappings
+        if 'output_names' in indicator:
+            for name in indicator['output_names']:
+                series_names[name] = f"{indicator['name']}_{name}_{param_str}"
+        else:
+            series_names[indicator['name']] = f"{indicator['name']}_{param_str}"
+
+        # Add static references like 'close'
+        series_names['close'] = 'close'  # this matches indicator_df['close']
+
+        # Format the condition string
+        try:
+            condition = condition_template.format(**series_names)
+        except KeyError as e:
+            return pd.Series(False, index=indicator_df.index)
+
+    except KeyError as e:
+        return pd.Series(False, index=indicator_df.index)
+
+    if rsi_threshold is not None and 'rsi_threshold' in condition:
+        condition = condition.replace('rsi_threshold', str(float(rsi_threshold)))  # Ensure numeric conversion
+
+    for name in series_names.values():
+        if name not in indicator_df.columns:
+            return pd.Series(False, index=indicator_df.index)
+
+    try:
+        # Rewrite natural language condition if needed
+        condition = rewrite_condition(condition)
+
+        # Evaluate final condition
+        local_vars = {str(k): v for k, v in indicator_df.to_dict('series').items()}
+        result = eval(condition, {}, local_vars)
+
+        return pd.Series(result).astype(bool).fillna(False)
+    except Exception as e:
+        return pd.Series(False, index=indicator_df.index)
+'''
+
+### 12. Original File: generate_param_combinations.py
+- **generate_param_combinations**: Generates hashable parameter combinations, filters invalid (e.g., MACD fast < slow).
+
+'''python
+from itertools import product
+import logging
+
+def generate_param_combinations(config: dict) -> list:
+    """Generate parameter combinations with hashable keys, filtering invalid MACD parameters."""
+    indicators = config['entry_indicators'] + [ind for ind in config['exit_indicators'] if ind not in config['entry_indicators']]
+    param_lists = []
+    for indicator in indicators:
+        param_keys = list(indicator['params'].keys())
+        param_values = []
+
+        for val in indicator['params'].values():
+            if isinstance(val, list):
+                if len(val) == 3:
+                    start, end, step = val
+                    # Support int or float ranges
+                    count = int((end - start) / step) + 1
+                    expanded = [round(start + i * step, 10) for i in range(count)]
+                    param_values.append(expanded)
+                elif len(val) == 1:
+                    param_values.append(val)  # scalar list
+                else:
+                    param_values.append(val)  # assume pre-expanded
+            elif isinstance(val, (int, float)):
+                param_values.append([val])  # wrap scalar
+            else:
+                param_values.append([val])
+        param_combinations = list(product(*param_values))
+        # 🧠 Bonus logging: track expansion per indicator
+        combo_count = len(param_combinations)
+        valid_combinations = []
+        for combo in param_combinations:
+            params = dict(zip(param_keys, combo))
+            if indicator['name'] == 'MACD':
+                if params.get('fastperiod', float('inf')) >= params.get('slowperiod', 0):
+                    continue
+            valid_combinations.append(params)
+        param_lists.append([
+            (indicator['name'], tuple(sorted(params.items())))
+            for params in valid_combinations
+        ])
+
+    rsi_thresholds = config.get('rsi_threshold', [None])
+    if rsi_thresholds != [None]:
+        rsi_values = list(range(rsi_thresholds[0], rsi_thresholds[1] + 1, rsi_thresholds[2]))
+    else:
+        rsi_values = [None]
+
+    all_combinations = []
+    for combo in product(*param_lists):
+        for rsi in rsi_values:
+            all_combinations.append((combo, rsi))
+
+    return all_combinations
+'''
+
+### 13. Original File: pool_context.py
+- **pool_context**: Context manager for multiprocessing Pool with cleanup.
+
+'''python
+from contextlib import contextmanager
+from multiprocessing import Pool
+
+@contextmanager
+def pool_context(*args, **kwargs):
+    """Context manager for multiprocessing Pool with proper cleanup."""
+    pool = Pool(*args, **kwargs)
+    try:
+        yield pool
+    finally:
+        pool.close()
+        pool.join()
+'''
+
+### 14. Original File: setup_logging.py
+- **setup_logging**: Configures logging with file/stream handlers using styled formatter.
+
+'''python
+import logging
+import os
+
+from trading_bot.backtest.backtester.styled_formatter import StyledFormatter
+
+def setup_logging(data_dir: str, log_level: str = "INFO"):
+    """Configure logging with file and stream handlers."""
+    os.makedirs(data_dir, exist_ok=True)
+
+    formatter = StyledFormatter('%(message)s')
+
+    logger = logging.getLogger()
+    logger.handlers.clear()
+    logger.setLevel(getattr(logging, log_level.upper(), logging.INFO))
+
+    stream_handler = logging.StreamHandler()
+    stream_handler.setFormatter(formatter)
+
+    file_handler = logging.FileHandler(os.path.join(data_dir, 'backtest.log'))
+    file_handler.setFormatter(formatter)
+
+    logger.addHandler(stream_handler)
+    logger.addHandler(file_handler)
+'''
+
+### 15. Original File: styled_formatter.py
+- **StyledFormatter**: Custom logging formatter that styles messages with emojis and sections for backtest logs.
+
+'''python
+import logging
+
+class StyledFormatter(logging.Formatter):
+    def format(self, record):
+        msg = record.getMessage()
+
+        # 📋 Setup
+        if "Backtest started" in msg:
+            msg = f"\n========== 📈 BACKTEST STARTED ==========\n{msg}"
+        elif "Config selected" in msg:
+            msg = f"[CONFIG] ⚙️  {msg}"
+        elif "Data loaded" in msg:
+            msg = f"[DATA] 📦 {msg}"
+        elif "Options summary" in msg:
+            msg = f"[OPTIONS] 🧰 {msg}"
+
+        # ⚙️ Engine
+        elif "Engine status" in msg:
+            msg = f"\n========== ⚙️ ENGINE STATUS ==========\n{msg}"
+        elif "Param sweep summary" in msg:
+            msg = f"🧪 {msg}"
+        elif "Device info" in msg:
+            msg = f"⚙️ {msg}"
+
+        # 📊 Results
+        elif "Combo entry stats" in msg:
+            msg = f"🔥 {msg}"
+        elif "Plot file saved" in msg:
+            msg = f"💾 {msg}"
+        elif "Results file saved" in msg:
+            msg = f"📊 {msg}"
+        elif "Backtest complete" in msg:
+            msg = f"✅ {msg}"
+
+        # 🌟 Strategy
+        elif "Best strategy block" in msg:
+            msg = f"\n========== 🌟 BEST STRATEGY ==========\n"
+        elif "Summary table" in msg:
+            msg = f"\n========== 🧾 BACKTEST SUMMARY ==========\n"
+
+        # 💥 Errors
+        elif "Error" in msg or "Failed" in msg:
+            msg = f"💥 {msg}"
+
+        return msg
+'''
