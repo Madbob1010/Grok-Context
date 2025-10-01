@@ -1,85 +1,134 @@
-from talib import WILLR
 import pandas as pd
 import logging
+import torch
+import numpy as np
 
-def generate_signal(df, csv_path, timeperiod=21):
-    """
-    Generate a trading signal using Williams %R with a specified timeperiod.
+# Imports from backtester for signal logic
+from trading_bot.backtest.backtester.compute_indicator import compute_indicator
+from trading_bot.backtest.backtester.apply_condition import apply_condition
+from trading_bot.backtest.backtester.combine_signals import combine_signals
+from trading_bot.backtest.backtester.rewrite_condition import rewrite_condition
+from trading_bot.backtest.backtester.build_feature_tensor_from_config import build_feature_tensor_from_config
+from trading_bot.models.lstm import train_lstm_model, IsaacLSTM  # Use IsaacLSTM
+
+def setup_pytorch():
+    import torch
+    return 'cuda' if torch.cuda.is_available() else 'cpu'
+
+def generate_signal(df_latest, csv_path, config):
+    """Generate a trading signal using imported backtester logic (indicators, conditions, signals).
     
     Args:
-        df (pd.DataFrame): Latest DataFrame from MT5 (single row).
+        df_latest (pd.DataFrame): Latest DataFrame from MT5 (single row, timestamp index).
         csv_path (str): Path to the CSV file containing historical data.
-        timeperiod (int): Periods for WILLR calculation (default: 21).
+        config (dict): Full config with backtester-derived trading_parameters (best_combo, indicators_dict, etc.).
     
     Returns:
-        tuple: (signal, close_price, qty) or (None, None, None) if insufficient data.
+        tuple: (signal, close_price, qty) or (None, None, None) if no signal or insufficient data.
     """
-    logging.debug("Starting signal generation for CSV: %s, timeperiod: %d", csv_path, timeperiod)
-    logging.info("Trading logic: Williams %%R (timeperiod=%d), Buy: WILLR > -20, Sell: WILLR < -80", timeperiod)
+    logging.debug("Starting signal generation for CSV: %s using backtester logic", csv_path)
     
-    # Initialize lists for high, low, close prices
-    high_prices = []
-    low_prices = []
-    close_prices = []
-
-    # Load historical data from CSV
+    # Load historical data from CSV (for lookback)
+    historical_df = pd.DataFrame()
     try:
         if pd.io.common.file_exists(csv_path):
-            historical_df = pd.read_csv(csv_path, sep=';')
-            if all(col in historical_df.columns for col in ['High', 'Low', 'Close']):
-                high_prices = historical_df['High'].tail(timeperiod - 1).tolist()
-                low_prices = historical_df['Low'].tail(timeperiod - 1).tolist()
-                close_prices = historical_df['Close'].tail(timeperiod - 1).tolist()
-                logging.debug("Loaded %d historical prices from %s", len(close_prices), csv_path)
-            else:
-                logging.warning("CSV %s missing required columns: High, Low, Close", csv_path)
-        else:
-            logging.debug("No CSV found at %s", csv_path)
+            historical_df = pd.read_csv(csv_path, sep=';', parse_dates=True, index_col=0)  # Assume index is timestamp
+            logging.debug("Loaded %d historical rows from %s", len(historical_df), csv_path)
     except Exception as e:
         logging.warning("Error reading CSV %s: %s", csv_path, e)
-
-    # Append latest prices from input DataFrame
-    if not df.empty and all(col in df.columns for col in ['High', 'Low', 'Close']):
-        high_prices.append(df['High'].iloc[-1])
-        low_prices.append(df['Low'].iloc[-1])
-        close_prices.append(df['Close'].iloc[-1])
-        logging.debug("Appended latest prices: High=%.2f, Low=%.2f, Close=%.2f", 
-                     df['High'].iloc[-1], df['Low'].iloc[-1], df['Close'].iloc[-1])
+    
+    # Append latest data (ensure compatibility)
+    if not df_latest.empty:
+        df = pd.concat([historical_df, df_latest])
+        df = df[~df.index.duplicated(keep='last')]  # Dedup
     else:
-        logging.error("Input DataFrame is empty or missing required columns")
+        logging.error("Input DataFrame is empty")
         return None, None, None
-
-    # Check if enough data for WILLR
-    min_periods = timeperiod
-    if len(close_prices) < min_periods:
-        logging.warning("Insufficient data for WILLR: %d/%d periods", len(close_prices), min_periods)
+    
+    # Extract backtester config elements
+    trading_params = config['trading_parameters']
+    best_combo = trading_params['best_combo']
+    rsi_threshold = trading_params.get('rsi_threshold')
+    indicators_dict = {ind['name']: ind for ind in trading_params.get('entry_indicators', []) + trading_params.get('exit_indicators', [])}
+    use_lstm = trading_params.get('use_lstm', False)
+    lstm_params = trading_params.get('lstm_params', {'lookback': 60, 'epochs': 10, 'batch_size': 32})
+    entry_logic = trading_params['entry_logic']
+    exit_logic = trading_params['exit_logic']
+    
+    # Compute indicators using backtester function
+    indicator_series = {}
+    cache = {}  # Local cache
+    smoothing_log_buffer = set()
+    for ind in best_combo:
+        name = ind['name']
+        params = ind['params']
+        indicator = indicators_dict.get(name)
+        if indicator:
+            series_dict = compute_indicator(df, indicator, params, cache=cache, smoothed_indicators=smoothing_log_buffer)
+            indicator_series.update(series_dict)
+    
+    if not indicator_series:
+        logging.warning("No indicators computed")
         return None, None, None
-
-    # Convert to pandas Series
-    high_series = pd.Series(high_prices)
-    low_series = pd.Series(low_prices)
-    close_series = pd.Series(close_prices)
-
-    # Calculate WILLR
-    try:
-        willr = WILLR(high_series, low_series, close_series, timeperiod=timeperiod)
-        if pd.isna(willr.iloc[-1]):
-            logging.warning("WILLR calculation returned NaN")
-            return None, None, None
-
-        logging.debug("Calculated WILLR: %.2f", willr.iloc[-1])
-
-        # Generate signal
-        signal = 'buy' if willr.iloc[-1] > -20 else 'sell' if willr.iloc[-1] < -80 else None
-        if signal is None:
-            logging.info("No signal generated: WILLR=%.2f", willr.iloc[-1])
-            return None, None, None
-
-        close_price = close_series.iloc[-1]
-        qty = 0.1  # Fixed quantity
-        logging.info("Generated %s signal: WILLR=%.2f, Close=%.2f, Qty=%.2f", 
-                     signal, willr.iloc[-1], close_price, qty)
-        return signal, close_price, qty
-    except Exception as e:
-        logging.error("Error calculating WILLR: %s", e)
+    
+    indicator_df = pd.DataFrame(indicator_series)
+    indicator_df['close'] = df['close']
+    
+    # Apply conditions and combine signals using backtester functions
+    entry_signals = []
+    exit_signals = []
+    for ind in best_combo:
+        name = ind['name']
+        params = ind['params']
+        indicator = indicators_dict.get(name)
+        if indicator:
+            condition_template = indicator['condition_template']
+            signal = apply_condition(indicator_df, condition_template, indicator, params, rsi_threshold)
+            if indicator['type'] in ['entry', 'both']:
+                entry_signals.append(signal)
+            if indicator['type'] in ['exit', 'both']:
+                exit_signals.append(signal)
+    
+    entries = combine_signals(entry_signals, entry_logic)
+    exits = combine_signals(exit_signals, exit_logic)
+    
+    # LSTM filtering if enabled
+    lstm_signals = None
+    if use_lstm:
+        device = setup_pytorch()
+        feature_tensor = build_feature_tensor_from_config(config, df)
+        logging.debug(f"device: {device}, feature_tensor shape: {feature_tensor.shape}")  # Moved after feature_tensor
+        model_state = train_lstm_model(
+            feature_tensor,
+            lookback=lstm_params['lookback'],
+            epochs=lstm_params['epochs'],
+            batch_size=lstm_params['batch_size'],
+            device=device
+        )  # Returns dict with model
+        lstm_model = model_state['model']  # Extract trained IsaacLSTM instance
+        lstm_model.to(device)
+        lstm_model.eval()
+        logging.debug(f"model_state type: {type(model_state)}, model type: {type(lstm_model)}")
+        with torch.no_grad():
+            lstm_predictions = lstm_model(torch.tensor(feature_tensor, dtype=torch.float32).to(device)).cpu().numpy().flatten() > 0.5
+            lstm_signals = pd.Series(lstm_predictions, index=df.index)
+        entries = entries & lstm_signals
+        exits = exits & ~lstm_signals
+    
+    # Get latest signals with conflict handling
+    latest_entry = entries.iloc[-1]
+    latest_exit = exits.iloc[-1]
+    
+    if latest_exit:  # Prioritize exit if both
+        signal = 'sell'
+    elif latest_entry:
+        signal = 'buy'
+    else:
+        logging.info("No signal generated for latest bar")
         return None, None, None
+    
+    close_price = df['close'].iloc[-1]
+    qty = 0.1  # Fixed quantity (customize if needed)
+    
+    logging.info("Generated %s signal using backtester logic: Entry=%s, Exit=%s, Close=%.2f, Qty=%.2f", signal, latest_entry, latest_exit, close_price, qty)
+    return signal, close_price, qty

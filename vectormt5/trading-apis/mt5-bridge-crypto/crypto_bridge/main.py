@@ -1,4 +1,3 @@
-
 import pandas as pd
 import os
 import logging
@@ -7,6 +6,28 @@ import time
 import pytz
 from tqdm import tqdm
 import MetaTrader5 as mt5
+import sys
+import os
+
+# Resolve the full path to the "~\dash" directory
+dash_path = os.path.join(os.path.expanduser("~"), "dash")
+
+# Add the path to sys.path
+if dash_path not in sys.path:
+    sys.path.append(dash_path)
+
+print(f"Added {dash_path} to sys.path")
+
+
+# Imports from backtester for unified trading logic
+from trading_bot.backtest.backtester.compute_indicator import compute_indicator
+from trading_bot.backtest.backtester.apply_condition import apply_condition
+from trading_bot.backtest.backtester.combine_signals import combine_signals
+from trading_bot.backtest.backtester.rewrite_condition import rewrite_condition
+from trading_bot.backtest.backtester.build_feature_tensor_from_config import build_feature_tensor_from_config
+from trading_bot.models.lstm import train_lstm_model
+from trading_bot.utils.helpers import setup_pytorch
+
 from setup_logging import setup_logging
 from load_config import load_config
 from get_valid_symbols import get_valid_symbols
@@ -19,29 +40,32 @@ from align_and_validate import align_and_validate
 from send_mt5_order import send_mt5_order
 from save_trading_parameters import save_trading_parameters
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # Load config and trading parameters
     logging.info("Starting trading system initialization")
-    results_file = r'C:\Users\Jamie\dash\vectormt5\trading-apis\mt5-bridge-crypto\results_BTCUSDT.json'
+    results_file = r'C:\Users\Jamie\dash\data\results\backtest_results_BTCUSDT_config.json'  # Updated path
     config = load_config(results_file=results_file)
     log_dir = config['log_dir']
     output_dir = config['output_dir']
     LOCAL_TZ = pytz.timezone(config['timezone'])
     trading_parameters = config['trading_parameters']
     
-    # Log trading logic
-    timeperiod = trading_parameters['best_parameters'].get('WILLR', {}).get('timeperiod', 21)
-    logging.info("Trading logic: Williams %%R (timeperiod=%d), Buy: WILLR > -20, Sell: WILLR < -80", timeperiod)
+    # Log trading logic (now from backtester config)
+    logging.info("Trading logic imported from backtester: Indicators=%s, Entry Logic=%s, Exit Logic=%s, Use LSTM=%s",
+                 [ind['name'] for ind in trading_parameters['best_combo']],
+                 trading_parameters['entry_logic'],
+                 trading_parameters['exit_logic'],
+                 trading_parameters['use_lstm'])
     
     setup_logging(log_dir)
-
+    
     # Initialize MT5
     logging.info("Initializing MT5 connection")
     if not mt5.initialize():
         logging.error("MT5 initialization failed")
         exit()
     logging.info("MT5 connected successfully")
-
+    
     # Get user input
     print('Configure Cross-Provider Trading Settings:')
     logging.info("Prompting for user input")
@@ -54,8 +78,7 @@ if __name__ == '__main__':
         print(f'Invalid or non-trading symbol selection. Valid MT5 symbols include: {", ".join(sorted(list(valid_symbols))[:5])}...')
         print(f'All available symbols include: {", ".join(sorted(list(all_symbols))[:5])}...')
         print('Ensure the symbol is in MT5 Market Watch (right-click Market Watch > Show All).')
-        logging.error("Invalid or non-trading symbol selection. Input: %s, Valid symbols: %s..., All symbols: %s...", 
-                      symbol_input, ", ".join(sorted(list(valid_symbols))[:5]), ", ".join(sorted(list(all_symbols))[:5]))
+        logging.error("Invalid or non-trading symbol selection. Input: %s, Valid symbols: %s..., All symbols: %s...", symbol_input, ", ".join(sorted(list(valid_symbols))[:5]), ", ".join(sorted(list(all_symbols))[:5]))
         mt5.shutdown()
         exit()
     logging.info("Validated symbols: %s", ", ".join(symbols))
@@ -88,46 +111,22 @@ if __name__ == '__main__':
     data_buffers = {symbol: [] for symbol in symbols}
     flush_interval = 1
     logging.debug("Initialized buffers for symbols: %s", ", ".join(symbols))
-
-    # Preload historical data from MT5
-    for symbol in tqdm(symbols, desc='Preloading symbols'):
-        csv_path = f'{output_dir}/{symbol}_{interval}_live.csv'
-        if os.path.exists(csv_path):
-            os.remove(csv_path)
-            logging.info("Wiped existing CSV: %s", csv_path)
-        if preload_days > 0:
-            end_time = datetime.now(pytz.UTC).replace(second=0, microsecond=0)
-            start_time = end_time - timedelta(days=preload_days)
-            df = fetch_mt5_historical(symbol, interval, start_time, end_time, LOCAL_TZ)
-            if df is not None:
-                df = df[df['DateTime'] < end_time.astimezone(LOCAL_TZ).strftime('%Y.%m.%d %H:%M:%S')]
-                if not df.empty:
-                    df.to_csv(csv_path, index=False, sep=';')
-                    save_trading_parameters(symbol, interval, output_dir)
-                    last_timestamps[symbol] = df['DateTime'].iloc[-1]
-                    last_prices[symbol] = df['Close'].iloc[-1]
-                    logging.info("Preloaded %d rows to %s, last timestamp: %s, last close: %.2f", 
-                                 len(df), csv_path, last_timestamps[symbol], last_prices[symbol])
-                else:
-                    logging.warning("No valid historical data after filtering for %s", symbol)
-            else:
-                print(f'Failed to preload data for {symbol} from MT5.')
-                logging.error("Failed to preload data for %s from MT5", symbol)
-        else:
-            last_timestamps[symbol] = None
-            last_prices[symbol] = None
-            logging.debug("Skipped preloading for %s (preload_days=0)", symbol)
-
-    # Live trading loop
-    logging.info("Starting live mode for symbols: %s, interval: %s, update every %ds", 
-                 ", ".join(symbols), interval, update_sec)
-    print(f'Live mode: Fetching {interval} data from MT5 every {update_sec}s, executing on MT5. CSVs in {output_dir}. Press Ctrl+C to stop.')
     
+    # Preload historical data if requested
+    if preload_days > 0:
+        end_time = datetime.now(pytz.UTC)
+        start_time = end_time - timedelta(days=preload_days)
+        for symbol in symbols:
+            df_historical = fetch_mt5_historical(symbol, interval, start_time.timestamp(), end_time.timestamp(), LOCAL_TZ)
+            if df_historical is not None:
+                csv_path = f'{output_dir}/{symbol}_{interval}_live.csv'
+                df_historical.to_csv(csv_path, index=True, sep=';')  # Save with index
+                logging.info("Preloaded %d days of historical data for %s to %s", preload_days, symbol, csv_path)
+    
+    # Align to next interval boundary
     initial_sleep = align_to_next_interval(interval)
-    if initial_sleep > 0:
-        print(f'Aligning to next {interval} boundary, waiting {initial_sleep:.2f} seconds...')
-        logging.info("Aligning to next %s boundary, waiting %.2f seconds", interval, initial_sleep)
-        time.sleep(initial_sleep)
+    logging.info("Aligning to next %s boundary, waiting %.2f seconds", interval, initial_sleep)
+    time.sleep(initial_sleep)
     
     iteration = 0
     while True:
@@ -140,22 +139,22 @@ if __name__ == '__main__':
                     logging.debug("Processing symbol %s, CSV: %s", symbol, csv_path)
                     df = fetch_mt5_latest(symbol, interval, last_timestamps.get(symbol), LOCAL_TZ)
                     if df is not None:
-                        current_timestamp = df['DateTime'].iloc[-1]
-                        current_close = df['Close'].iloc[-1]
+                        current_timestamp = df.index[-1]
+                        current_close = df['close'].iloc[-1]
                         data_buffers[symbol].append(df)
                         print(f'Fetched {symbol} from MT5 at {current_timestamp}: Close={current_close} (new data)')
-                        last_timestamps[symbol] = current_timestamp
+                        last_timestamps[symbol] = current_timestamp.strftime('%Y.%m.%d %H:%M:%S')
                         last_prices[symbol] = current_close
                         if len(data_buffers[symbol]) >= flush_interval:
-                            df_to_write = pd.concat(data_buffers[symbol], ignore_index=True)
+                            df_to_write = pd.concat(data_buffers[symbol], ignore_index=False)
                             with open(csv_path, 'a', newline='') as f:
-                                df_to_write.to_csv(f, header=not os.path.exists(csv_path), index=False, sep=';')
+                                df_to_write.to_csv(f, header=not os.path.exists(csv_path), index=True, sep=';')
                             logging.info("Flushed %d rows to %s", len(data_buffers[symbol]), csv_path)
                             data_buffers[symbol] = []
-                        # Generate signal using WILLR
-                        timeperiod = trading_parameters['best_parameters'].get('WILLR', {}).get('timeperiod', 21)
-                        logging.debug("Generating signal for %s with WILLR timeperiod=%d", symbol, timeperiod)
-                        signal, close_price, qty = generate_signal(df, csv_path, timeperiod)
+                        
+                        # Generate signal using imported backtester logic
+                        logging.debug("Generating signal for %s using backtester logic", symbol)
+                        signal, close_price, qty = generate_signal(df, csv_path, config)
                         if signal is not None:
                             logging.debug("Signal generated: %s, Close=%.2f, Qty=%.2f", signal, close_price, qty)
                             order_params = align_and_validate(symbol, signal, qty, close_price)
@@ -179,9 +178,9 @@ if __name__ == '__main__':
             for symbol in symbols:
                 if data_buffers[symbol]:
                     csv_path = f'{output_dir}/{symbol}_{interval}_live.csv'
-                    df_to_write = pd.concat(data_buffers[symbol], ignore_index=True)
+                    df_to_write = pd.concat(data_buffers[symbol], ignore_index=False)
                     with open(csv_path, 'a', newline='') as f:
-                        df_to_write.to_csv(f, header=not os.path.exists(csv_path), index=False, sep=';')
+                        df_to_write.to_csv(f, header=not os.path.exists(csv_path), index=True, sep=';')
                     logging.info("Flushed %d rows to %s on exit", len(data_buffers[symbol]), csv_path)
             mt5.shutdown()
             logging.info("MT5 connection closed")

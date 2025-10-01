@@ -1,6 +1,5 @@
 import os
 import logging
-import os
 
 def setup_logging(log_dir):
     os.makedirs(log_dir, exist_ok=True)

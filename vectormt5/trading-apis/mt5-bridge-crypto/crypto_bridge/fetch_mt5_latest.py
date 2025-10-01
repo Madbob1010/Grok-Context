@@ -14,9 +14,9 @@ def fetch_mt5_latest(broker_symbol, interval, last_timestamp, local_tz):
         '3d': mt5.TIMEFRAME_D1, '1w': mt5.TIMEFRAME_W1, '1M': mt5.TIMEFRAME_MN1
     }
     timeframe = timeframe_map.get(interval, mt5.TIMEFRAME_M1)
+    
     if not mt5.symbol_select(broker_symbol, True):
-        logging.error("Failed to select symbol %s in Market Watch: %s", 
-                      broker_symbol, mt5.last_error())
+        logging.error("Failed to select symbol %s in Market Watch: %s", broker_symbol, mt5.last_error())
         return None
     logging.debug("Selected symbol %s for latest data fetch", broker_symbol)
     
@@ -32,20 +32,20 @@ def fetch_mt5_latest(broker_symbol, interval, last_timestamp, local_tz):
     
     df = pd.DataFrame(rates)
     df['DateTime'] = pd.to_datetime(df['time'], unit='s').dt.tz_localize('UTC').dt.tz_convert(local_tz).dt.strftime('%Y.%m.%d %H:%M:%S')
-    df = df.rename(columns={'open': 'Open', 'high': 'High', 'low': 'Low', 'close': 'Close', 'tick_volume': 'Tick Volume'})
+    df = df.rename(columns={'open': 'Open', 'high': 'High', 'low': 'Low', 'close': 'close', 'tick_volume': 'Tick Volume'})  # 'close' lowercase for backtester compat
     df['Real Volume'] = 0
     df['Spread'] = tick.ask - tick.bid
-    df = df[['DateTime', 'Open', 'High', 'Low', 'Close', 'Tick Volume', 'Real Volume', 'Spread']]
+    df = df[['DateTime', 'Open', 'High', 'Low', 'close', 'Tick Volume', 'Real Volume', 'Spread']]
+    df.set_index(pd.to_datetime(df['DateTime'], format='%Y.%m.%d %H:%M:%S'), inplace=True)  # Index as timestamp for backtester compat
+    df.drop(columns=['DateTime'], inplace=True)
     
-    if last_timestamp and df['DateTime'].iloc[-1] <= last_timestamp:
-        logging.debug("No new data for %s: latest timestamp %s <= last known %s", 
-                      broker_symbol, df['DateTime'].iloc[-1], last_timestamp)
+    if last_timestamp and df.index[-1] <= pd.to_datetime(last_timestamp):
+        logging.debug("No new data for %s: latest timestamp %s <= last known %s", broker_symbol, df.index[-1], last_timestamp)
         return None
     
     if not validate_data(df):
         logging.error("Validation failed for %s MT5 latest data", broker_symbol)
         return None
     
-    logging.info("Fetched latest data for %s: Time=%s, Close=%.2f, Spread=%.2f", 
-                 broker_symbol, df['DateTime'].iloc[-1], df['Close'].iloc[-1], df['Spread'].iloc[-1])
+    logging.info("Fetched latest data for %s: Time=%s, Close=%.2f, Spread=%.2f", broker_symbol, df.index[-1], df['close'].iloc[-1], df['Spread'].iloc[-1])
     return df
