@@ -1,6 +1,6 @@
 /* Custom Scrollbar and Background Styles */
     body {
-        background-color: #1a1a1a !important;
+        background-color: #fbf1c7 !important;
         margin: 0;
         padding: 0;
     }
@@ -12,19 +12,19 @@
     }
 
     ::-webkit-scrollbar-track {
-        background: #2e2e2e;
+        background: #ebdbb2;
     }
 
     ::-webkit-scrollbar-thumb {
-        background: #5c5c5c;
+        background: #bdae93;
         border-radius: 6px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: #787878;
+        background: #8f3f71;
     }
 
     /* Firefox */
     * {
-        scrollbar-color: #5c5c5c #2e2e2e;
+        scrollbar-color: #bdae93 #ebdbb2;
     }
