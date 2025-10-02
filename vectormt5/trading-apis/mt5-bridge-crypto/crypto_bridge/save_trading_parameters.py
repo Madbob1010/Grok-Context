@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
 import logging
-
+logging.getLogger('numba').setLevel(logging.WARNING)
 def save_trading_parameters(symbol, interval, output_dir):
     params_path = Path(output_dir) / f'{symbol}{interval}params.json'
     trading_params = {

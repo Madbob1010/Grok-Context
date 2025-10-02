@@ -1,32 +1,49 @@
-import pandas as pd
+import sys
 import os
 import logging
+logging.basicConfig(level=logging.DEBUG)
+logging.debug(f"sys.path: {sys.path}")  # Debug path
+logging.getLogger('numba').setLevel(logging.WARNING)
+# Add paths only if not already present
+paths = [
+    r'C:\Users\Jamie\dash',
+ 
+]
+for path in paths:
+    if path not in sys.path and os.path.exists(path):
+        sys.path.append(path)
+        logging.debug(f"Added path to sys.path: {path}")
+    elif not os.path.exists(path):
+        logging.error(f"Path does not exist: {path}")
+
+import pandas as pd
+import glob
 from datetime import datetime, timedelta
 import time
 import pytz
 from tqdm import tqdm
 import MetaTrader5 as mt5
-import sys
-import os
-
-# Resolve the full path to the "~\dash" directory
-dash_path = os.path.join(os.path.expanduser("~"), "dash")
-
-# Add the path to sys.path
-if dash_path not in sys.path:
-    sys.path.append(dash_path)
-
-print(f"Added {dash_path} to sys.path")
-
 
 # Imports from backtester for unified trading logic
-from trading_bot.backtest.backtester.compute_indicator import compute_indicator
-from trading_bot.backtest.backtester.apply_condition import apply_condition
-from trading_bot.backtest.backtester.combine_signals import combine_signals
-from trading_bot.backtest.backtester.rewrite_condition import rewrite_condition
-from trading_bot.backtest.backtester.build_feature_tensor_from_config import build_feature_tensor_from_config
-from trading_bot.models.lstm import train_lstm_model
-from trading_bot.utils.helpers import setup_pytorch
+try:
+    from trading_bot.backtest.backtester.compute_indicator import compute_indicator
+    from trading_bot.backtest.backtester.apply_condition import apply_condition
+    from trading_bot.backtest.backtester.combine_signals import combine_signals
+    from trading_bot.backtest.backtester.rewrite_condition import rewrite_condition
+    from trading_bot.backtest.backtester.build_feature_tensor_from_config import build_feature_tensor_from_config
+    from trading_bot.models.lstm import train_lstm_model, IsaacLSTM
+    logging.debug("Backtester imports successful")
+    # Verify file existence
+    for module in ['compute_indicator.py', 'apply_condition.py', 'combine_signals.py', 'rewrite_condition.py', 'build_feature_tensor_from_config.py']:
+        module_path = os.path.join(r'C:\Users\Jamie\dash\trading_bot\backtest\backtester', module)
+        if not os.path.exists(module_path):
+            logging.error(f"Module file missing: {module_path}")
+    lstm_path = r'C:\Users\Jamie\dash\trading_bot\models\lstm.py'
+    if not os.path.exists(lstm_path):
+        logging.error(f"LSTM module file missing: {lstm_path}")
+except ModuleNotFoundError as e:
+    logging.error(f"Failed to import backtester modules: {e}")
+    raise
 
 from setup_logging import setup_logging
 from load_config import load_config
@@ -40,17 +57,55 @@ from align_and_validate import align_and_validate
 from send_mt5_order import send_mt5_order
 from save_trading_parameters import save_trading_parameters
 
+def setup_pytorch():
+    import torch
+    return 'cuda' if torch.cuda.is_available() else 'cpu'
+
 if __name__ == "__main__":
+    # List all JSON files in C:\Users\Jamie\dash\data\results
+    config_dir = r'C:\Users\Jamie\dash\data\results'
+    json_files = glob.glob(os.path.join(config_dir, '*.json'))
+    if not json_files:
+        print(f"Error: No JSON config files found in {config_dir}")
+        logging.error(f"No JSON config files found in {config_dir}")
+        exit()
+    
+    # Display enumerated JSON files
+    print("\nAvailable Config Files:")
+    for i, json_file in enumerate(json_files, 1):
+        print(f"{i}. {os.path.basename(json_file)}")
+    
+    # Prompt for config selection
+    while True:
+        try:
+            choice = int(input("\nEnter the number of the config file to use: "))
+            if 1 <= choice <= len(json_files):
+                results_file = json_files[choice - 1]
+                print(f"Selected config: {results_file}")
+                logging.info(f"Selected config file: {results_file}")
+                break
+            else:
+                print(f"Please enter a number between 1 and {len(json_files)}")
+        except ValueError:
+            print("Please enter a valid number")
+    
     # Load config and trading parameters
     logging.info("Starting trading system initialization")
-    results_file = r'C:\Users\Jamie\dash\data\results\backtest_results_BTCUSDT_config.json'  # Updated path
     config = load_config(results_file=results_file)
     log_dir = config['log_dir']
     output_dir = config['output_dir']
     LOCAL_TZ = pytz.timezone(config['timezone'])
     trading_parameters = config['trading_parameters']
     
+    # Convert best_combo to list if it's a dictionary
+    if isinstance(trading_parameters['best_combo'], dict):
+        logging.debug("Converting best_combo from dict to list")
+        trading_parameters['best_combo'] = [
+            {'name': name, 'params': params} for name, params in trading_parameters['best_combo'].items()
+        ]
+    
     # Log trading logic (now from backtester config)
+    logging.info("Trading parameters: %s", trading_parameters)
     logging.info("Trading logic imported from backtester: Indicators=%s, Entry Logic=%s, Exit Logic=%s, Use LSTM=%s",
                  [ind['name'] for ind in trading_parameters['best_combo']],
                  trading_parameters['entry_logic'],

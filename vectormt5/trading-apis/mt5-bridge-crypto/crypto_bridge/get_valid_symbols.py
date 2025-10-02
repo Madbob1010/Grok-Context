@@ -1,6 +1,6 @@
 import MetaTrader5 as mt5
 import logging
-
+logging.getLogger('numba').setLevel(logging.WARNING)
 def get_valid_symbols():
     try:
         symbols = mt5.symbols_get()

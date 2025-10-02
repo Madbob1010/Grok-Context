@@ -834,3 +834,148 @@ Final Return: +3.36%
 Trade CSV exported: C:\Users\Jamie\dash\data\history\AD WILLR.csv
 Post-backtest metrics: CPU 55.4% | Memory 52.2% | Total rows processed: 90729
 127.0.0.1 - - [29/Sep/2025 19:31:48] "POST /_dash-update-component HTTP/1.1" 200 -
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+------------------------------
+Pre-backtest metrics: CPU 0.0% | Memory 36.9%
+
+Batch 1/9 [11.11%] ETA: 0.02s
+Batch metrics: CPU 31.2% | Memory 36.9% | Delta CPU +31.20%
+Smoothing applied to: WILLR
+Running metrics: CPU 18.3% | Memory 38.4%
+Batch 2/9 [22.22%] ETA: 47.73s
+Batch metrics: CPU 16.8% | Memory 37.0% | Delta CPU +16.80%
+Running metrics: CPU 17.6% | Memory 38.5%
+Batch 3/9 [33.33%] ETA: 38.57s
+Batch metrics: CPU 23.2% | Memory 37.0% | Delta CPU +23.20%
+Batch 4/9 [44.44%] ETA: 31.23s
+Batch metrics: CPU 22.6% | Memory 37.0% | Delta CPU +22.60%
+Running metrics: CPU 23.4% | Memory 38.4%
+Batch 5/9 [55.56%] ETA: 24.56s
+Batch metrics: CPU 21.0% | Memory 37.0% | Delta CPU +21.00%
+Batch 6/9 [66.67%] ETA: 18.13s
+Batch metrics: CPU 23.5% | Memory 37.0% | Delta CPU +23.50%
+Running metrics: CPU 24.3% | Memory 38.2%
+Batch 7/9 [77.78%] ETA: 11.98s
+Batch metrics: CPU 22.5% | Memory 37.0% | Delta CPU +22.50%
+Batch 8/9 [88.89%] ETA: 5.96s
+Batch metrics: CPU 24.1% | Memory 37.0% | Delta CPU +24.10%
+Running metrics: CPU 21.9% | Memory 37.7%
+Batch 9/9 [100.0%] ETA: 0.00s
+Batch metrics: CPU 21.2% | Memory 37.1% | Delta CPU +21.20%
+Running metrics: CPU 21.6% | Memory 38.0%
+Results saved as JSON: data\results\results_BTCUSDT.json
+AD()
+WILLR(timeperiod=21)
+
+    +------------------------+-----------------------------+
+    | Symbol                | BTCUSDT                     |
+    | Best Strategy         | AD + WILLR                  |
+    | Entries / Exits       | 64 / 54                     |
+    | Best Return           | +0.32%                      |
+    | Plot File             | backtest_BTCUSDT.html      |
+    | Time Elapsed          | 7 days 00:00:00             |
+    +------------------------+-----------------------------+
+    
+Final Return: +0.32%
+Trade CSV exported: C:\Users\Jamie\dash\data\history\AD WILLR.csv
+Post-backtest metrics: CPU 24.7% | Memory 37.4% | Total rows processed: 90729
+127.0.0.1 - - [02/Oct/2025 18:32:16] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+Running metrics: CPU 9.2% | Memory 37.2%
+Running metrics: CPU 14.5% | Memory 37.3%
+Running metrics: CPU 7.3% | Memory 37.2%
+Shutting down server...
+Starting dynamic backtest for BTCUSDT
+No GPU devices found, using CPU.
+
+------------------------------
+Pre-backtest metrics: CPU 0.0% | Memory 33.5%
+
+Batch 1/9 [11.11%] ETA: 0.01s
+Batch metrics: CPU 12.5% | Memory 33.5% | Delta CPU +12.50%
+Running metrics: CPU 13.0% | Memory 34.5%
+Smoothing applied to: WILLR
+Running metrics: CPU 12.8% | Memory 35.3%
+Batch 2/9 [22.22%] ETA: 45.12s
+Batch metrics: CPU 16.0% | Memory 33.7% | Delta CPU +16.00%
+Batch 3/9 [33.33%] ETA: 37.01s
+Batch metrics: CPU 21.4% | Memory 33.8% | Delta CPU +21.40%
+Running metrics: CPU 23.0% | Memory 35.1%
+Batch 4/9 [44.44%] ETA: 30.08s
+Batch metrics: CPU 21.7% | Memory 33.7% | Delta CPU +21.70%
+Batch 5/9 [55.56%] ETA: 23.69s
+Batch metrics: CPU 21.1% | Memory 33.6% | Delta CPU +21.10%
+Running metrics: CPU 21.4% | Memory 34.7%
+Batch 6/9 [66.67%] ETA: 17.58s
+Batch metrics: CPU 21.3% | Memory 33.6% | Delta CPU +21.30%
+Batch 7/9 [77.78%] ETA: 11.62s
+Batch metrics: CPU 20.7% | Memory 33.7% | Delta CPU +20.70%
+Running metrics: CPU 19.7% | Memory 34.3%
+Batch 8/9 [88.89%] ETA: 5.78s
+Batch metrics: CPU 21.8% | Memory 33.7% | Delta CPU +21.80%
+Batch 9/9 [100.0%] ETA: 0.00s
+Batch metrics: CPU 22.4% | Memory 33.6% | Delta CPU +22.40%
+Running metrics: CPU 21.1% | Memory 33.6%
+Results saved as JSON: data\results\results_BTCUSDT.json
+AD()
+WILLR(timeperiod=21)
+
+    +------------------------+-----------------------------+
+    | Symbol                | BTCUSDT                     |
+    | Best Strategy         | AD + WILLR                  |
+    | Entries / Exits       | 64 / 54                     |
+    | Best Return           | +0.32%                      |
+    | Plot File             | backtest_BTCUSDT.html      |
+    | Time Elapsed          | 7 days 00:00:00             |
+    +------------------------+-----------------------------+
+    
+Final Return: +0.32%
+Trade CSV exported: C:\Users\Jamie\dash\data\history\AD WILLR.csv
+Post-backtest metrics: CPU 22.3% | Memory 33.7% | Total rows processed: 90729
+127.0.0.1 - - [02/Oct/2025 18:49:30] "POST /dash/_dash-update-component HTTP/1.1" 200 -
+Running metrics: CPU 17.7% | Memory 33.7%
+Running metrics: CPU 3.6% | Memory 33.7%
+Running metrics: CPU 5.3% | Memory 33.7%
+Running metrics: CPU 4.2% | Memory 33.7%
+Running metrics: CPU 6.3% | Memory 33.6%
+Running metrics: CPU 6.8% | Memory 34.0%
+Running metrics: CPU 9.2% | Memory 33.8%
+Running metrics: CPU 6.2% | Memory 33.8%
+Running metrics: CPU 4.9% | Memory 33.8%
+Running metrics: CPU 3.3% | Memory 33.8%
+Running metrics: CPU 5.4% | Memory 33.8%
+Running metrics: CPU 4.3% | Memory 33.8%
+Running metrics: CPU 4.3% | Memory 33.8%
+Running metrics: CPU 3.9% | Memory 33.8%
+Running metrics: CPU 4.2% | Memory 33.7%
+Running metrics: CPU 5.7% | Memory 33.9%
+Running metrics: CPU 10.7% | Memory 33.9%
+Running metrics: CPU 7.1% | Memory 34.0%
+Running metrics: CPU 10.7% | Memory 34.3%
+Running metrics: CPU 7.8% | Memory 34.1%
+Running metrics: CPU 7.7% | Memory 34.4%
+Running metrics: CPU 6.7% | Memory 34.2%
+Running metrics: CPU 6.4% | Memory 34.1%
+Running metrics: CPU 8.7% | Memory 34.1%
+Running metrics: CPU 5.5% | Memory 34.1%
+Running metrics: CPU 7.0% | Memory 33.8%
+Running metrics: CPU 10.1% | Memory 34.0%
+Running metrics: CPU 9.2% | Memory 34.5%
+Running metrics: CPU 8.4% | Memory 34.4%
+Running metrics: CPU 8.5% | Memory 34.1%
+Running metrics: CPU 7.9% | Memory 34.1%
+Running metrics: CPU 6.5% | Memory 34.1%
+Running metrics: CPU 9.1% | Memory 34.2%
+Running metrics: CPU 9.9% | Memory 34.1%
+Running metrics: CPU 12.0% | Memory 34.4%
+Running metrics: CPU 17.7% | Memory 34.5%
+Running metrics: CPU 19.3% | Memory 34.5%
+Running metrics: CPU 16.3% | Memory 34.4%
+Running metrics: CPU 18.0% | Memory 34.4%
+Running metrics: CPU 16.6% | Memory 34.5%
+Running metrics: CPU 18.6% | Memory 34.6%
+Running metrics: CPU 22.6% | Memory 34.6%
+Running metrics: CPU 19.2% | Memory 34.6%
+Running metrics: CPU 23.6% | Memory 35.0%
+Shutting down server...

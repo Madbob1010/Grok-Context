@@ -2,6 +2,7 @@ import pandas as pd
 import MetaTrader5 as mt5
 import logging
 from validate_data import validate_data
+logging.getLogger('numba').setLevel(logging.WARNING)
 
 def fetch_mt5_historical(broker_symbol, interval, start_time, end_time, local_tz):
     logging.info("Fetching historical data for %s, interval: %s, from %s to %s", broker_symbol, interval, start_time, end_time)

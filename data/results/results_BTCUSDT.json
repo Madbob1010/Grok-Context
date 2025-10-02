@@ -31,13 +31,25 @@
     "rsi_threshold": 45,
     "entry_logic": "AND",
     "exit_logic": "AND",
+    "best_combo": [
+        {
+            "name": "AD",
+            "params": {}
+        },
+        {
+            "name": "WILLR",
+            "params": {
+                "timeperiod": 21
+            }
+        }
+    ],
     "best_parameters": {
         "AD": {},
         "WILLR": {
             "timeperiod": 21
         }
     },
-    "best_return": 0.03360470147505057,
+    "best_return": 0.0032435679500506013,
     "use_lstm": false,
     "lstm": {},
     "signal_logic": {

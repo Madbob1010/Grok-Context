@@ -18,7 +18,6 @@ from typing import Dict, Optional, Tuple
 import plotly.graph_objects as go
 from dash_app.config.paths import HISTORY_DIR
 from vectorbt.portfolio import Portfolio
-
 from trading_bot.backtest.backtester.setup_logging import setup_logging
 from trading_bot.backtest.backtester.generate_param_combinations import generate_param_combinations
 from trading_bot.utils.helpers import setup_pytorch, INDICATOR_COLUMNS
@@ -83,6 +82,7 @@ def run_vectorbt_backtest(
 
     all_indicators = entry_indicators + [ind for ind in exit_indicators if ind not in entry_indicators]
     indicators_dict = {ind['name']: ind for ind in all_indicators}
+    logging.debug("Indicators dict: %s", indicators_dict)
     required_columns = set().union(*[INDICATOR_COLUMNS[ind['function']] for ind in all_indicators])
     if not all(col in df.columns for col in required_columns):
         raise ValueError(f"DataFrame missing required columns: {required_columns}")
@@ -108,11 +108,6 @@ def run_vectorbt_backtest(
 
     lstm_signals = None
     lstm_predictions = None
-
-    if use_lstm:
-        max_lookback = max(max_lookback, max(lstm_config.get('lookback', [10, 11, 1])))
-    if len(df) < max_lookback:
-        raise ValueError(f"Insufficient data for calculations: {len(df)} rows")
 
     if use_lstm:
         safe_log(f"Training LSTM model for {symbol}")
@@ -319,7 +314,7 @@ def run_vectorbt_backtest(
                             tp = None
 
                         if config.get("drawdown_guard", True):
-                            test_portfolio: Portfolio = vbt.Portfolio.from_signals(
+                            test_portfolio = vbt.Portfolio.from_signals(
                                 close=df['close'],
                                 entries=entries,
                                 exits=exits,
@@ -345,8 +340,10 @@ def run_vectorbt_backtest(
                         exits_dict[(combo, rsi)] = exits
                         indicators_dict_results[(combo, rsi)] = ind_series
                     except Exception as e:
+                        safe_log(f"Error processing portfolio for combo {combo}: {e}")
                         continue
             except Exception as e:
+                safe_log(f"Error in batch processing: {e}")
                 continue
 
         gc.collect()
@@ -383,16 +380,38 @@ def run_vectorbt_backtest(
     best_strategy_config = {
         "symbol": symbol,
         "entry_indicators": [
-            {k: v for k, v in ind.items() if k in ["name", "function", "params", "source", "condition_template", "type", "plot"]}
-            for ind in config['entry_indicators'] if ind['name'] in [name for name, _ in best_combo[0]]
+            {
+                "name": ind["name"],
+                "function": ind.get("function", "calculate_" + ind["name"].lower() + "_talib"),
+                "params": ind.get("params", {}),
+                "source": ind.get("source", "close" if ind["name"] == "WILLR" else "high_low_close_volume"),
+                "condition_template": ind.get("condition_template", "{WILLR} > -20" if ind["name"] == "WILLR" else f"{{{ind['name']}}} > {{{ind['name']}}}.shift(1)"),
+                "type": ind.get("type", "entry"),
+                "plot": ind.get("plot", False)
+            }
+            for ind in config['entry_indicators']
+            if ind['name'] in [name for name, _ in best_combo[0]]
         ],
         "exit_indicators": [
-            {k: v for k, v in ind.items() if k in ["name", "function", "params", "source", "condition_template", "type", "plot"]}
-            for ind in config['exit_indicators'] if ind['name'] in [name for name, _ in best_combo[0]]
+            {
+                "name": ind["name"],
+                "function": ind.get("function", "calculate_" + ind["name"].lower() + "_talib"),
+                "params": ind.get("params", {}),
+                "source": ind.get("source", "high_low_close" if ind["name"] == "WILLR" else "high_low_close_volume"),
+                "condition_template": ind.get("condition_template", "{WILLR} > -20" if ind["name"] == "WILLR" else f"{{{ind['name']}}} > {{{ind['name']}}}.shift(1)"),
+                "type": ind.get("type", "exit"),
+                "plot": ind.get("plot", False)
+            }
+            for ind in config['exit_indicators']
+            if ind['name'] in [name for name, _ in best_combo[0]]
         ],
-        "rsi_threshold": list(best_combo[1]) if isinstance(best_combo[1], (list, tuple)) else best_combo[1],
+        "rsi_threshold": best_combo[1] if isinstance(best_combo[1], (list, tuple)) else best_combo[1],
         "entry_logic": config.get("entry_logic", "AND"),
         "exit_logic": config.get("exit_logic", "AND"),
+        "best_combo": [
+            {"name": name, "params": dict(params)}
+            for name, params in best_combo[0]
+        ],
         "best_parameters": {
             name: dict(params) for name, params in best_combo[0]
         },
@@ -413,10 +432,10 @@ def run_vectorbt_backtest(
             "crash_protection": config.get("use_crash_protection", True),
             "hour_mask": config.get("use_hour_mask", True),
             "trailing_exit": config.get("use_trailing_exit", True),
-            "drawdown_guard": config.get("drawdown_guard", True),
+            "drawdown_guard": config.get("use_drawdown_guard", True),
             "sl_multiplier": 1.5 if config.get("use_trailing_exit", True) else None,
             "tp_multiplier": 2.5 if config.get("use_trailing_exit", True) else None,
-            "drawdown_limit": 0.05 if config.get("drawdown_guard", True) else None
+            "drawdown_limit": 0.05 if config.get("use_drawdown_guard", True) else None
         },
         "plot_filepath": str(plot_filepath) if plot_filepath else None,
         "plotting": {

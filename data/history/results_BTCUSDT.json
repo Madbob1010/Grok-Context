@@ -1,0 +1,72 @@
+{
+    "symbol": "BTCUSD",
+    "entry_indicators": [
+        {
+            "name": "AD",
+            "function": "calculate_ad_talib",
+            "params": {},
+            "source": "high_low_close_volume",
+            "condition_template": "{AD} > {AD}.shift(1)",
+            "type": "entry",
+            "plot": false
+        }
+    ],
+    "exit_indicators": [
+        {
+            "name": "WILLR",
+            "function": "calculate_willr_talib",
+            "params": {
+                "timeperiod": [
+                    14,
+                    28,
+                    7
+                ]
+            },
+            "source": "high_low_close",
+            "condition_template": "{WILLR} > -20",
+            "type": "exit",
+            "plot": false
+        }
+    ],
+    "rsi_threshold": 45,
+    "entry_logic": "AND",
+    "exit_logic": "AND",
+    "best_parameters": {
+        "AD": {},
+        "WILLR": {
+            "timeperiod": 21
+        }
+    },
+    "best_return": 0.03360470147505057,
+    "use_lstm": false,
+    "lstm": {},
+    "signal_logic": {
+        "buy_threshold": -20,
+        "sell_threshold": -80,
+        "stack_threshold": 2,
+        "volatility_filter": true,
+        "regime_filter": true,
+        "mtf_confirm": true,
+        "volume_surge": true,
+        "crash_protection": true,
+        "hour_mask": true,
+        "trailing_exit": true,
+        "drawdown_guard": true,
+        "sl_multiplier": 1.5,
+        "tp_multiplier": 2.5,
+        "drawdown_limit": 0.05
+    },
+    "plot_filepath": "data/plots\\backtest_BTCUSDT.html",
+    "plotting": {
+        "template": "plotly",
+        "height": 800,
+        "width": 1200
+    },
+    "paths": {
+        "data_dir": "data/csv_files",
+        "results_dir": "data/results",
+        "plots_dir": "data/plots"
+    },
+    "log_level": "INFO",
+    "multiprocessing_timeout": 300
+}

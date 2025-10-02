@@ -2,6 +2,7 @@ import pandas as pd
 import MetaTrader5 as mt5
 import logging
 from validate_data import validate_data
+logging.getLogger('numba').setLevel(logging.WARNING)
 
 def fetch_mt5_latest(broker_symbol, interval, last_timestamp, local_tz):
     logging.info("Fetching latest data for %s, interval: %s", broker_symbol, interval)

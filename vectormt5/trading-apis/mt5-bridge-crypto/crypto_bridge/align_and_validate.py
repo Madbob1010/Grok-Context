@@ -1,5 +1,7 @@
 import MetaTrader5 as mt5
 import logging
+logging.getLogger('numba').setLevel(logging.WARNING)
+
 
 def align_and_validate(symbol, signal, qty, trigger_price):
     logging.info("Validating order for %s: Signal=%s, Qty=%.2f, TriggerPrice=%.2f", symbol, signal, qty, trigger_price)

@@ -1,6 +1,6 @@
 import MetaTrader5 as mt5
 import logging
-
+logging.getLogger('numba').setLevel(logging.WARNING)
 def send_mt5_order(order_params):
     logging.info("Sending order: Symbol=%s, Type=%s, Volume=%.2f, Price=%.2f, SL=%.2f, TP=%.2f", order_params['symbol'], 'BUY' if order_params['type'] == mt5.ORDER_TYPE_BUY else 'SELL', order_params['volume'], order_params['price'], order_params['sl'], order_params['tp'])
     
