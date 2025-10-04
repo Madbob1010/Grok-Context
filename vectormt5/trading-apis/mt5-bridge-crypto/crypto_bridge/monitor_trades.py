@@ -137,4 +137,4 @@ def monitor_trades(poll_interval=60):
 
 if __name__ == "__main__":
     logger.info("Starting MT5 trade monitor with Telegram notifications")
-    monitor_trades(poll_interval=6)  # 60s interval for entries and exits
+    monitor_trades(poll_interval=60)  # 60s interval for entries and exits
