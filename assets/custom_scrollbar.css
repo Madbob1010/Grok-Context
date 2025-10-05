@@ -1,0 +1,30 @@
+/* Custom Scrollbar and Background Styles */
+    body {
+        background-color: #282a36 !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Webkit-based browsers (Chrome, Safari, Edge) */
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #44475a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #6272a4;
+        border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #bd93f9;
+    }
+
+    /* Firefox */
+    * {
+        scrollbar-color: #6272a4 #44475a;
+    }

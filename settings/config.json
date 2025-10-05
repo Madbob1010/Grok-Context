@@ -1,0 +1,765 @@
+{
+  "indicators": {
+    "AD": {
+      "enabled": false,
+      "function": "calculate_ad_talib",
+      "params": {},
+      "source": "high_low_close_volume",
+      "condition_template_entry": "{AD} > {AD}.shift(1)",
+      "condition_template_exit": "{AD} < {AD}.shift(1)",
+      "requires": {}
+    },
+    "ADX": {
+      "enabled": false,
+      "function": "calculate_adx_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{ADX} > 25",
+      "condition_template_exit": "{ADX} < 20",
+      "requires": {}
+    },
+    "ADXR": {
+      "enabled": false,
+      "function": "calculate_adxr_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{ADXR} > 30",
+      "condition_template_exit": "{ADXR} < 20",
+      "requires": {}
+    },
+    "ADOSC": {
+      "enabled": false,
+      "function": "calculate_adosc_talib",
+      "params": {
+        "fastperiod": [3, 6, 1],
+        "slowperiod": [10, 20, 2]
+      },
+      "source": "high_low_close_volume",
+      "condition_template_entry": "{ADOSC} > 0",
+      "condition_template_exit": "{ADOSC} < 0",
+      "requires": {}
+    },
+    "APO": {
+      "enabled": false,
+      "function": "calculate_apo_talib",
+      "params": {
+        "fastperiod": [12, 18, 2],
+        "slowperiod": [26, 36, 2]
+      },
+      "source": "close",
+      "condition_template_entry": "{APO} > 0",
+      "condition_template_exit": "{APO} < 0",
+      "requires": {}
+    },
+    "AROON": {
+      "enabled": false,
+      "function": "calculate_aroon_talib",
+      "params": {
+        "timeperiod": [14, 25, 5]
+      },
+      "source": "high_low",
+      "output_names": ["aroon_up", "aroon_down"],
+      "condition_template_entry": "{aroon_up} > {aroon_down}",
+      "condition_template_exit": "{aroon_up} < {aroon_down}",
+      "requires": {}
+    },
+    "ATR": {
+      "enabled": false,
+      "function": "calculate_atr_talib",
+      "params": {
+        "timeperiod": [14, 28, 7]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{ATR} increases",
+      "condition_template_exit": "{ATR} decreases",
+      "requires": {}
+    },
+    "ATRPercent": {
+      "enabled": false,
+      "function": "calculate_atr_percent",
+      "params": {
+        "length": [10, 20, 5]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{ATRPercent} > 2",
+      "condition_template_exit": "{ATRPercent} < 1",
+      "requires": {}
+    },
+    "BBANDS": {
+      "enabled": false,
+      "function": "calculate_bbands_talib",
+      "params": {
+        "timeperiod": [20, 30, 5],
+        "nbdevup": [2.0],
+        "nbdevdn": [2.0]
+      },
+      "source": "close",
+      "output_names": ["upper", "middle", "lower"],
+      "condition_template_entry": "{close} < {lower}",
+      "condition_template_exit": "{close} > {upper}",
+      "requires": {}
+    },
+    "BETA": {
+      "enabled": false,
+      "function": "calculate_beta_talib",
+      "params": {
+        "timeperiod": [5, 15, 5]
+      },
+      "source": "high_close",
+      "condition_template_entry": "{BETA} > 1",
+      "condition_template_exit": "{BETA} < 1",
+      "requires": {}
+    },
+    "BOP": {
+      "enabled": false,
+      "function": "calculate_bop_talib",
+      "params": {},
+      "source": "open_high_low_close",
+      "condition_template_entry": "{BOP} > 0",
+      "condition_template_exit": "{BOP} < 0",
+      "requires": {}
+    },
+    "BreakoutConfirmation": {
+      "enabled": false,
+      "function": "calculate_breakout_confirmation",
+      "params": {
+        "support_window": [20, 40, 10],
+        "threshold": [1.2, 1.5, 0.1]
+      },
+      "source": "close",
+      "condition_template_entry": "{BreakoutConfirmation} == 1",
+      "condition_template_exit": "{BreakoutConfirmation} == -1",
+      "requires": {}
+    },
+    "CCI": {
+      "enabled": false,
+      "function": "calculate_cci_talib",
+      "params": {
+        "timeperiod": [14, 28, 7]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{CCI} < -100",
+      "condition_template_exit": "{CCI} > 100",
+      "requires": {}
+    },
+    "CDL2CROWS": {
+      "enabled": false,
+      "function": "calculate_cdl2crows_talib",
+      "params": {},
+      "source": "open_high_low_close",
+      "condition_template_entry": "{CDL2CROWS} == -100",
+      "condition_template_exit": "{CDL2CROWS} == 100",
+      "requires": {}
+    },
+    "CDL3BLACKCROWS": {
+      "enabled": false,
+      "function": "calculate_cdl3blackcrows_talib",
+      "params": {},
+      "source": "open_high_low_close",
+      "condition_template_entry": "{CDL3BLACKCROWS} == -100",
+      "condition_template_exit": "{CDL3BLACKCROWS} == 100",
+      "requires": {}
+    },
+    "CDL3INSIDE": {
+      "enabled": false,
+      "function": "calculate_cdl3inside_talib",
+      "params": {},
+      "source": "open_high_low_close",
+      "condition_template_entry": "{CDL3INSIDE} == 100",
+      "condition_template_exit": "{CDL3INSIDE} == -100",
+      "requires": {}
+    },
+    "CDL3LINESTRIKE": {
+      "enabled": false,
+      "function": "calculate_cdl3linestrike_talib",
+      "params": {},
+      "source": "open_high_low_close",
+      "condition_template_entry": "{CDL3LINESTRIKE} == 100",
+      "condition_template_exit": "{CDL3LINESTRIKE} == -100",
+      "requires": {}
+    },
+    "CDL3OUTSIDE": {
+      "enabled": false,
+      "function": "calculate_cdl3outside_talib",
+      "params": {},
+      "source": "open_high_low_close",
+      "condition_template_entry": "{CDL3OUTSIDE} == 100",
+      "condition_template_exit": "{CDL3OUTSIDE} == -100",
+      "requires": {}
+    },
+    "CDLABANDONEDBABY": {
+      "enabled": false,
+      "function": "calculate_cdlabandonedbaby_talib",
+      "params": {
+        "penetration": [0.3]
+      },
+      "source": "open_high_low_close",
+      "condition_template_entry": "{CDLABANDONEDBABY} == 100",
+      "condition_template_exit": "{CDLABANDONEDBABY} == -100",
+      "requires": {}
+    },
+    "CDLDOJI": {
+      "enabled": false,
+      "function": "calculate_cdl_doji_talib",
+      "params": {},
+      "source": "open_high_low_close",
+      "condition_template_entry": "{CDLDOJI} == 100",
+      "condition_template_exit": "{CDLDOJI} == -100",
+      "requires": {}
+    },
+    "CMO": {
+      "enabled": false,
+      "function": "calculate_cmo_talib",
+      "params": {
+        "timeperiod": [14, 28, 7]
+      },
+      "source": "close",
+      "condition_template_entry": "{CMO} > 50",
+      "condition_template_exit": "{CMO} < -50",
+      "requires": {}
+    },
+    "CORREL": {
+      "enabled": false,
+      "function": "calculate_correl_talib",
+      "params": {
+        "timeperiod": [20, 50, 10]
+      },
+      "source": "high_close",
+      "condition_template_entry": "{CORREL} > 0.9",
+      "condition_template_exit": "{CORREL} < 0.3",
+      "requires": {}
+    },
+    "DEMA": {
+      "enabled": false,
+      "function": "calculate_dema_talib",
+      "params": {
+        "timeperiod": [10, 20, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {DEMA}",
+      "condition_template_exit": "{close} < {DEMA}",
+      "requires": {}
+    },
+    "DX": {
+      "enabled": false,
+      "function": "calculate_dx_talib",
+      "params": {
+        "timeperiod": [10, 20, 5]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{DX} > 25",
+      "condition_template_exit": "{DX} < 20",
+      "requires": {}
+    },
+    "EMA": {
+      "enabled": false,
+      "function": "calculate_ema_talib",
+      "params": {
+        "length": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {EMA}",
+      "condition_template_exit": "{close} < {EMA}",
+      "requires": {}
+    },
+    "EMA_Cross": {
+      "enabled": false,
+      "function": "calculate_ema_cross",
+      "params": {
+        "fastperiod": [8, 16, 2],
+        "slowperiod": [20, 50, 5]
+      },
+      "source": "close",
+      "output_names": ["ema_fast", "ema_slow"],
+      "condition_template_entry": "{ema_fast} > {ema_slow}",
+      "condition_template_exit": "{ema_fast} < {ema_slow}",
+      "requires": {}
+    },
+    "KAMA": {
+      "enabled": false,
+      "function": "calculate_kama_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {KAMA}",
+      "condition_template_exit": "{close} < {KAMA}",
+      "requires": {}
+    },
+    "KeltnerChannel": {
+      "enabled": false,
+      "function": "calculate_keltner_channel",
+      "params": {
+        "length": [20, 40, 10],
+        "mult": [1.5, 2.0, 0.25]
+      },
+      "source": "high_low_close",
+      "output_names": ["kc_upper", "kc_lower"],
+      "condition_template_entry": "{close} < {kc_lower}",
+      "condition_template_exit": "{close} > {kc_upper}",
+      "requires": {}
+    },
+    "LINEARREG": {
+      "enabled": false,
+      "function": "calculate_linearreg_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {LINEARREG}",
+      "condition_template_exit": "{close} < {LINEARREG}",
+      "requires": {}
+    },
+    "LINEARREG_SLOPE": {
+      "enabled": false,
+      "function": "calculate_linearreg_slope_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{LINEARREG_SLOPE} > 0",
+      "condition_template_exit": "{LINEARREG_SLOPE} < 0",
+      "requires": {}
+    },
+    "MACD": {
+      "enabled": false,
+      "function": "calculate_macd_talib",
+      "params": {
+        "fastperiod": [8, 16, 2],
+        "slowperiod": [26, 38, 4],
+        "signalperiod": [6, 12, 2]
+      },
+      "output_names": ["macd", "signal", "hist"],
+      "source": "close",
+      "condition_template_entry": "{macd} > {signal}",
+      "condition_template_exit": "{macd} < {signal}",
+      "requires": {}
+    },
+    "MA": {
+      "enabled": false,
+      "function": "calculate_ma",
+      "params": {
+        "length": [10, 40, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {MA}",
+      "condition_template_exit": "{close} < {MA}",
+      "requires": {}
+    },
+    "MFI": {
+      "enabled": false,
+      "function": "calculate_mfi_talib",
+      "params": {
+        "timeperiod": [10, 20, 5]
+      },
+      "source": "high_low_close_volume",
+      "condition_template_entry": "{MFI} < 20",
+      "condition_template_exit": "{MFI} > 80",
+      "requires": {}
+    },
+    "MINUS_DI": {
+      "enabled": false,
+      "function": "calculate_minus_di_talib",
+      "params": {
+        "timeperiod": [14, 28, 7]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{MINUS_DI} crosses above 20",
+      "condition_template_exit": "{MINUS_DI} crosses below 20",
+      "requires": {}
+    },
+    "MOM": {
+      "enabled": false,
+      "function": "calculate_mom_talib",
+      "params": {
+        "timeperiod": [5, 15, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{MOM} > 0",
+      "condition_template_exit": "{MOM} < 0",
+      "requires": {}
+    },
+    "MomentumSlope": {
+      "enabled": false,
+      "function": "calculate_momentum_slope",
+      "params": {
+        "window": [10, 20, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{MomentumSlope} > 0",
+      "condition_template_exit": "{MomentumSlope} < 0",
+      "requires": {}
+    },
+    "NATR": {
+      "enabled": false,
+      "function": "calculate_natr_talib",
+      "params": {
+        "timeperiod": [10, 20, 5]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{NATR} > 2.5",
+      "condition_template_exit": "{NATR} < 1.5",
+      "requires": {}
+    },
+    "OBV": {
+      "enabled": false,
+      "function": "calculate_obv_talib",
+      "params": {},
+      "source": "close_volume",
+      "condition_template_entry": "{OBV} > {OBV}.shift(1)",
+      "condition_template_exit": "{OBV} < {OBV}.shift(1)",
+      "requires": {}
+    },
+    "PPO": {
+      "enabled": false,
+      "function": "calculate_ppo_talib",
+      "params": {
+        "fastperiod": [12, 18, 2],
+        "slowperiod": [26, 36, 2]
+      },
+      "source": "close",
+      "condition_template_entry": "{PPO} > 0",
+      "condition_template_exit": "{PPO} < 0",
+      "requires": {}
+    },
+    "PLUS_DI": {
+      "enabled": false,
+      "function": "calculate_plus_di_talib",
+      "params": {
+        "timeperiod": [14, 28, 7]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{PLUS_DI} crosses above 20",
+      "condition_template_exit": "{PLUS_DI} crosses below 20",
+      "requires": {}
+    },
+    "PriceChannel": {
+      "enabled": false,
+      "function": "calculate_price_channel",
+      "params": {
+        "length": [20, 40, 10]
+      },
+      "source": "high_low",
+      "output_names": ["price_high", "price_low"],
+      "condition_template_entry": "{close} < {price_low}",
+      "condition_template_exit": "{close} > {price_high}",
+      "requires": {}
+    },
+    "ROC": {
+      "enabled": false,
+      "function": "calculate_roc_talib",
+      "params": {
+        "timeperiod": [5, 10, 1]
+      },
+      "source": "close",
+      "condition_template_entry": "{ROC} > 0",
+      "condition_template_exit": "{ROC} < 0",
+      "requires": {}
+    },
+    "ROC_Threshold": {
+      "enabled": true,
+      "function": "calculate_roc_threshold",
+      "params": {
+        "threshold": [0.01, 0.03, 0.05],
+        "timeperiod": [5, 10, 15]
+      },
+      "source": "close",
+      "condition_template_entry": "{ROC_Threshold} > 0",
+      "condition_template_exit": "{ROC_Threshold} < 0",
+      "requires": {
+        "threshold": [0.01, 0.03, 0.05],
+        "timeperiod": [5, 10, 15]
+      }
+    },
+    "ROCP": {
+      "enabled": false,
+      "function": "calculate_rocp_talib",
+      "params": {
+        "timeperiod": [5, 15, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{ROCP} > 0",
+      "condition_template_exit": "{ROCP} < 0",
+      "requires": {}
+    },
+    "ROCR": {
+      "enabled": false,
+      "function": "calculate_rocr_talib",
+      "params": {
+        "timeperiod": [5, 15, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{ROCR} > 1",
+      "condition_template_exit": "{ROCR} < 1",
+      "requires": {}
+    },
+    "RSI": {
+      "enabled": false,
+      "function": "calculate_rsi_talib",
+      "params": {
+        "timeperiod": [5, 14, 3]
+      },
+      "source": "close",
+      "condition_template_entry": "{RSI} < rsi_threshold",
+      "condition_template_exit": "{RSI} > rsi_threshold",
+      "requires": {
+        "rsi_threshold": [45, 55, 5]
+      }
+    },
+    "RSID": {
+      "enabled": false,
+      "function": "calculate_rsid",
+      "params": {
+        "timeperiod": [5, 14, 3]
+      },
+      "source": "close",
+      "condition_template_entry": "{RSID} < rsi_threshold",
+      "condition_template_exit": "{RSID} > rsi_threshold",
+      "requires": {
+        "rsi_threshold": [45, 55, 5]
+      }
+    },
+    "RSIK": {
+      "enabled": false,
+      "function": "calculate_rsi_kaufman",
+      "params": {
+        "timeperiod": [5, 14, 3]
+      },
+      "source": "close",
+      "condition_template_entry": "{RSIK} < rsi_threshold",
+      "condition_template_exit": "{RSIK} > rsi_threshold",
+      "requires": {
+        "rsi_threshold": [45, 55, 5]
+      }
+    },
+    "SAR": {
+      "enabled": false,
+      "function": "calculate_sar_talib",
+      "params": {
+        "acceleration": [0.02, 0.06, 0.02],
+        "maximum": [0.2]
+      },
+      "source": "high_low",
+      "condition_template_entry": "{close} > {SAR}",
+      "condition_template_exit": "{close} < {SAR}",
+      "requires": {}
+    },
+    "SMA": {
+      "enabled": false,
+      "function": "calculate_sma_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {SMA}",
+      "condition_template_exit": "{close} < {SMA}",
+      "requires": {}
+    },
+    "SqueezeMomentum": {
+      "enabled": false,
+      "function": "calculate_squeeze_momentum",
+      "params": {
+        "length": [20, 40, 5],
+        "multBB": [2.0],
+        "multKC": [1.5]
+      },
+      "source": "close",
+      "condition_template_entry": "{SqueezeMomentum} > 0",
+      "condition_template_exit": "{SqueezeMomentum} < 0",
+      "requires": {}
+    },
+    "StochasticMomentum": {
+      "enabled": false,
+      "function": "calculate_stochastic_momentum",
+      "params": {
+        "length": [14, 28, 7]
+      },
+      "source": "close",
+      "condition_template_entry": "{StochasticMomentum} > 0",
+      "condition_template_exit": "{StochasticMomentum} < 0",
+      "requires": {}
+    },
+    "STDDEV": {
+      "enabled": false,
+      "function": "calculate_stddev_talib",
+      "params": {
+        "timeperiod": [10, 20, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{STDDEV} increases",
+      "condition_template_exit": "{STDDEV} decreases",
+      "requires": {}
+    },
+    "STOCH": {
+      "enabled": false,
+      "function": "calculate_stoch_talib",
+      "params": {
+        "fastk_period": [5, 9, 2],
+        "slowk_period": [3, 5, 1],
+        "slowd_period": [3, 5, 1]
+      },
+      "source": "high_low_close",
+      "output_names": ["slowk", "slowd"],
+      "condition_template_entry": "{slowk} > {slowd}",
+      "condition_template_exit": "{slowk} < {slowd}",
+      "requires": {}
+    },
+    "STOCHRSI": {
+      "enabled": false,
+      "function": "calculate_stochrsi_talib",
+      "params": {
+        "timeperiod": [10, 18, 2],
+        "fastk_period": [3, 7, 2],
+        "fastd_period": [2, 6, 2]
+      },
+      "source": "close",
+      "output_names": ["stochrsi_k", "stochrsi_d"],
+      "condition_template_entry": "{stochrsi_k} > {stochrsi_d}",
+      "condition_template_exit": "{stochrsi_k} < {stochrsi_d}",
+      "requires": {}
+    },
+    "Supertrend": {
+      "enabled": false,
+      "function": "calculate_supertrend",
+      "params": {
+        "period": [10, 20, 5],
+        "multiplier": [2.0, 3.0, 0.5]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{close} > {Supertrend}",
+      "condition_template_exit": "{close} < {Supertrend}",
+      "requires": {}
+    },
+    "TDSequential": {
+      "enabled": false,
+      "function": "calculate_td_sequential",
+      "params": {
+        "lookback": [4, 9, 1]
+      },
+      "source": "close",
+      "condition_template_entry": "{TDSequential} == 1",
+      "condition_template_exit": "{TDSequential} == -1",
+      "requires": {}
+    },
+    "TEMA": {
+      "enabled": false,
+      "function": "calculate_tema_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {TEMA}",
+      "condition_template_exit": "{close} < {TEMA}",
+      "requires": {}
+    },
+    "TRANGE": {
+      "enabled": false,
+      "function": "calculate_trange_talib",
+      "params": {},
+      "source": "high_low_close",
+      "condition_template_entry": "{TRANGE} increases",
+      "condition_template_exit": "{TRANGE} decreases",
+      "requires": {}
+    },
+    "TRIMA": {
+      "enabled": false,
+      "function": "calculate_trima_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {TRIMA}",
+      "condition_template_exit": "{close} < {TRIMA}",
+      "requires": {}
+    },
+    "TRIX": {
+      "enabled": false,
+      "function": "calculate_trix_talib",
+      "params": {
+        "timeperiod": [15, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{TRIX} > 0",
+      "condition_template_exit": "{TRIX} < 0",
+      "requires": {}
+    },
+    "TSF": {
+      "enabled": false,
+      "function": "calculate_tsf_talib",
+      "params": {
+        "timeperiod": [10, 30, 5]
+      },
+      "source": "close",
+      "condition_template_entry": "{close} > {TSF}",
+      "condition_template_exit": "{close} < {TSF}",
+      "requires": {}
+    },
+    "ULTOSC": {
+      "enabled": false,
+      "function": "calculate_ultosc_talib",
+      "params": {
+        "timeperiod1": [5, 7, 1],
+        "timeperiod2": [10, 14, 2],
+        "timeperiod3": [20, 28, 4]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{ULTOSC} > 50",
+      "condition_template_exit": "{ULTOSC} < 50",
+      "requires": {}
+    },
+    "VAR": {
+      "enabled": false,
+      "function": "calculate_var_talib",
+      "params": {
+        "timeperiod": [5, 10, 1]
+      },
+      "source": "close",
+      "condition_template_entry": "{VAR} increases",
+      "condition_template_exit": "{VAR} decreases",
+      "requires": {}
+    },
+    "VPCI": {
+      "enabled": false,
+      "function": "calculate_vpci",
+      "params": {
+        "length": [20, 40, 10]
+      },
+      "source": "close_volume",
+      "condition_template_entry": "{VPCI} > 0",
+      "condition_template_exit": "{VPCI} < 0",
+      "requires": {}
+    },
+    "WILLR": {
+      "enabled": false,
+      "function": "calculate_willr_talib",
+      "params": {
+        "timeperiod": [14, 28, 7]
+      },
+      "source": "high_low_close",
+      "condition_template_entry": "{WILLR} < -80",
+      "condition_template_exit": "{WILLR} > -20",
+      "requires": {}
+    }
+  },
+  "plotting": {
+    "theme": "dark",
+    "figsize": [1200, 800]
+  },
+  "paths": {
+    "csv_dir": "data/csv_files",
+    "plot_dir": "data/plots",
+    "results_dir": "data/results"
+  },
+  "log_level": "INFO",
+  "multiprocessing_timeout": 120,
+  "lstm": {
+    "use_lstm": false,
+    "epochs": 3,
+    "window_size": 50,
+    "train_fraction": 0.8
+  }
+}

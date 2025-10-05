@@ -1,0 +1,15 @@
+2025-10-02 20:45:47,147 - INFO - Starting MT5 trade monitor with Telegram notifications
+2025-10-02 20:49:12,952 - INFO - Monitoring stopped by user
+2025-10-02 20:49:12,953 - INFO - MT5 connection closed
+2025-10-02 20:49:32,347 - INFO - Starting MT5 trade monitor with Telegram notifications - [Line: 188]
+2025-10-02 20:49:32,362 - INFO - MT5 initialized successfully on attempt 1 - [Line: 87]
+2025-10-02 20:52:08,939 - INFO - Monitoring stopped by user - [Line: 179]
+2025-10-02 20:52:08,939 - INFO - MT5 connection closed - [Line: 184]
+2025-10-02 20:52:18,930 - INFO - Starting MT5 trade monitor with Telegram notifications - [Line: 189]
+2025-10-02 20:52:18,947 - INFO - MT5 initialized successfully on attempt 1 - [Line: 88]
+2025-10-02 20:52:58,082 - INFO - Monitoring stopped by user - [Line: 180]
+2025-10-02 20:52:58,083 - INFO - MT5 connection closed - [Line: 185]
+2025-10-02 20:53:16,556 - INFO - Starting MT5 trade monitor with Telegram notifications - [Line: 189]
+2025-10-02 20:53:16,571 - INFO - MT5 initialized successfully on attempt 1 - [Line: 88]
+2025-10-02 20:56:11,450 - INFO - Monitoring stopped by user - [Line: 180]
+2025-10-02 20:56:11,450 - INFO - MT5 connection closed - [Line: 185]

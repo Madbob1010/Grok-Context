@@ -1,0 +1,70 @@
+{
+  "entry_indicators": [
+    {
+      "name": "DEMA",
+      "function": "calculate_dema_talib",
+      "params": {
+        "timeperiod": [
+          10,
+          20,
+          5
+        ]
+      },
+      "source": "close",
+      "condition_template": "{close} > {DEMA}",
+      "type": "entry",
+      "plot": false
+    }
+  ],
+  "exit_indicators": [
+    {
+      "name": "ROCP",
+      "function": "calculate_rocp_talib",
+      "params": {
+        "timeperiod": [
+          5,
+          15,
+          5
+        ]
+      },
+      "source": "close",
+      "condition_template": "{ROCP} < 0",
+      "type": "exit",
+      "plot": false
+    }
+  ],
+  "rsi_threshold": [
+    45,
+    55,
+    5
+  ],
+  "lstm": {
+    "lookback": [
+      20,
+      40,
+      10
+    ],
+    "epochs": [
+      100,
+      200,
+      50
+    ],
+    "batch_size": [
+      32,
+      64,
+      16
+    ]
+  },
+  "plotting": {
+    "template": "plotly",
+    "height": 800,
+    "width": 1200
+  },
+  "paths": {
+    "data_dir": "data/csv_files",
+    "results_dir": "data/results",
+    "plots_dir": "data/plots"
+  },
+  "log_level": "INFO",
+  "multiprocessing_timeout": 300
+}

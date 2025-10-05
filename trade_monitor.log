@@ -1,0 +1,29 @@
+2025-10-02 20:59:30,252 - INFO - Starting MT5 trade monitor with Telegram notifications
+2025-10-02 20:59:43,090 - INFO - Telegram message sent: <b>New Trade Placed!</b>
+Symbol: BTCUSD
+Type: Sell...
+2025-10-02 21:00:01,901 - INFO - Telegram message sent: <b>Trade Closed!</b>
+Symbol: BTCUSD
+Type: Sell
+Vol...
+2025-10-02 21:01:07,835 - INFO - Monitoring stopped by user
+2025-10-02 21:01:07,835 - INFO - MT5 connection closed
+2025-10-02 21:01:42,168 - INFO - Starting MT5 trade monitor with Telegram notifications
+2025-10-02 21:02:07,045 - INFO - Telegram message sent: <b>New Trade Placed!</b>
+Symbol: BTCUSD
+Type: Sell...
+2025-10-02 21:02:31,850 - INFO - Telegram message sent: <b>Trade Closed!</b>
+Symbol: BTCUSD
+Type: Sell
+Vol...
+2025-10-02 21:02:50,333 - INFO - Monitoring stopped by user
+2025-10-02 21:02:50,333 - INFO - MT5 connection closed
+2025-10-02 21:03:10,067 - INFO - Starting MT5 trade monitor with Telegram notifications
+2025-10-04 17:36:54,186 - INFO - Starting MT5 trade monitor with Telegram notifications
+2025-10-04 17:37:54,802 - INFO - Telegram message sent: <b>New Trade Placed!</b>
+Symbol: BTCUSD
+Type: Sell...
+2025-10-04 17:38:55,289 - INFO - Telegram message sent: <b>Trade Closed!</b>
+Symbol: BTCUSD
+Type: Sell
+Vol...

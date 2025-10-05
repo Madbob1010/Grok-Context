@@ -1,0 +1,202 @@
+2025-09-28 08:07:20,764 [INFO] test_mt5_connection:284 Script started
+2025-09-28 08:07:20,765 [INFO] test_mt5_connection:92 Starting MT5 connection test
+2025-09-28 08:07:21,858 [INFO] test_mt5_connection:37 Checking network connectivity to 8.8.8.8:53
+2025-09-28 08:07:21,920 [INFO] test_mt5_connection:39 Network connectivity OK
+2025-09-28 08:07:22,469 [INFO] test_mt5_connection:67 Initializing MT5 for server check
+2025-09-28 08:07:22,470 [INFO] test_mt5_connection:73 Available servers: ['Coinexx-Demo']
+2025-09-28 08:07:22,470 [INFO] test_mt5_connection:118 Attempt 1/3 to connect to MT5
+2025-09-28 08:07:22,470 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:07:23,482 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:07:25,560 [INFO] test_mt5_connection:153 MT5 initialized successfully
+2025-09-28 08:07:26,105 [INFO] test_mt5_connection:168 Already logged in as 846788. Proceeding with existing session.
+2025-09-28 08:07:26,649 [DEBUG] test_mt5_connection:201 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.09711880867594691, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:07:26,650 [DEBUG] test_mt5_connection:202 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:07:26,650 [INFO] test_mt5_connection:208 Connected: James Dean, Balance: 1000.0
+2025-09-28 08:07:27,199 [INFO] test_mt5_connection:226 BTCUSD symbol selected
+2025-09-28 08:07:28,288 [DEBUG] test_mt5_connection:239 BTCUSD tick: Tick(time=1758931198, bid=109357.0, ask=109391.0, last=0.0, volume=0, time_msc=1758931198308, flags=6, volume_real=0.0)
+2025-09-28 08:07:28,288 [INFO] test_mt5_connection:241 BTCUSD tick fetched, server time: 1758931198
+2025-09-28 08:07:28,289 [ERROR] test_mt5_connection:272 Exception during tick fetch: 'TerminalInfo' object has no attribute 'time'
+2025-09-28 08:07:28,289 [DEBUG] test_mt5_connection:24 Tick fetch failed
+2025-09-28 08:07:28,289 [DEBUG] test_mt5_connection:25 Traceback (most recent call last):
+  File "c:\Users\Jamie\dash\testing\test_mt5_connection.py", line 245, in test_mt5
+    server_time = term.time  # Correct attribute
+AttributeError: 'TerminalInfo' object has no attribute 'time'
+
+2025-09-28 08:07:28,289 [WARNING] test_mt5_connection:275 Attempt 1 interrupted: Tick fetch exception
+2025-09-28 08:07:28,290 [INFO] test_mt5_connection:277 Attempt 1 complete: Success
+2025-09-28 08:07:28,290 [INFO] test_mt5_connection:118 Attempt 2/3 to connect to MT5
+2025-09-28 08:07:28,290 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:07:30,302 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:07:32,377 [INFO] test_mt5_connection:153 MT5 initialized successfully
+2025-09-28 08:07:32,923 [INFO] test_mt5_connection:168 Already logged in as 846788. Proceeding with existing session.
+2025-09-28 08:09:18,086 [INFO] test_mt5_connection:284 Script started
+2025-09-28 08:09:18,087 [INFO] test_mt5_connection:92 Starting MT5 connection test
+2025-09-28 08:09:19,177 [INFO] test_mt5_connection:37 Checking network connectivity to 8.8.8.8:53
+2025-09-28 08:09:19,240 [INFO] test_mt5_connection:39 Network connectivity OK
+2025-09-28 08:09:19,789 [INFO] test_mt5_connection:67 Initializing MT5 for server check
+2025-09-28 08:09:19,790 [INFO] test_mt5_connection:73 Available servers: ['Coinexx-Demo']
+2025-09-28 08:09:19,790 [INFO] test_mt5_connection:118 Attempt 1/3 to connect to MT5
+2025-09-28 08:09:19,790 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:09:20,804 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:09:22,882 [INFO] test_mt5_connection:153 MT5 initialized successfully
+2025-09-28 08:09:23,432 [INFO] test_mt5_connection:168 Already logged in as 846788. Proceeding with existing session.
+2025-09-28 08:09:23,983 [DEBUG] test_mt5_connection:201 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:09:23,983 [DEBUG] test_mt5_connection:202 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:09:23,984 [INFO] test_mt5_connection:208 Connected: James Dean, Balance: 1000.0
+2025-09-28 08:09:24,530 [INFO] test_mt5_connection:226 BTCUSD symbol selected
+2025-09-28 08:09:25,621 [DEBUG] test_mt5_connection:239 BTCUSD tick: Tick(time=1758931198, bid=109357.0, ask=109391.0, last=0.0, volume=0, time_msc=1758931198308, flags=6, volume_real=0.0)
+2025-09-28 08:09:25,621 [INFO] test_mt5_connection:241 BTCUSD tick fetched, server time: 1758931198
+2025-09-28 08:09:25,621 [ERROR] test_mt5_connection:272 Exception during tick fetch: module 'MetaTrader5' has no attribute 'time_current'
+2025-09-28 08:09:25,621 [DEBUG] test_mt5_connection:24 Tick fetch failed
+2025-09-28 08:09:25,623 [DEBUG] test_mt5_connection:25 Traceback (most recent call last):
+  File "c:\Users\Jamie\dash\testing\test_mt5_connection.py", line 245, in test_mt5
+    server_time = mt5.time_current()  # Correct API call for current time
+AttributeError: module 'MetaTrader5' has no attribute 'time_current'
+
+2025-09-28 08:09:25,623 [WARNING] test_mt5_connection:275 Attempt 1 interrupted: Tick fetch exception
+2025-09-28 08:09:25,623 [INFO] test_mt5_connection:277 Attempt 1 complete: Success
+2025-09-28 08:09:25,623 [INFO] test_mt5_connection:118 Attempt 2/3 to connect to MT5
+2025-09-28 08:09:25,624 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:09:27,633 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:09:29,713 [INFO] test_mt5_connection:153 MT5 initialized successfully
+2025-09-28 08:09:30,259 [INFO] test_mt5_connection:168 Already logged in as 846788. Proceeding with existing session.
+2025-09-28 08:09:30,804 [DEBUG] test_mt5_connection:201 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:09:30,805 [DEBUG] test_mt5_connection:202 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:09:30,805 [INFO] test_mt5_connection:208 Connected: James Dean, Balance: 1000.0
+2025-09-28 08:09:39,226 [INFO] test_mt5_connection:262 Script started
+2025-09-28 08:09:39,227 [INFO] test_mt5_connection:92 Starting MT5 connection test
+2025-09-28 08:09:40,319 [INFO] test_mt5_connection:37 Checking network connectivity to 8.8.8.8:53
+2025-09-28 08:09:40,380 [INFO] test_mt5_connection:39 Network connectivity OK
+2025-09-28 08:09:40,931 [INFO] test_mt5_connection:67 Initializing MT5 for server check
+2025-09-28 08:09:40,932 [INFO] test_mt5_connection:73 Available servers: ['Coinexx-Demo']
+2025-09-28 08:09:40,932 [INFO] test_mt5_connection:118 Attempt 1/3 to connect to MT5
+2025-09-28 08:09:40,932 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:09:41,933 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:09:44,010 [INFO] test_mt5_connection:151 MT5 initialized successfully
+2025-09-28 08:09:44,560 [INFO] test_mt5_connection:165 Already logged in as 846788. Proceeding with existing session.
+2025-09-28 08:09:45,109 [DEBUG] test_mt5_connection:195 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:09:45,110 [DEBUG] test_mt5_connection:196 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:09:45,110 [INFO] test_mt5_connection:201 Connected: James Dean, Balance: 1000.0
+2025-09-28 08:09:45,656 [INFO] test_mt5_connection:217 BTCUSD symbol selected
+2025-09-28 08:09:46,747 [DEBUG] test_mt5_connection:229 BTCUSD tick: Tick(time=1758931198, bid=109357.0, ask=109391.0, last=0.0, volume=0, time_msc=1758931198308, flags=6, volume_real=0.0)
+2025-09-28 08:09:46,747 [INFO] test_mt5_connection:231 BTCUSD tick fetched, server time: 1758931198
+2025-09-28 08:09:46,748 [INFO] test_mt5_connection:247 Market readiness checks passed
+2025-09-28 08:09:46,748 [INFO] test_mt5_connection:118 Attempt 2/3 to connect to MT5
+2025-09-28 08:09:46,748 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:09:48,754 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:13:36,976 [INFO] test_mt5_connection:273 Script started
+2025-09-28 08:13:36,977 [INFO] test_mt5_connection:95 Starting MT5 connection test
+2025-09-28 08:13:38,070 [INFO] test_mt5_connection:37 Checking network connectivity to 8.8.8.8:53
+2025-09-28 08:13:38,133 [INFO] test_mt5_connection:39 Network connectivity OK
+2025-09-28 08:13:38,683 [INFO] test_mt5_connection:67 Initializing MT5 for server check
+2025-09-28 08:13:38,684 [ERROR] test_mt5_connection:80 Exception in list_available_servers: 'TerminalInfo' object has no attribute 'server'
+2025-09-28 08:13:38,684 [DEBUG] test_mt5_connection:24 list_available_servers failed
+2025-09-28 08:13:38,685 [DEBUG] test_mt5_connection:25 Traceback (most recent call last):
+  File "c:\Users\Jamie\dash\testing\test_mt5_connection.py", line 72, in list_available_servers
+    servers = [terminal_info.server] if terminal_info and terminal_info.server else []
+AttributeError: 'TerminalInfo' object has no attribute 'server'
+
+2025-09-28 08:13:38,685 [INFO] test_mt5_connection:122 Attempt 1/3 to connect to MT5
+2025-09-28 08:13:38,686 [DEBUG] test_mt5_connection:128 MT5 shutdown called
+2025-09-28 08:13:39,686 [DEBUG] test_mt5_connection:138 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:13:41,759 [INFO] test_mt5_connection:153 MT5 initialized successfully
+2025-09-28 08:13:42,303 [INFO] test_mt5_connection:167 Already logged in as 846788. Proceeding.
+2025-09-28 08:13:42,848 [DEBUG] test_mt5_connection:184 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:13:42,849 [DEBUG] test_mt5_connection:185 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:13:42,849 [INFO] test_mt5_connection:191 Connected: James Dean, Balance: 1000.0, Ping: 107.62 ms
+2025-09-28 08:13:43,395 [INFO] test_mt5_connection:207 BTCUSD selected
+2025-09-28 08:13:44,489 [DEBUG] test_mt5_connection:219 BTCUSD tick: Tick(time=1758931198, bid=109357.0, ask=109391.0, last=0.0, volume=0, time_msc=1758931198308, flags=6, volume_real=0.0)
+2025-09-28 08:13:44,489 [INFO] test_mt5_connection:223 BTCUSD tick fetched, UTC: 2025-09-26 23:59:58+00:00, ADT: 2025-09-26 20:59:58-03:00
+2025-09-28 08:13:46,668 [INFO] test_mt5_connection:255 Trade result: OrderSendResult(retcode=10018, deal=0, order=0, volume=0.0, price=0.0, bid=0.0, ask=0.0, comment='Market closed', request_id=3545286667, retcode_external=0, request=TradeRequest(action=1, magic=123456, order=0, symbol='BTCUSD', volume=0.1, price=109391.0, stoplimit=0.0, sl=108391.0, tp=110391.0, deviation=20, type=0, type_filling=1, type_time=0, expiration=0, comment='Python test', position=0, position_by=0)), Retcode: 10018
+2025-09-28 08:13:46,668 [ERROR] test_mt5_connection:258 Trade failed: (1, 'Success')
+2025-09-28 08:13:46,668 [INFO] test_mt5_connection:122 Attempt 2/3 to connect to MT5
+2025-09-28 08:13:46,668 [DEBUG] test_mt5_connection:128 MT5 shutdown called
+2025-09-28 08:13:48,682 [DEBUG] test_mt5_connection:138 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:13:50,757 [INFO] test_mt5_connection:153 MT5 initialized successfully
+2025-09-28 08:13:51,301 [INFO] test_mt5_connection:167 Already logged in as 846788. Proceeding.
+2025-09-28 08:13:51,847 [DEBUG] test_mt5_connection:184 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:13:51,847 [DEBUG] test_mt5_connection:185 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:13:51,848 [INFO] test_mt5_connection:191 Connected: James Dean, Balance: 1000.0, Ping: 107.62 ms
+2025-09-28 08:13:52,394 [INFO] test_mt5_connection:207 BTCUSD selected
+2025-09-28 08:13:53,488 [DEBUG] test_mt5_connection:219 BTCUSD tick: Tick(time=1758931198, bid=109357.0, ask=109391.0, last=0.0, volume=0, time_msc=1758931198308, flags=6, volume_real=0.0)
+2025-09-28 08:13:53,488 [INFO] test_mt5_connection:223 BTCUSD tick fetched, UTC: 2025-09-26 23:59:58+00:00, ADT: 2025-09-26 20:59:58-03:00
+2025-09-28 08:13:55,674 [INFO] test_mt5_connection:255 Trade result: OrderSendResult(retcode=10018, deal=0, order=0, volume=0.0, price=0.0, bid=0.0, ask=0.0, comment='Market closed', request_id=3545286668, retcode_external=0, request=TradeRequest(action=1, magic=123456, order=0, symbol='BTCUSD', volume=0.1, price=109391.0, stoplimit=0.0, sl=108391.0, tp=110391.0, deviation=20, type=0, type_filling=1, type_time=0, expiration=0, comment='Python test', position=0, position_by=0)), Retcode: 10018
+2025-09-28 08:13:55,674 [ERROR] test_mt5_connection:258 Trade failed: (1, 'Success')
+2025-09-28 08:13:55,675 [INFO] test_mt5_connection:122 Attempt 3/3 to connect to MT5
+2025-09-28 08:13:55,675 [DEBUG] test_mt5_connection:128 MT5 shutdown called
+2025-09-28 08:13:56,196 [INFO] test_mt5_connection:258 Script started
+2025-09-28 08:13:56,197 [INFO] test_mt5_connection:92 Starting MT5 connection test
+2025-09-28 08:13:57,296 [INFO] test_mt5_connection:37 Checking network connectivity to 8.8.8.8:53
+2025-09-28 08:13:57,357 [INFO] test_mt5_connection:39 Network connectivity OK
+2025-09-28 08:13:57,903 [INFO] test_mt5_connection:67 Initializing MT5 for server check
+2025-09-28 08:13:57,904 [INFO] test_mt5_connection:73 Available servers: ['Coinexx-Demo']
+2025-09-28 08:13:57,904 [INFO] test_mt5_connection:118 Attempt 1/3 to connect to MT5
+2025-09-28 08:13:57,904 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:13:58,918 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:14:01,000 [INFO] test_mt5_connection:151 MT5 initialized successfully
+2025-09-28 08:14:01,547 [INFO] test_mt5_connection:165 Already logged in as 846788. Proceeding with existing session.
+2025-09-28 08:14:02,092 [DEBUG] test_mt5_connection:195 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:14:02,093 [DEBUG] test_mt5_connection:196 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:14:02,093 [INFO] test_mt5_connection:201 Connected: James Dean, Balance: 1000.0
+2025-09-28 08:14:02,641 [INFO] test_mt5_connection:217 BTCUSD symbol selected
+2025-09-28 08:14:03,730 [DEBUG] test_mt5_connection:229 BTCUSD tick: Tick(time=1758931198, bid=109357.0, ask=109391.0, last=0.0, volume=0, time_msc=1758931198308, flags=6, volume_real=0.0)
+2025-09-28 08:14:03,730 [INFO] test_mt5_connection:231 BTCUSD tick fetched, server time: 1758931198
+2025-09-28 08:14:03,731 [WARNING] test_mt5_connection:243 Market not ready: Trade allowed? True, Market open? False
+2025-09-28 08:14:03,731 [INFO] test_mt5_connection:118 Attempt 2/3 to connect to MT5
+2025-09-28 08:14:03,731 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-28 08:14:05,736 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-28 08:14:07,809 [INFO] test_mt5_connection:151 MT5 initialized successfully
+2025-09-28 08:14:08,358 [INFO] test_mt5_connection:165 Already logged in as 846788. Proceeding with existing session.
+2025-09-28 08:14:08,903 [DEBUG] test_mt5_connection:195 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=107618, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-28 08:14:08,903 [DEBUG] test_mt5_connection:196 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-28 08:14:08,903 [INFO] test_mt5_connection:201 Connected: James Dean, Balance: 1000.0
+2025-09-28 08:14:09,449 [INFO] test_mt5_connection:217 BTCUSD symbol selected
+2025-09-28 08:14:10,543 [DEBUG] test_mt5_connection:229 BTCUSD tick: Tick(time=1758931198, bid=109357.0, ask=109391.0, last=0.0, volume=0, time_msc=1758931198308, flags=6, volume_real=0.0)
+2025-09-28 08:14:10,543 [INFO] test_mt5_connection:231 BTCUSD tick fetched, server time: 1758931198
+2025-09-28 08:14:10,544 [WARNING] test_mt5_connection:243 Market not ready: Trade allowed? True, Market open? False
+2025-09-28 08:14:10,544 [INFO] test_mt5_connection:118 Attempt 3/3 to connect to MT5
+2025-09-28 08:14:10,544 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-29 16:09:12,586 [INFO] test_mt5_connection:258 Script started
+2025-09-29 16:09:12,588 [INFO] test_mt5_connection:92 Starting MT5 connection test
+2025-09-29 16:09:13,673 [INFO] test_mt5_connection:37 Checking network connectivity to 8.8.8.8:53
+2025-09-29 16:09:13,739 [INFO] test_mt5_connection:39 Network connectivity OK
+2025-09-29 16:09:14,281 [INFO] test_mt5_connection:67 Initializing MT5 for server check
+2025-09-29 16:09:14,282 [INFO] test_mt5_connection:73 Available servers: ['Coinexx-Demo']
+2025-09-29 16:09:14,282 [INFO] test_mt5_connection:118 Attempt 1/3 to connect to MT5
+2025-09-29 16:09:14,283 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-29 16:09:15,296 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-29 16:09:17,364 [INFO] test_mt5_connection:151 MT5 initialized successfully
+2025-09-29 16:09:17,908 [INFO] test_mt5_connection:165 Already logged in as 846788. Proceeding with existing session.
+2025-09-29 16:09:18,454 [DEBUG] test_mt5_connection:195 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=166938, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-29 16:09:18,455 [DEBUG] test_mt5_connection:196 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-29 16:09:18,455 [INFO] test_mt5_connection:201 Connected: James Dean, Balance: 1000.0
+2025-09-29 16:09:19,001 [INFO] test_mt5_connection:217 BTCUSD symbol selected
+2025-09-29 16:09:20,096 [DEBUG] test_mt5_connection:229 BTCUSD tick: Tick(time=1759183759, bid=114085.0, ask=114119.0, last=0.0, volume=0, time_msc=1759183759176, flags=4, volume_real=0.0)
+2025-09-29 16:09:20,096 [INFO] test_mt5_connection:231 BTCUSD tick fetched, server time: 1759183759
+2025-09-29 16:09:20,097 [WARNING] test_mt5_connection:243 Market not ready: Trade allowed? True, Market open? False
+2025-09-29 16:09:20,097 [INFO] test_mt5_connection:118 Attempt 2/3 to connect to MT5
+2025-09-29 16:09:20,097 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-29 16:09:22,104 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-29 16:09:24,178 [INFO] test_mt5_connection:151 MT5 initialized successfully
+2025-09-29 16:09:24,726 [INFO] test_mt5_connection:165 Already logged in as 846788. Proceeding with existing session.
+2025-09-29 16:09:25,271 [DEBUG] test_mt5_connection:195 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=166938, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-29 16:09:25,272 [DEBUG] test_mt5_connection:196 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-29 16:09:25,272 [INFO] test_mt5_connection:201 Connected: James Dean, Balance: 1000.0
+2025-09-29 16:09:25,815 [INFO] test_mt5_connection:217 BTCUSD symbol selected
+2025-09-29 16:09:26,898 [DEBUG] test_mt5_connection:229 BTCUSD tick: Tick(time=1759183765, bid=114083.0, ask=114116.0, last=0.0, volume=0, time_msc=1759183765850, flags=2, volume_real=0.0)
+2025-09-29 16:09:26,898 [INFO] test_mt5_connection:231 BTCUSD tick fetched, server time: 1759183765
+2025-09-29 16:09:26,899 [WARNING] test_mt5_connection:243 Market not ready: Trade allowed? True, Market open? False
+2025-09-29 16:09:26,899 [INFO] test_mt5_connection:118 Attempt 3/3 to connect to MT5
+2025-09-29 16:09:26,899 [DEBUG] test_mt5_connection:125 MT5 shutdown called
+2025-09-29 16:09:30,911 [DEBUG] test_mt5_connection:136 Changed working directory to C:\Program Files\MetaTrader 5
+2025-09-29 16:09:32,973 [INFO] test_mt5_connection:151 MT5 initialized successfully
+2025-09-29 16:09:33,521 [INFO] test_mt5_connection:165 Already logged in as 846788. Proceeding with existing session.
+2025-09-29 16:09:34,067 [DEBUG] test_mt5_connection:195 Terminal info: TerminalInfo(community_account=False, community_connection=False, connected=True, dlls_allowed=True, trade_allowed=True, tradeapi_disabled=False, email_enabled=False, ftp_enabled=False, notifications_enabled=False, mqid=False, build=5320, maxbars=100000, codepage=0, ping_last=166938, community_balance=0.0, retransmission=0.0, company='MetaQuotes Ltd.', name='MetaTrader 5', language='English', path='C:\\Program Files\\MetaTrader 5', data_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075', commondata_path='C:\\Users\\Jamie\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common')
+2025-09-29 16:09:34,068 [DEBUG] test_mt5_connection:196 Account info: AccountInfo(login=846788, trade_mode=0, leverage=100, limit_orders=0, margin_so_mode=0, trade_allowed=True, trade_expert=True, margin_mode=2, currency_digits=8, fifo_close=False, balance=1000.0, credit=0.0, profit=0.0, equity=1000.0, margin=0.0, margin_free=1000.0, margin_level=0.0, margin_so_call=70.0, margin_so_so=50.0, margin_initial=0.0, margin_maintenance=0.0, assets=0.0, liabilities=0.0, commission_blocked=0.0, name='James Dean', server='Coinexx-Demo', currency='BTC', company='Coinexx Limited')
+2025-09-29 16:09:34,068 [INFO] test_mt5_connection:201 Connected: James Dean, Balance: 1000.0
+2025-09-29 16:09:34,612 [INFO] test_mt5_connection:217 BTCUSD symbol selected
+2025-09-29 16:09:35,703 [DEBUG] test_mt5_connection:229 BTCUSD tick: Tick(time=1759183774, bid=114074.0, ask=114108.0, last=0.0, volume=0, time_msc=1759183774824, flags=6, volume_real=0.0)
+2025-09-29 16:09:35,703 [INFO] test_mt5_connection:231 BTCUSD tick fetched, server time: 1759183774
+2025-09-29 16:09:35,704 [WARNING] test_mt5_connection:243 Market not ready: Trade allowed? True, Market open? False
+2025-09-29 16:09:35,704 [ERROR] test_mt5_connection:253 All attempts to connect to MT5 failed
+2025-09-29 16:09:35,704 [ERROR] test_mt5_connection:274 MT5 connection failed. Exiting.
